@@ -16,3 +16,17 @@ What each step taught me: commands, concepts and why they matter.
 - **`.gitignore` first.** Git only ignores files that were never committed. Adding `.env` to `.gitignore` *before* the first commit means the API keys can never sneak into history. Removing a secret from git history later is painful, and once it's on public GitHub you must assume it's leaked.
 - **`.env` vs `.env.example`.** `.env` holds real secrets and stays on my laptop. `.env.example` has the same names with empty values. It's committed, so future-me (or a friend) knows which keys to create.
 - **Static site.** Python runs on my laptop and writes plain HTML/CSS/JS into `/docs`. GitHub Pages just serves those files, so there's no server to pay for or hack, and no keys in the browser.
+
+## Step 2 — Curated data, validation and tests
+
+**Commands**
+- `.venv/bin/python -m suggester.validate` — check every curated file; prints problems or "OK".
+- `.venv/bin/python -m unittest -v` — run all tests (`-v` = show each test name).
+
+**Concepts**
+- **JSON** is just text in a strict format: `{ }` objects, `[ ]` lists, `"strings"`, `true/false/null`. One missing comma breaks the whole file, which is why the build checks it.
+- **Validation = failing loudly.** It's better for the build to stop with "link_url must be a full https:// URL" than to publish a broken card. The validator collects *all* problems at once so I can fix them in one go.
+- **ISO dates with timezones.** `2026-11-22T19:30:00+05:30` means 7:30 pm in India. Without `+05:30` a computer can't know which 7:30 pm I meant, so the validator refuses it.
+- **Unit tests** are tiny programs that check my code. `make_item(...)` builds a fake item and each test changes one thing (a bad URL, a missing field) and checks the validator complains. I broke the URL rule on purpose and a test went red. That's how you know a test is actually testing something.
+- **verified:false by default.** Drafts live in the repo but never reach the site until I personally check them and flip `verified` to `true` with today's date in `verified_on`.
+- **WCAG contrast.** Text needs at least 4.5:1 contrast against its background to be readable. `tests/test_contrast.py` does the maths for every mood colour so I can't accidentally pick an unreadable one.

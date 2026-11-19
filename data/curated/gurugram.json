@@ -1,0 +1,83 @@
+{
+  "city": "gurugram",
+  "items": [
+    {
+      "id": "ggn-aravalli-biodiversity-park-walk",
+      "city": "gurugram",
+      "category": "anytime",
+      "title": "Morning walk in Aravalli Biodiversity Park",
+      "venue": "Aravalli Biodiversity Park",
+      "area": "MG Road",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Aravalli+Biodiversity+Park%2C+MG+Road%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Trails, trees and quiet, right inside the city.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "ggn-cyber-hub-food-crawl",
+      "city": "gurugram",
+      "category": "anytime",
+      "title": "Food crawl at Cyber Hub",
+      "venue": "Cyber Hub",
+      "area": "DLF Cyber City",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Cyber+Hub%2C+DLF+Cyber+City%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "main_character"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Lots of places in one walkable strip, so everyone finds something.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "ggn-leisure-valley-park-picnic",
+      "city": "gurugram",
+      "category": "anytime",
+      "title": "Picnic in Leisure Valley Park",
+      "venue": "Leisure Valley Park",
+      "area": "Sector 29",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Leisure+Valley+Park%2C+Sector+29%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "date_mode",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Bring a mat and snacks; no plan needed.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    }
+  ]
+}

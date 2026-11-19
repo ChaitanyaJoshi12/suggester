@@ -1,0 +1,83 @@
+{
+  "city": "mumbai",
+  "items": [
+    {
+      "id": "bom-marine-drive-sunset",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Sunset walk on Marine Drive",
+      "venue": "Marine Drive",
+      "area": "Churchgate",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Marine+Drive%2C+Churchgate%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "lowkey_lazy",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "The classic: sea breeze, sunset, then chai.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-sgnp-morning-hike",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Morning in Sanjay Gandhi National Park",
+      "venue": "Sanjay Gandhi National Park",
+      "area": "Borivali East",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Sanjay+Gandhi+National+Park%2C+Borivali+East%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Proper green space inside the city; go early before it gets hot.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-carter-road-evening",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Evening on Carter Road promenade",
+      "venue": "Carter Road",
+      "area": "Bandra West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Carter+Road%2C+Bandra+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "date_mode"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Sea-facing walk with plenty of food spots nearby.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    }
+  ]
+}
