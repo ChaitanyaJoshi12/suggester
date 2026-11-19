@@ -30,3 +30,16 @@ What each step taught me: commands, concepts and why they matter.
 - **Unit tests** are tiny programs that check my code. `make_item(...)` builds a fake item and each test changes one thing (a bad URL, a missing field) and checks the validator complains. I broke the URL rule on purpose and a test went red. That's how you know a test is actually testing something.
 - **verified:false by default.** Drafts live in the repo but never reach the site until I personally check them and flip `verified` to `true` with today's date in `verified_on`.
 - **WCAG contrast.** Text needs at least 4.5:1 contrast against its background to be readable. `tests/test_contrast.py` does the maths for every mood colour so I can't accidentally pick an unreadable one.
+
+## Step 3 — Fetching movies from TMDB and OMDb
+
+**Commands**
+- `.venv/bin/python fetch_movies.py` — call TMDB + OMDb and rewrite `data/movies.json`.
+
+**Concepts**
+- **API** = a website meant for programs, not people. You send a URL, it sends back JSON.
+- **API keys are passwords.** They're read from `.env` at run time and never printed. Errors are shown as just "HTTP 401" (`raise ... from None` hides the full URL, which contains the key). There's even a test that checks no error message contains the key.
+- **Rate limits.** TMDB allows 40 calls per 10 s, so the script waits 0.3 s between calls. OMDb allows 1,000/day, so the script counts its calls in `data/cache/omdb.json`, stops at 900, and only re-asks for a film's rating once a week.
+- **Cache + fallbacks.** If a call fails, the script keeps last time's value instead of wiping it. If *everything* fails (no internet), `movies.json` is left exactly as it was.
+- **Fake APIs in tests.** `FakeApi` pretends to be TMDB/OMDb, so tests run offline and never spend real calls. This is called "dependency injection": the code accepts *how* to fetch as a parameter.
+- **Omit, don't invent.** If TMDB has no overview or runtime, that field is simply left out of the JSON.
