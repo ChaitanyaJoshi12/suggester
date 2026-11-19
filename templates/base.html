@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https://image.tmdb.org; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Can't decide what to do this weekend? Pick a city and a mood.">
+  <meta name="theme-color" content="#fbf7f1">
+  <title>{% block title %}{{ title }}{% endblock %}</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% if preview %}<p class="preview-banner" role="note">PREVIEW BUILD: shows unverified drafts. Never publish this folder.</p>{% endif %}
+  <header class="top">
+    <a class="brand" href="./"><span aria-hidden="true">🎯</span> {{ title }} <span class="beta">beta</span></a>
+    {% block header_extra %}{% endblock %}
+  </header>
+  <main id="main" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+  <footer class="foot">
+    <a href="about.html">About &amp; credits</a>
+    <span aria-hidden="true">·</span>
+    {% if feedback_url %}<a href="{{ feedback_url }}" target="_blank" rel="noopener">Tell us what you think</a>
+    {% else %}<span>Feedback form coming soon</span>{% endif %}
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

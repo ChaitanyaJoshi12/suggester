@@ -100,6 +100,16 @@ SCORING = {
     "min_results": 3,
 }
 
+# Shown when the site can't load its data (offline) or nothing is verified.
+# Deliberately generic: no venues, prices or times, so nothing can be wrong.
+EVERGREEN_IDEAS = [
+    {"emoji": "🍳", "title": "Cook something new", "line": "Pick a recipe with what's already in the kitchen."},
+    {"emoji": "🚶", "title": "Walk with no destination", "line": "Head to the nearest park or market and wander."},
+    {"emoji": "📞", "title": "Call someone you miss", "line": "The friend you keep meaning to catch up with."},
+    {"emoji": "🃏", "title": "Cards or board games at home", "line": "Invite two people over; snacks optional, chaos guaranteed."},
+    {"emoji": "🎞️", "title": "Rewatch a comfort film", "line": "No decisions required."},
+]
+
 # Movie genre (TMDB name) -> moods it suits.
 GENRE_MOODS = {
     "Action": ["main_character", "squad"],

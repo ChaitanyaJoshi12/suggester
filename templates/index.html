@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block header_extra %}
+<button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
+  <span aria-hidden="true" class="sound-icon">🔇</span> <span class="sound-text">Sound off</span>
+</button>
+{% endblock %}
+
+{% block main %}
+<noscript>
+  <div class="panel">
+    <h1>Suggester needs JavaScript</h1>
+    <p>This little site picks plans for you in your browser, which needs JavaScript switched on. Turn it on and reload, or try one of these:</p>
+    <ul class="evergreen">
+      {% for idea in evergreen %}<li><span aria-hidden="true">{{ idea.emoji }}</span> <strong>{{ idea.title }}</strong>: {{ idea.line }}</li>{% endfor %}
+    </ul>
+  </div>
+</noscript>
+
+<div id="app" hidden>
+  <!-- Step 1: city -->
+  <form class="step" id="step-city" data-step="city">
+    <fieldset>
+      <legend><span class="kicker">Step 1 of 3</span><span class="q">Where are you this weekend?</span></legend>
+      <div class="tiles tiles-3">
+        {% for id, city in cities.items() %}
+        <input type="radio" name="city" id="city-{{ id }}" value="{{ id }}" class="sr-only" required>
+        <label for="city-{{ id }}" class="tile"><span class="emoji" aria-hidden="true">{{ city.emoji }}</span><span class="tile-name">{{ city.name }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="nav"><button type="submit" class="btn primary">Next</button></div>
+  </form>
+
+  <!-- Step 2: mood -->
+  <form class="step" id="step-mood" data-step="mood" hidden>
+    <fieldset>
+      <legend><span class="kicker">Step 2 of 3</span><span class="q">What's the mood?</span></legend>
+      <div class="tiles tiles-2">
+        {% for mood in moods %}
+        <input type="radio" name="mood" id="mood-{{ mood.id }}" value="{{ mood.id }}" class="sr-only" required>
+        <label for="mood-{{ mood.id }}" class="tile mood" data-mood="{{ mood.id }}">
+          <span class="emoji" aria-hidden="true">{{ mood.emoji }}</span>
+          <span class="tile-name">{{ mood.name }}</span>
+          <span class="tile-line">{{ mood.line }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="nav">
+      <button type="button" class="btn ghost" data-back="city">Back</button>
+      <button type="submit" class="btn primary">Next</button>
+    </div>
+  </form>
+
+  <!-- Step 3: intent -->
+  <form class="step" id="step-intent" data-step="intent" hidden>
+    <fieldset>
+      <legend><span class="kicker">Step 3 of 3</span><span class="q">Something in mind?</span></legend>
+      <div class="tiles tiles-2">
+        {% for intent in intents %}
+        <input type="radio" name="intent" id="intent-{{ intent.id }}" value="{{ intent.id }}" class="sr-only" required>
+        <label for="intent-{{ intent.id }}" class="tile"><span class="emoji" aria-hidden="true">{{ intent.emoji }}</span><span class="tile-name">{{ intent.label }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="nav">
+      <button type="button" class="btn ghost" data-back="mood">Back</button>
+      <button type="submit" class="btn primary">Show me ideas</button>
+    </div>
+  </form>
+
+  <!-- Results -->
+  <section class="step" id="step-results" data-step="results" hidden aria-labelledby="results-title">
+    <h1 id="results-title" class="results-title" tabindex="-1">Your weekend picks</h1>
+    <p class="context" id="results-context"></p>
+
+    <div class="refine">
+      <fieldset class="seg">
+        <legend>Who's coming?</legend>
+        <div class="seg-row">
+          {% for v, label in [("any", "Anyone"), ("solo", "Just me"), ("two", "Two of us"), ("group", "A group")] %}
+          <input type="radio" name="who" id="who-{{ v }}" value="{{ v }}" class="sr-only"{% if v == "any" %} checked{% endif %}>
+          <label for="who-{{ v }}">{{ label }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="seg">
+        <legend>Which day?</legend>
+        <div class="seg-row">
+          {% for v, label in [("any", "Whole weekend"), ("sat", "Saturday"), ("sun", "Sunday")] %}
+          <input type="radio" name="day" id="day-{{ v }}" value="{{ v }}" class="sr-only"{% if v == "any" %} checked{% endif %}>
+          <label for="day-{{ v }}">{{ label }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    </div>
+
+    <p class="status" id="results-status" role="status" aria-live="polite"></p>
+    <ol class="cards" id="cards" aria-label="Suggestions"></ol>
+    <ul class="evergreen" id="results-evergreen" hidden>
+      {% for idea in evergreen %}<li><span aria-hidden="true">{{ idea.emoji }}</span> <strong>{{ idea.title }}</strong>: {{ idea.line }}</li>{% endfor %}
+    </ul>
+
+    <div class="nav actions">
+      <button type="button" class="btn primary" id="reshuffle"><span aria-hidden="true">🔀</span> Reshuffle</button>
+      <button type="button" class="btn ghost" id="restart">Start over</button>
+    </div>
+    <p class="feedback">
+      {% if feedback_url %}<a class="btn link" href="{{ feedback_url }}" target="_blank" rel="noopener">Tell us what you think <span aria-hidden="true">↗</span></a>
+      {% else %}<span class="muted">Feedback form coming soon. Tell Chaitanya directly for now!</span>{% endif %}
+    </p>
+  </section>
+</div>
+
+<!-- Loading / error states -->
+<div class="panel" id="loading" role="status" aria-live="polite" hidden>
+  <p><span class="spinner" aria-hidden="true"></span> Loading this weekend's ideas…</p>
+</div>
+<div class="panel" id="error" role="alert" hidden>
+  <h1>Couldn't load ideas</h1>
+  <p>Looks like you're offline, or the site hiccupped. Retry, or pick one of these easy ones:</p>
+  <ul class="evergreen">
+    {% for idea in evergreen %}<li><span aria-hidden="true">{{ idea.emoji }}</span> <strong>{{ idea.title }}</strong>: {{ idea.line }}</li>{% endfor %}
+  </ul>
+  <button type="button" class="btn primary" id="retry">Retry</button>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="app.js" defer></script>{% endblock %}

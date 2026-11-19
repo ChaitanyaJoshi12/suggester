@@ -10,3 +10,9 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Local preview builds (may contain unverified drafts) — never publish
+preview/
+
+# Local editor/agent settings (contain personal paths)
+.claude/

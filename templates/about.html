@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}About · {{ title }}{% endblock %}
+
+{% block main %}
+<article class="panel prose">
+  <h1>About {{ title }}</h1>
+  <p>{{ title }} is a tiny, free beta that helps you decide what to do this weekend in Gurugram, Bengaluru or Mumbai. Pick a city, a mood and what you fancy, and it suggests 3–5 ideas.</p>
+
+  <h2>How picks are made</h2>
+  <p>No AI, just simple rules. We keep things happening in your city this weekend (Friday 6 pm to Sunday night), score them on your mood and who's coming, mix up the categories, and add a little randomness so <em>Reshuffle</em> shows something new.</p>
+  <p>Every event, café and idea is checked by a human. We only show items marked as verified, hide anything expired, and hide events not re-checked in the last 10 days. Prices and times can still change, so <strong>always check the venue or ticket site before you go</strong>. We never show showtimes; follow the link to check them.</p>
+  <p>Last built: {{ built_on }}.{% if movies_on %} Film list updated: {{ movies_on }}.{% endif %}</p>
+
+  <h2>Privacy</h2>
+  <p>No accounts, no cookies, no tracking, no location. Your choices stay in your browser and are forgotten when you close the tab. Film posters load from TMDB's image server, which sees a normal web request (like any image on the web).</p>
+
+  <h2>Credits</h2>
+  <div class="credit">
+    {% if has_tmdb_logo %}<img src="tmdb-logo.svg" alt="TMDB" width="120" height="16">{% endif %}
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Film details and posters come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDB)</a>.</p>
+  </div>
+  <p>IMDb ratings are fetched via the <a href="https://www.omdbapi.com/" target="_blank" rel="noopener">OMDb API</a>. IMDb is a trademark of IMDb.com, Inc. Ratings are for information only.</p>
+  <p>Ticket and showtime links go to the original sites. We don't copy or scrape them.</p>
+
+  <h2>Feedback</h2>
+  <p>{% if feedback_url %}<a class="btn primary" href="{{ feedback_url }}" target="_blank" rel="noopener">Tell us what you think</a>{% else %}Feedback form coming soon.{% endif %}</p>
+  <p><a href="./">← Back to picking</a></p>
+</article>
+{% endblock %}

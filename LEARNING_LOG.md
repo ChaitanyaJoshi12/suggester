@@ -57,3 +57,26 @@ What each step taught me: commands, concepts and why they matter.
 - **Scoring.** Each card gets points: +3 mood tag, +2 who's coming, +1/+2 if the category suits the mood, +1 for IMDb 7.5+, plus up to 1.5 random. Highest first, but max 2 per category and 1 per venue so results aren't samey.
 - **Fallbacks.** Fewer than 3 real matches → add verified "anytime ideas" → then "closest vibes" from other categories, each clearly labelled.
 - **Timestamps in milliseconds.** Python and JS both count milliseconds since 1 Jan 1970 (UTC). Doing date maths on these plain numbers avoids timezone surprises; IST is just +5.5 hours.
+
+## Step 5 — Building the website
+
+**Commands**
+- `.venv/bin/python build.py` — tests → validate → write `docs/`. One command for everything.
+- `.venv/bin/python build.py --preview` — same, but shows unverified drafts, written to `preview/` (git-ignored).
+- `.venv/bin/python -m http.server 8766 --directory docs` — a tiny local web server, so the site works like it will on GitHub Pages.
+
+**Concepts**
+- **Templates (Jinja2).** `templates/base.html` holds the shared header/footer; `index.html` and `about.html` "extend" it and fill in `{% block %}`s. `{{ name }}` inserts a value, `{% for %}` repeats HTML for each mood or city.
+- **Generated folder.** `docs/` is *output*. Never edit it by hand; edit templates/static/data and rebuild.
+- **Relative URLs.** The site lives at `/suggester/`, not `/`, so links are written as `style.css`, not `/style.css`.
+- **Content Security Policy.** A `<meta>` tag tells the browser: only run scripts and styles from this site, only load images from here or TMDB. It even blocked my lazy blank favicon (`data:`), which is how I learned it works.
+- **Accessibility basics.** Choices are real radio buttons inside `<fieldset>`/`<legend>`, so screen readers say "Where are you this weekend? Gurugram, radio button, 1 of 3". Emoji are `aria-hidden` (decorative). The results message is in a `role="status"` area, so it's read out when it changes. Focus moves to the right place on every step.
+- **Tap vs keyboard.** Tapping a tile jumps to the next step. Keyboard users move with arrow keys and press Enter, so arrowing through choices doesn't accidentally skip ahead (`event.detail === 0` means "not a real click").
+- **`textContent`, not `innerHTML`.** Card text is inserted as plain text, so a weird title can never inject code into the page.
+- **Reduced motion.** `@media (prefers-reduced-motion: reduce)` swaps the pop and slide animations for quick fades.
+
+## Step 6 — Checking it in a browser
+
+**What I checked:** phone width (375px) and laptop width; mouse flow; keyboard-only flow (Tab, arrows, Enter); every tap target ≥ 44px tall; offline/error state (hid the data file → friendly message + Retry → works again); event, movie and fallback cards (with fake TEST data in the preview only); the empty public build says "Nothing verified … yet" instead of inventing things; no console errors.
+
+**Lesson:** testing the *unhappy* paths (offline, empty, nothing matches) found more issues than the happy path.

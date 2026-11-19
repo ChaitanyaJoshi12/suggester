@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https://image.tmdb.org; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Can't decide what to do this weekend? Pick a city and a mood.">
+  <meta name="theme-color" content="#fbf7f1">
+  <title>Suggester</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  
+  <header class="top">
+    <a class="brand" href="./"><span aria-hidden="true">🎯</span> Suggester <span class="beta">beta</span></a>
+    
+<button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
+  <span aria-hidden="true" class="sound-icon">🔇</span> <span class="sound-text">Sound off</span>
+</button>
+
+  </header>
+  <main id="main" tabindex="-1">
+    
+<noscript>
+  <div class="panel">
+    <h1>Suggester needs JavaScript</h1>
+    <p>This little site picks plans for you in your browser, which needs JavaScript switched on. Turn it on and reload, or try one of these:</p>
+    <ul class="evergreen">
+      <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
+    </ul>
+  </div>
+</noscript>
+
+<div id="app" hidden>
+  <!-- Step 1: city -->
+  <form class="step" id="step-city" data-step="city">
+    <fieldset>
+      <legend><span class="kicker">Step 1 of 3</span><span class="q">Where are you this weekend?</span></legend>
+      <div class="tiles tiles-3">
+        
+        <input type="radio" name="city" id="city-gurugram" value="gurugram" class="sr-only" required>
+        <label for="city-gurugram" class="tile"><span class="emoji" aria-hidden="true">🏙️</span><span class="tile-name">Gurugram</span></label>
+        
+        <input type="radio" name="city" id="city-bengaluru" value="bengaluru" class="sr-only" required>
+        <label for="city-bengaluru" class="tile"><span class="emoji" aria-hidden="true">🌳</span><span class="tile-name">Bengaluru</span></label>
+        
+        <input type="radio" name="city" id="city-mumbai" value="mumbai" class="sr-only" required>
+        <label for="city-mumbai" class="tile"><span class="emoji" aria-hidden="true">🌊</span><span class="tile-name">Mumbai</span></label>
+        
+      </div>
+    </fieldset>
+    <div class="nav"><button type="submit" class="btn primary">Next</button></div>
+  </form>
+
+  <!-- Step 2: mood -->
+  <form class="step" id="step-mood" data-step="mood" hidden>
+    <fieldset>
+      <legend><span class="kicker">Step 2 of 3</span><span class="q">What's the mood?</span></legend>
+      <div class="tiles tiles-2">
+        
+        <input type="radio" name="mood" id="mood-touch_grass" value="touch_grass" class="sr-only" required>
+        <label for="mood-touch_grass" class="tile mood" data-mood="touch_grass">
+          <span class="emoji" aria-hidden="true">🌿</span>
+          <span class="tile-name">Touch grass</span>
+          <span class="tile-line">Get outside and move a little.</span>
+        </label>
+        
+        <input type="radio" name="mood" id="mood-main_character" value="main_character" class="sr-only" required>
+        <label for="mood-main_character" class="tile mood" data-mood="main_character">
+          <span class="emoji" aria-hidden="true">✨</span>
+          <span class="tile-name">Main character energy</span>
+          <span class="tile-line">Go big. Do the thing you&#39;ll talk about on Monday.</span>
+        </label>
+        
+        <input type="radio" name="mood" id="mood-lowkey_lazy" value="lowkey_lazy" class="sr-only" required>
+        <label for="mood-lowkey_lazy" class="tile mood" data-mood="lowkey_lazy">
+          <span class="emoji" aria-hidden="true">🛋️</span>
+          <span class="tile-name">Lowkey lazy</span>
+          <span class="tile-line">Minimum effort, maximum comfort.</span>
+        </label>
+        
+        <input type="radio" name="mood" id="mood-squad" value="squad" class="sr-only" required>
+        <label for="mood-squad" class="tile mood" data-mood="squad">
+          <span class="emoji" aria-hidden="true">🍕</span>
+          <span class="tile-name">Squad assembled</span>
+          <span class="tile-line">Something fun for the whole gang.</span>
+        </label>
+        
+        <input type="radio" name="mood" id="mood-date_mode" value="date_mode" class="sr-only" required>
+        <label for="mood-date_mode" class="tile mood" data-mood="date_mode">
+          <span class="emoji" aria-hidden="true">💘</span>
+          <span class="tile-name">Date mode</span>
+          <span class="tile-line">Good for two, easy to talk over.</span>
+        </label>
+        
+        <input type="radio" name="mood" id="mood-empty_head" value="empty_head" class="sr-only" required>
+        <label for="mood-empty_head" class="tile mood" data-mood="empty_head">
+          <span class="emoji" aria-hidden="true">🫠</span>
+          <span class="tile-name">No thoughts head empty</span>
+          <span class="tile-line">Switch your brain off and just enjoy.</span>
+        </label>
+        
+      </div>
+    </fieldset>
+    <div class="nav">
+      <button type="button" class="btn ghost" data-back="city">Back</button>
+      <button type="submit" class="btn primary">Next</button>
+    </div>
+  </form>
+
+  <!-- Step 3: intent -->
+  <form class="step" id="step-intent" data-step="intent" hidden>
+    <fieldset>
+      <legend><span class="kicker">Step 3 of 3</span><span class="q">Something in mind?</span></legend>
+      <div class="tiles tiles-2">
+        
+        <input type="radio" name="intent" id="intent-movie" value="movie" class="sr-only" required>
+        <label for="intent-movie" class="tile"><span class="emoji" aria-hidden="true">🎬</span><span class="tile-name">A movie</span></label>
+        
+        <input type="radio" name="intent" id="intent-stage" value="stage" class="sr-only" required>
+        <label for="intent-stage" class="tile"><span class="emoji" aria-hidden="true">🎤</span><span class="tile-name">Comedy or a play</span></label>
+        
+        <input type="radio" name="intent" id="intent-music" value="music" class="sr-only" required>
+        <label for="intent-music" class="tile"><span class="emoji" aria-hidden="true">🎶</span><span class="tile-name">Live music</span></label>
+        
+        <input type="radio" name="intent" id="intent-sports" value="sports" class="sr-only" required>
+        <label for="intent-sports" class="tile"><span class="emoji" aria-hidden="true">🏏</span><span class="tile-name">Sports</span></label>
+        
+        <input type="radio" name="intent" id="intent-boardgame_cafe" value="boardgame_cafe" class="sr-only" required>
+        <label for="intent-boardgame_cafe" class="tile"><span class="emoji" aria-hidden="true">🎲</span><span class="tile-name">Board-game café</span></label>
+        
+        <input type="radio" name="intent" id="intent-surprise" value="surprise" class="sr-only" required>
+        <label for="intent-surprise" class="tile"><span class="emoji" aria-hidden="true">🎁</span><span class="tile-name">Surprise me</span></label>
+        
+      </div>
+    </fieldset>
+    <div class="nav">
+      <button type="button" class="btn ghost" data-back="mood">Back</button>
+      <button type="submit" class="btn primary">Show me ideas</button>
+    </div>
+  </form>
+
+  <!-- Results -->
+  <section class="step" id="step-results" data-step="results" hidden aria-labelledby="results-title">
+    <h1 id="results-title" class="results-title" tabindex="-1">Your weekend picks</h1>
+    <p class="context" id="results-context"></p>
+
+    <div class="refine">
+      <fieldset class="seg">
+        <legend>Who's coming?</legend>
+        <div class="seg-row">
+          
+          <input type="radio" name="who" id="who-any" value="any" class="sr-only" checked>
+          <label for="who-any">Anyone</label>
+          
+          <input type="radio" name="who" id="who-solo" value="solo" class="sr-only">
+          <label for="who-solo">Just me</label>
+          
+          <input type="radio" name="who" id="who-two" value="two" class="sr-only">
+          <label for="who-two">Two of us</label>
+          
+          <input type="radio" name="who" id="who-group" value="group" class="sr-only">
+          <label for="who-group">A group</label>
+          
+        </div>
+      </fieldset>
+      <fieldset class="seg">
+        <legend>Which day?</legend>
+        <div class="seg-row">
+          
+          <input type="radio" name="day" id="day-any" value="any" class="sr-only" checked>
+          <label for="day-any">Whole weekend</label>
+          
+          <input type="radio" name="day" id="day-sat" value="sat" class="sr-only">
+          <label for="day-sat">Saturday</label>
+          
+          <input type="radio" name="day" id="day-sun" value="sun" class="sr-only">
+          <label for="day-sun">Sunday</label>
+          
+        </div>
+      </fieldset>
+    </div>
+
+    <p class="status" id="results-status" role="status" aria-live="polite"></p>
+    <ol class="cards" id="cards" aria-label="Suggestions"></ol>
+    <ul class="evergreen" id="results-evergreen" hidden>
+      <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
+    </ul>
+
+    <div class="nav actions">
+      <button type="button" class="btn primary" id="reshuffle"><span aria-hidden="true">🔀</span> Reshuffle</button>
+      <button type="button" class="btn ghost" id="restart">Start over</button>
+    </div>
+    <p class="feedback">
+      <span class="muted">Feedback form coming soon. Tell Chaitanya directly for now!</span>
+    </p>
+  </section>
+</div>
+
+<!-- Loading / error states -->
+<div class="panel" id="loading" role="status" aria-live="polite" hidden>
+  <p><span class="spinner" aria-hidden="true"></span> Loading this weekend's ideas…</p>
+</div>
+<div class="panel" id="error" role="alert" hidden>
+  <h1>Couldn't load ideas</h1>
+  <p>Looks like you're offline, or the site hiccupped. Retry, or pick one of these easy ones:</p>
+  <ul class="evergreen">
+    <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
+  </ul>
+  <button type="button" class="btn primary" id="retry">Retry</button>
+</div>
+
+  </main>
+  <footer class="foot">
+    <a href="about.html">About &amp; credits</a>
+    <span aria-hidden="true">·</span>
+    <span>Feedback form coming soon</span>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
