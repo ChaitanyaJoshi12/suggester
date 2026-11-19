@@ -43,3 +43,17 @@ What each step taught me: commands, concepts and why they matter.
 - **Cache + fallbacks.** If a call fails, the script keeps last time's value instead of wiping it. If *everything* fails (no internet), `movies.json` is left exactly as it was.
 - **Fake APIs in tests.** `FakeApi` pretends to be TMDB/OMDb, so tests run offline and never spend real calls. This is called "dependency injection": the code accepts *how* to fetch as a parameter.
 - **Omit, don't invent.** If TMDB has no overview or runtime, that field is simply left out of the JSON.
+
+## Step 4 — Picking logic (Python + JavaScript, kept in sync)
+
+**Commands**
+- `.venv/bin/python -m unittest tests.test_picker` — run only the picker tests.
+- `osascript -l JavaScript file.js` — macOS can run JavaScript without Node. The tests use it to run the browser's picking code.
+
+**Concepts**
+- **Why two copies?** The site is static: there's no server to ask, so the browser must do the picking when you tap a mood. Python has the same rules so I can test them properly.
+- **Parity test.** `test_js_matches_python` feeds 60 random situations to both versions and checks they pick exactly the same cards. I proved it works by deliberately changing one rule in the JS. The first attempt *didn't* fail, because my fake data had no film rated between 7.0 and 7.5. Lesson: a test is only as good as the data it uses.
+- **Seeded randomness.** "Reshuffle" needs randomness, but tests need repeatable answers. A *seeded* random generator (mulberry32) gives the same sequence for the same seed, in both languages.
+- **Scoring.** Each card gets points: +3 mood tag, +2 who's coming, +1/+2 if the category suits the mood, +1 for IMDb 7.5+, plus up to 1.5 random. Highest first, but max 2 per category and 1 per venue so results aren't samey.
+- **Fallbacks.** Fewer than 3 real matches → add verified "anytime ideas" → then "closest vibes" from other categories, each clearly labelled.
+- **Timestamps in milliseconds.** Python and JS both count milliseconds since 1 Jan 1970 (UTC). Doing date maths on these plain numbers avoids timezone surprises; IST is just +5.5 hours.
