@@ -101,12 +101,21 @@
     <p class="context" id="results-context"></p>
 
     <div class="refine">
-      <fieldset class="seg moods">
+      <fieldset class="seg">
         <legend>Change the mood</legend>
         <div class="seg-row">
           {% for mood in moods %}
           <input type="radio" name="remood" id="remood-{{ mood.id }}" value="{{ mood.id }}" class="sr-only">
           <label for="remood-{{ mood.id }}"><span aria-hidden="true">{{ mood.emoji }}</span>&nbsp;{{ mood.name }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="seg">
+        <legend>What kind of plan?</legend>
+        <div class="seg-row">
+          {% for intent in intents|reverse %}
+          <input type="radio" name="reintent" id="reintent-{{ intent.id }}" value="{{ intent.id }}" class="sr-only">
+          <label for="reintent-{{ intent.id }}"><span aria-hidden="true">{{ intent.emoji }}</span>&nbsp;{{ intent.label }}</label>
           {% endfor %}
         </div>
       </fieldset>

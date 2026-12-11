@@ -98,7 +98,8 @@ var Picker = (function () {
     function add(c, label, cap, sameVenueOk) {
       if (usedIds[c.id]) return false;
       if (!sameVenueOk && c.venue && usedVenues[c.venue]) return false;
-      if (cap && (perCat[c.category] || 0) >= w.max_per_category) return false;
+      var most = c.category === "movie" ? w.max_movies_in_mix : w.max_per_category;
+      if (cap && (perCat[c.category] || 0) >= most) return false;
       picks.push({ id: c.id, label: label });
       usedIds[c.id] = true;
       if (c.venue) usedVenues[c.venue] = true;
@@ -110,6 +111,11 @@ var Picker = (function () {
     for (i = 0; i < list.length && picks.length < w.max_results; i++) add(list[i], "match", cats.length > 1);
     for (i = 0; i < list.length && picks.length < w.min_results; i++) add(list[i], "match", cats.length > 1, true);
     var matches = picks.length;
+    if (cats.length > 1) {                // films go last in a mix
+      var isFilm = {};
+      list.forEach(function (c) { if (c.category === "movie") isFilm[c.id] = true; });
+      picks = picks.filter(function (p) { return !isFilm[p.id]; }).concat(picks.filter(function (p) { return isFilm[p.id]; }));
+    }
 
     if (matches < w.min_results) {
       list = ranked(pool.filter(function (c) { return c.category === "anytime"; }), prefs, settings, rng);

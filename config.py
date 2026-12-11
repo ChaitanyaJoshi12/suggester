@@ -56,7 +56,7 @@ INTENTS = [
     {"id": "sports", "emoji": "🏏", "label": "Sports", "categories": ["sports"]},
     {"id": "boardgame_cafe", "emoji": "🎲", "label": "Board-game café", "categories": ["boardgame_cafe"]},
     {"id": "surprise", "emoji": "🎁", "label": "Surprise me",
-     "categories": ["movie", "comedy", "play", "music", "sports", "boardgame_cafe"]},
+     "categories": ["movie", "comedy", "play", "music", "sports", "boardgame_cafe", "anytime"]},
 ]
 
 # Accent colours are used as backgrounds behind dark ink text (--ink in static/style.css).
@@ -96,6 +96,7 @@ SCORING = {
     "good_rating": 1,     # movie with IMDb rating >= 7.5
     "jitter": 1.5,        # random 0..jitter added so reshuffle gives new picks
     "max_per_category": 2,
+    "max_movies_in_mix": 1,   # 40 films vs a handful of everything else: stop them taking over
     "max_results": 5,
     "min_results": 3,
 }

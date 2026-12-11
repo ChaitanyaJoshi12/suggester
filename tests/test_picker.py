@@ -95,6 +95,18 @@ class PickerTests(unittest.TestCase):
             self.assertLessEqual(sum(i.startswith("c") for i in got), 2)
             self.assertFalse("same-venue" in got and "c0" in got)
 
+    def test_films_do_not_take_over_when_reshuffling(self):
+        cards = [film(i) for i in range(30)] + [
+            event("e1", "comedy", venue="A"), event("e2", "music", venue="B"), event("e3", "play", venue="C"),
+            anytime("walk"), anytime("park")]
+        films, shown = {c["id"] for c in cards if c["category"] == "movie"}, []
+        for seed in range(1, 12):
+            r = pick(cards, prefs(intent="surprise", seed=seed, exclude=shown), SETTINGS, NOW_MS)
+            shown = [p["id"] for p in r["picks"]]
+            self.assertEqual(len(shown), 5)
+            self.assertLessEqual(len(films & set(shown)), 1)
+            self.assertNotIn(shown[0], films)
+
     def test_same_venue_allowed_when_results_are_thin(self):
         cards = [event("sat", "music", day=21, venue="Hall"), event("sun", "music", day=22, venue="Hall"), anytime("walk")]
         r = pick(cards, prefs(intent="music"), SETTINGS, NOW_MS)
@@ -106,7 +118,7 @@ class PickerTests(unittest.TestCase):
 
     def test_thin_results_fall_back_to_anytime_ideas(self):
         cards = [event("only-one"), anytime("walk"), anytime("picnic")]
-        r = pick(cards, prefs(), SETTINGS, NOW_MS)
+        r = pick(cards, prefs(intent="stage"), SETTINGS, NOW_MS)
         self.assertEqual(r["status"], "thin")
         self.assertEqual([p["label"] for p in r["picks"]], ["match", "anytime", "anytime"])
 
