@@ -243,3 +243,17 @@ What each step taught me: commands, concepts and why they matter.
 - **FLIP animation:** note where the small card was, put the big one in its final place, then animate from the old spot to the new one. Only position and scale change, so it stays smooth on phones.
 - **Don't carry a "yes" over to something else.** If someone agreed to live music and then picked a city with none, the page says so and asks again.
 - **One character, two looks.** The dealer Pip has his own body and face, but shares the hat, hands and cards with the others.
+
+## v3 build — The real site
+
+- **Stages in the address bar.** Each screen has its own ending (`#moods`, `#plans`, `#ideas`). Changing it doesn't reload the page, and the Back button works for free.
+- **Draw in colour, then turn it down.** The office is drawn once, in full colour. A CSS `grayscale` filter makes it look tired, and removing the filter *is* the colour burst.
+- **Let the pivot do the acting.** Pip's hammer arm turns around his shoulder. My first wave swung too far and hid his face, so the angle range is smaller now.
+- **Settings in one place.** Moods, activities and Pip's reasons live in `config.py`. Python writes them into the page, so there's no second copy to forget.
+- **Work out what's available, don't list it by hand.** The page asks the picker "does this city have any live music this weekend?" before showing the card.
+- **An invisible element can still take up space.** A hidden drawing took the first column of the laptop layout and pushed everything out of place.
+- **Measure sounds.** A script played each sound silently and reported its loudness and pitch. The "volume safety" tool (a compressor) was making the hammer quieter, so I removed it.
+- **`no-cors` in plain words.** Google won't let my page read its reply, so the page can't see "got it". It only knows if the message couldn't be delivered. No error means sent.
+- **Never trust a public address.** Anyone can send anything to the feedback link, so the script checks it all again: known answers only, 200 characters, no spreadsheet formulas, 120 an hour. A hidden box catches simple robots.
+- **Optional parts must fail quietly.** A missing or mistyped counter code switches that feature off. It never breaks the build.
+- **Test a pretend version first.** I ran a fake feedback server that accepted one message and dropped the next, to see both endings before using the real one.

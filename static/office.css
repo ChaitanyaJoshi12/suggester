@@ -9,7 +9,7 @@
 .office.is-broken::before { opacity: 1; }
 .office-words { position: relative; z-index: 2; flex: 1; min-height: 112px; width: 100%; max-width: 1032px; margin: 0 auto; padding: 6px 20px 12px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .office h1 { font-size: clamp(1.75rem, 7.400vw, 3.100rem); text-wrap: balance; }
-.office-words p { margin: 8px 0 0; font-size: 1.050rem; color: #564a5e; }
+.office-words p { text-wrap: balance; margin: 8px 0 0; font-size: 1.050rem; color: #564a5e; }
 .room { position: relative; flex: none; height: var(--h); }
 .o-stage { position: absolute; left: 50%; top: 0; height: var(--h); width: calc(var(--h) * 1.200); margin-left: calc(var(--h) * -.605); }
 .o-layer { position: absolute; inset: 0; } .o-layer > svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -73,8 +73,8 @@
 .glow { position: fixed; inset: 0; z-index: 40; background: radial-gradient(circle at 50% 45%, #fffdf4, #ffeac2 45%, #f9dcd6 100%); }
 
 @media (max-height: 520px) and (orientation: landscape) {      /* phone held sideways: words beside the desk */
-  .office { --h: 100svh; display: grid; grid-template-columns: minmax(220px, 36%) 1fr; }
-  .room { margin-top: -64px; } .office-words { text-align: left; } .office h1 { font-size: 1.600rem; }
+  .office { --h: calc(100svh - 68px); display: grid; grid-template-columns: minmax(220px, 36%) 1fr; }
+  .office-words { text-align: left; padding-bottom: 60px; } .office h1 { font-size: 1.600rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .office *, .office::before { animation: none !important; }

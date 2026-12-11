@@ -171,6 +171,8 @@ body:not([data-mood=""]):is([data-stage="plans"], [data-stage="ideas"]) { backgr
 .taps label { display: grid; place-items: center; min-height: 46px; padding: 4px 18px; border-radius: 99px; background: #f1e7da; font-weight: 600; cursor: pointer; } .taps label:hover { background: #e9dccb; } .taps input:checked + label { background: var(--ink); color: #fff8ef; } .taps input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
 .box { display: block; margin-bottom: 14px; font-weight: 600; } .box small { color: var(--soft); font-weight: 400; } .box textarea, .box input { display: block; width: 100%; margin-top: 6px; padding: 10px 14px; border: 2px solid #8d7f92; border-radius: 14px; background: #fff; color: var(--ink); font: 400 1rem "Figtree", sans-serif; resize: vertical; } .box :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .btn:disabled { opacity: .55; cursor: default; } .feedback-status { margin: 10px 0 0; } .feedback-status:empty { display: none; } .feedback-link { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } #feedback-thanks:focus { outline: none; } #feedback-thanks p { margin: 0; }
+@media (max-width: 350px) { .ideas-tools { flex-wrap: wrap; } }
+@media (min-width: 600px) and (max-width: 899px) { .cards { grid-template-columns: repeat(3, 1fr); } }
 /* ---------- Stages 0 to 2: the office ----------
    Everything is drawn in full colour. The grey filter comes off when the laptop breaks. */
 [data-stage="office"] { background: linear-gradient(#e0dcd7, #cfcac6 70%); }
@@ -182,7 +184,7 @@ body:not([data-mood=""]):is([data-stage="plans"], [data-stage="ideas"]) { backgr
 .office.is-broken::before { opacity: 1; }
 .office-words { position: relative; z-index: 2; flex: 1; min-height: 112px; width: 100%; max-width: 1032px; margin: 0 auto; padding: 6px 20px 12px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .office h1 { font-size: clamp(1.75rem, 7.400vw, 3.100rem); text-wrap: balance; }
-.office-words p { margin: 8px 0 0; font-size: 1.050rem; color: #564a5e; }
+.office-words p { text-wrap: balance; margin: 8px 0 0; font-size: 1.050rem; color: #564a5e; }
 .room { position: relative; flex: none; height: var(--h); }
 .o-stage { position: absolute; left: 50%; top: 0; height: var(--h); width: calc(var(--h) * 1.200); margin-left: calc(var(--h) * -.605); }
 .o-layer { position: absolute; inset: 0; } .o-layer > svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -246,8 +248,8 @@ body:not([data-mood=""]):is([data-stage="plans"], [data-stage="ideas"]) { backgr
 .glow { position: fixed; inset: 0; z-index: 40; background: radial-gradient(circle at 50% 45%, #fffdf4, #ffeac2 45%, #f9dcd6 100%); }
 
 @media (max-height: 520px) and (orientation: landscape) {      /* phone held sideways: words beside the desk */
-  .office { --h: 100svh; display: grid; grid-template-columns: minmax(220px, 36%) 1fr; }
-  .room { margin-top: -64px; } .office-words { text-align: left; } .office h1 { font-size: 1.600rem; }
+  .office { --h: calc(100svh - 68px); display: grid; grid-template-columns: minmax(220px, 36%) 1fr; }
+  .office-words { text-align: left; padding-bottom: 60px; } .office h1 { font-size: 1.600rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .office *, .office::before { animation: none !important; }
