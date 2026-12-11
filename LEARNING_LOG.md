@@ -234,3 +234,4 @@ What each step taught me: commands, concepts and why they matter.
 - **Ask late, not early.** If someone says yes before choosing a city, their choice is kept and the page simply asks "Nice. Which city?"
 - **Patterns add detail cheaply.** Pip's pinstripes are one tiny repeating pattern laid over every piece of the suit.
 - **Borrow the feeling, not the character.** Po belongs to DreamWorks, so he can't go on a public site. We kept what makes him fun (round, confident, silly) and drew our own tiger instead. He also fits Pip's world better than a human did.
+- **Loud is not the same as confident.** The bright tiger looked like a clown. Pip quietly tipping his hat at dusk, in the page's own muted colours, says "main character" better. Reusing him also meant one new arm instead of a whole new character.

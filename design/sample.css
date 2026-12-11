@@ -109,13 +109,13 @@ body[data-mood]:not([data-mood=""]) { background: linear-gradient(170deg, var(--
 @keyframes flame { 0%, 100% { transform: none; } 50% { transform: scaleY(1.120) skewX(3deg); } }
 @keyframes rise2 { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } }
 @keyframes wag { 0%, 100% { transform: none; } 50% { transform: rotate(-24deg); } }
-.card .twinkle { animation: flicker 1.800s ease-in-out infinite; }
 .stagecard .flicker { animation: flicker 2.400s ease-in-out infinite; }
 .stagecard .sway, .stagecard .lean-r, .stagecard .lean-l { animation: sway 2.600s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 .stagecard g:nth-of-type(even) > .sway { animation-delay: -1.200s; }
 .stagecard .step { animation: step .700s ease-in-out infinite; } .stagecard .flame { animation: flame 1.200s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 .stagecard .toss, .stagecard .pop1, .stagecard .steam { animation: rise2 1.800s ease-in-out infinite; } .stagecard .wag { animation: wag .500s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 100%; }
-.card .wag { animation: sway 1.800s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 100%; }
+.card .p-nod { animation: nod 5s ease-in-out infinite; transform-box: view-box; transform-origin: 178px 216px; }
+@keyframes nod { 0%, 70%, 100% { transform: none; } 80%, 88% { transform: rotate(1.400deg); } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } button.face:hover { translate: none; } }
 @media (max-width: 599px) { .card { aspect-ratio: 3 / 3.850; } .host h1 { font-size: 2.150rem; } .txt { padding: 9px 12px 10px; } .feel { font-size: .86rem; } }
 @media (max-width: 859px) {

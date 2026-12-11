@@ -67,8 +67,16 @@ var PIP = (function () {
   function pin(s) { return s.replace(/<path d="([^"]+)" fill="url\(#p(?:Suit|Sleeve|Trouser)\)"\/>/g, '$&<path d="$1" fill="url(#pPin)"/>'); }
   body = pin(body); leftArm = pin(leftArm); upper = pin(upper); fore = pin(fore);
 
+  /* the hat tip: one hand on the brim, the other in his pocket */
+  var pocketArm = pin('<path d="M238 254c30 8 46 46 54 96 4 30 4 60-2 92h-40c4-50 2-100-18-134z" fill="url(#pSleeve)"/>') + '<path d="M262 276c14 22 22 52 25 90" stroke="#a08bb5" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/><path d="M250 330q14 8 30 2" stroke="#211930" stroke-width="2" stroke-linecap="round" fill="none" opacity=".35"/>';
+  var tipArm = pin('<path d="M144 243C92 249 44 270 22 300c-10 14-8 30 6 34 26 6 66-2 92-18z" fill="url(#pSleeve)"/><path d="M15 318c3-50 20-104 36-150l36 10c-6 42-12 84-20 124-7 30-53 40-52 16z" fill="url(#pSleeve)"/>') +
+    '<path d="M22 312c4-46 18-92 32-134" stroke="#a08bb5" stroke-width="2.200" stroke-linecap="round" fill="none" opacity=".7"/><path d="M66 300q-8 12-24 16M60 284q-6 8-16 10" stroke="#211930" stroke-width="2" stroke-linecap="round" fill="none" opacity=".4"/><g fill="url(#pGold)"><circle cx="80" cy="190" r="2.200"/><circle cx="78" cy="199" r="2.200"/><circle cx="76" cy="208" r="2.200"/></g>' +
+    '<path d="M49 170l5-17 37 10-4 17z" fill="#fffaf3"/><circle cx="82" cy="170" r="2.400" fill="url(#pGold)"/>';
+  var tipHand = '<path d="M55 155c-5-18 0-34 13-41 7-4 13-2 14 4l16-8c8-3 12 5 6 10l-13 8 13-2c8 0 9 9 1 11l-13 4 8 1c6 2 5 9-1 10l-8 1c-2 4-2 8-1 12z" fill="#edceb3"/><path d="M82 119l-8 6M91 129l-11 4M92 141l-10 2" stroke="#b98878" stroke-width="1.700" stroke-linecap="round"/>';
+
   return {
     defs: defs,
+    hatTip: function (x, y, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">' + body.slice(body.indexOf('<path d="M110 424')) + pocketArm + tipArm + '<g class="p-nod">' + head + tipHand + "</g></g>"; },
     full: '<svg class="pip" id="pip" viewBox="0 0 270 676" role="img" aria-label="Pip, a suave bunny in a hat, dark glasses and a three-piece suit, dealing cards"><g transform="translate(-40 44)">' +
       body + leftArm + deck + fingers + '<g class="p-head">' + head + "</g>" + upper + fore + "</g></svg>",
     head: function (x, y, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + s + ') translate(-180 -222)">' + head + "</g>"; }
