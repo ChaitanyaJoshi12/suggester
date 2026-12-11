@@ -44,7 +44,7 @@
   var scene = "welcome", loadState = "loading";
 
   function syncApp() {
-    if (scene === "welcome") return;
+    if (scene !== "app") return;
     $("#loading").hidden = loadState !== "loading";
     $("#error").hidden = loadState !== "error";
     $("#app").hidden = loadState !== "ready";
@@ -53,21 +53,31 @@
     if (state.intent) { showStep("results"); render(false); } else { showStep(state.city ? "mood" : "city"); }
   }
 
-  function leaveIntro() {
-    scene = "app";
-    document.body.setAttribute("data-scene", "app");
+  function setScene(name, barColour) {
+    scene = name;
+    document.body.setAttribute("data-scene", name);
+    document.querySelector('meta[name="theme-color"]').content = barColour;
     $("#welcome").hidden = true;
+    window.scrollTo(0, 0);
+  }
+  var desk = Desk(function () { play("pop"); }, leaveDesk);
+
+  function toDesk() { setScene("desk", "#d8d3ca"); desk.start(); }
+
+  function toApp() {
+    setScene("app", "#fff6ee");
     $("#skip-intro").hidden = true;
-    document.querySelector('meta[name="theme-color"]').content = "#fff6ee";
     syncApp();
   }
+  function leaveDesk() { $("#desk").hidden = true; toApp(); }
+  function skipIntro() { desk.stop(); toApp(); }
 
   function initWelcome() {
     var day = new Date(Date.now() + 5.5 * 3600 * 1000).getUTCDay();   // day of the week in India
     var weekend = day === 5 || day === 6 || day === 0;
     $("#welcome-sub").textContent = weekend ? "It's the weekend. Let's not waste it." : "Planning ahead? Respect.";
-    $("#lets-go").addEventListener("click", function () { play("pop"); leaveIntro(); });
-    $("#skip-intro").addEventListener("click", leaveIntro);
+    $("#lets-go").addEventListener("click", function () { play("pop"); toDesk(); });
+    $("#skip-intro").addEventListener("click", skipIntro);
   }
 
   function load() {

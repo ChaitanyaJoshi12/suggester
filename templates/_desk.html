@@ -1,0 +1,58 @@
+<!-- Scene 2: the desk. Colours are CSS variables, so the whole scene can flood with colour. -->
+<section class="desk" id="desk" data-taps="0" aria-labelledby="desk-line" hidden>
+  <div class="desk-words"><h1 id="desk-line">Ugh. This again.</h1></div>
+  <div class="stage-wrap">
+    <div class="surface"></div>
+    <div class="stage">
+      <span class="rays" aria-hidden="true"></span>
+      <svg class="desk-art" viewBox="0 0 900 520" aria-hidden="true" focusable="false">
+        <!-- wall: calendar where every day is Monday, and a clock -->
+        <g><rect class="c-paper" x="700" y="70" width="120" height="132" rx="10"/><path class="c-note2" d="M710 70h100q10 0 10 10v24H700V80q0-10 10-10z"/>
+          <text class="cal" x="760" y="94">THIS WEEK</text><text class="cal big" x="760" y="148">MON</text><text class="cal" x="760" y="174">MON MON</text><text class="cal" x="760" y="190">MON MON</text></g>
+        <!-- sticky notes -->
+        <g class="note n1"><path class="c-note1" d="M276 28h84v72h-84z"/><text x="318" y="60">assignment</text><text x="318" y="77">due!!</text></g>
+        <g class="note n2"><path class="c-note2" d="M404 18h84v72h-84z"/><text x="446" y="50">reply to</text><text x="446" y="67">EVERYONE</text></g>
+        <g class="note n3"><path class="c-note3" d="M534 30h84v72h-84z"/><text x="576" y="62">gym?</text><text x="576" y="79">(lol no)</text></g>
+        <!-- lamp -->
+        <path class="c-lampline" d="M150 372L112 250L190 160"/><ellipse class="c-dark" cx="150" cy="374" rx="46" ry="9"/>
+        <path class="c-lamp" d="M176 138l58 44-48 34q-34-34-10-78z"/><circle class="c-bulb" cx="214" cy="204" r="13"/>
+        <!-- files on the right -->
+        <g><rect class="c-note1" x="692" y="356" width="132" height="20" rx="4"/><rect class="c-paper" x="702" y="336" width="118" height="20" rx="4"/><rect class="c-note3" x="688" y="316" width="128" height="20" rx="4"/><rect class="c-note2" x="704" y="296" width="106" height="20" rx="4"/></g>
+      </svg>
+
+      <button type="button" class="laptop" id="laptop" aria-label="Break the laptop, tap 3 times" aria-describedby="desk-caption">
+        <svg class="laptop-art" viewBox="0 0 380 260" aria-hidden="true" focusable="false">
+          <rect class="c-laptop" x="20" y="0" width="340" height="234" rx="16"/><rect class="c-dark" x="28" y="8" width="324" height="210" rx="9"/>
+          <path class="c-laptop" d="M0 234h380v8q0 16-16 16H16q-16 0-16-16z"/><path class="c-dark" d="M150 234h80q0 9-9 9h-62q-9 0-9-9z"/>
+        </svg>
+        <span class="screen" id="screen">
+          <span class="screen-light"></span>
+          <svg class="inbox" viewBox="0 0 316 202" aria-hidden="true" focusable="false">
+            <rect class="c-screen" width="316" height="202" rx="6"/><path class="c-bar" d="M6 0h304q6 0 6 6v28H0V6q0-6 6-6z"/>
+            <text class="mail head" x="12" y="23">Inbox (4,327)</text><rect class="c-urgent" x="236" y="8" width="70" height="19" rx="9.500"/><text class="mail pill-text" x="271" y="22">URGENT</text>
+            <circle class="c-dot" cx="18" cy="52" r="7"/><text class="mail" x="34" y="57">Quick call?</text><text class="mail time" x="304" y="57">8:02</text><path class="c-rule" d="M0 66h316v1h-316z"/><circle class="c-dot" cx="18" cy="80" r="7"/><text class="mail" x="34" y="85">Re: Re: Re: final_v7</text><text class="mail time" x="304" y="85">8:04</text><path class="c-rule" d="M0 94h316v1h-316z"/><circle class="c-dot" cx="18" cy="108" r="7"/><text class="mail" x="34" y="113">Gentle reminder!!</text><text class="mail time" x="304" y="113">8:05</text><path class="c-rule" d="M0 122h316v1h-316z"/><circle class="c-dot" cx="18" cy="136" r="7"/><text class="mail" x="34" y="141">Assignment due TODAY</text><text class="mail time" x="304" y="141">8:05</text><path class="c-rule" d="M0 150h316v1h-316z"/><circle class="c-dot" cx="18" cy="164" r="7"/><text class="mail" x="34" y="169">Per my last email…</text><text class="mail time" x="304" y="169">8:06</text><path class="c-rule" d="M0 178h316v1h-316z"/><circle class="c-dot" cx="18" cy="192" r="7"/><text class="mail" x="34" y="197">Sunday work??</text><text class="mail time" x="304" y="197">8:07</text><path class="c-rule" d="M0 206h316v1h-316z"/>
+          </svg>
+          <svg class="cracks" viewBox="0 0 316 202" aria-hidden="true" focusable="false"><g class="crack-1"><path pathLength="1" d="M165 104L140 84L130 76"/><path pathLength="1" d="M165 104L184 84L198 73"/><path pathLength="1" d="M165 104L193 98L210 93"/><path pathLength="1" d="M165 104L172 122L179 131"/><path pathLength="1" d="M165 104L134 109L116 117"/></g><g class="crack-2"><path pathLength="1" d="M165 104L140 84L105 54L73 24L40 0"/><path pathLength="1" d="M165 104L165 83L153 45L158 28L150 0"/><path pathLength="1" d="M165 104L184 84L214 46L234 22L262 0"/><path pathLength="1" d="M165 104L193 98L236 85L284 81L316 74"/><path pathLength="1" d="M165 104L196 118L234 131L285 146L316 160"/><path pathLength="1" d="M165 104L172 122L189 158L198 180L214 202"/><path pathLength="1" d="M165 104L148 126L131 155L115 176L96 202"/><path pathLength="1" d="M165 104L134 109L82 128L35 136L0 148"/><path pathLength="1" d="M165 104L136 97L82 75L44 67L0 52"/><path pathLength="1" d="M105 54L153 45"/><path pathLength="1" d="M153 45L214 46"/><path pathLength="1" d="M236 85L234 131"/><path pathLength="1" d="M234 131L189 158"/><path pathLength="1" d="M131 155L82 128"/><path pathLength="1" d="M82 75L105 54"/></g></svg>
+          <span class="shards"><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span></span>
+          <span class="ring"></span><span class="tap-label">Tap to break it</span>
+        </span>
+      </button>
+
+      <svg class="desk-art front" viewBox="0 0 900 520" aria-hidden="true" focusable="false">
+        <!-- droopy plant -->
+        <g class="plant"><path class="leaf l1 c-leaf" d="M296 424q-4-50-34-58q-14 34 34 58z"/><path class="leaf l2 c-leaf2" d="M296 424q-16-64 4-84q24 30-4 84z"/><path class="leaf l3 c-leaf" d="M296 424q4-50 34-58q14 34-34 58z"/>
+          <path class="c-pot" d="M270 420h52l-7 46q-1 6-7 6h-24q-6 0-7-6z"/></g>
+        <!-- papers -->
+        <g class="paper p1"><path class="c-paper" d="M352 440l96-10 8 52-100 10z"/><path class="c-ink-line" d="M366 450l68-7M368 461l70-7M370 472l48-5"/></g>
+        <g class="paper p2"><path class="c-paper" d="M430 428l92 8-6 54-94-8z"/><path class="c-ink-line" d="M442 443l64 5M441 454l66 6M440 465l40 4"/></g>
+        <g class="paper p3"><path class="c-paper" d="M176 412l74-6 6 44-78 6z"/><path class="c-ink-line" d="M188 422l50-4M189 432l50-4"/></g>
+        <g class="paper p4"><path class="c-paper" d="M672 418l80 6-4 44-82-6z"/><path class="c-ink-line" d="M684 431l52 4M683 441l54 4"/></g>
+        <!-- mug -->
+        <g class="mug"><path class="c-mugline" d="M606 426h8q16 0 16 15t-16 15h-8"/><path class="c-mug" d="M556 412h52v48q0 12-12 12h-28q-12 0-12-12z"/><ellipse class="c-dark" cx="582" cy="413" rx="26" ry="5"/><text class="mug-text" x="582" y="447">ugh</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="desk-foot"><p id="desk-caption">Don't worry, it's a fake one. The real one costs way more. This one's free.</p></div>
+  <p class="sr-only" id="desk-status" role="status"></p>
+</section>
+<div class="glow" id="glow" aria-hidden="true" hidden></div>

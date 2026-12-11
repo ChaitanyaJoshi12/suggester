@@ -33,6 +33,11 @@ class ContrastTests(unittest.TestCase):
         for bg in DUSK:
             self.assertGreaterEqual(contrast(INK, bg), 4.5)
 
+    def test_ink_on_the_desk(self):
+        for bg in ["#d8d3ca", "#b9afa3", "#ff9a6c", "#cdc6b1", "#c4bab4", "#bfc2b8", "#ffe14d", "#ff8fb3", "#7ff0d2"]:
+            with self.subTest(bg=bg):
+                self.assertGreaterEqual(contrast(INK, bg), 4.5)
+
     def test_test_colours_match_the_stylesheet(self):
         css = (Path(__file__).parent.parent / "static" / "style.css").read_text()
         for colour in [INK, MUTED, PAPER, *DUSK]:

@@ -152,3 +152,13 @@ What each step taught me: commands, concepts and why they matter.
 - **Drawing with code.** The skyline is inline SVG: shapes described as text. It's tiny and stays sharp on any screen.
 - **Never hide the words.** The first version faded the headline in, and a screenshot caught it nearly invisible. Now the words only slide, so they can always be read.
 - **Look at several sizes.** The first skyline looked fine on a phone but stopped short on a laptop.
+
+## Redesign 2 — The desk and the 3-tap break
+
+- **One number runs the scene.** The page stores the tap count (`data-taps="0"` to `"3"`), and the CSS decides what each number looks like: small crack, big cracks, smash. The JavaScript mostly just counts.
+- **Colour flood with variables.** Every object uses a named colour like `--mug`. Breaking the laptop swaps the whole list from grey to bright, so the scene changes at once.
+- **Drawing cracks.** A crack is a line with one long dash, hidden by sliding the dash out of view. Sliding it back makes the line look like it's being drawn.
+- **Shards that fit.** The shards are cut along the same lines as the cracks (`clip-path` cuts a shape out of a box), so it looks like one screen breaking.
+- **A real button.** The laptop is a `<button>`, so Enter, Space and screen readers work without extra code.
+- **Reduced motion is its own design.** No shaking, shards or flying paper. The cracks just appear and the light fades in.
+- **Freeze the action.** I paused the smash partway and took a screenshot. That showed light washing over the words, which is too quick to notice at full speed.
