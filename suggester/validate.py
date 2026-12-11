@@ -130,7 +130,7 @@ def validate_item(item, city=None, today=None):
             err("events need a venue")
     if start and end and end <= start:
         err("end must be after start")
-    if cat == "boardgame_cafe" and item["venue"] is None:
+    if cat in ("boardgame_cafe", "cafe") and item["venue"] is None:
         err("board-game cafés need a venue")
 
     for f in ["verified_on", "expires_on"]:

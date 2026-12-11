@@ -89,7 +89,7 @@ Copy this into the `"items"` list of the right city file. Every field must be pr
 }
 ```
 
-- `category`: `comedy`, `play`, `music`, `sports` (events: need start and venue; set `end` to `null` if the listing does not say), `boardgame_cafe` (needs venue), `anytime`.
+- `category`: `comedy`, `play`, `music`, `sports` (events: need start and venue; set `end` to `null` if the listing does not say), `boardgame_cafe` and `cafe` (need venue), `anytime` (parks, walks, museums; shown as "Out and about").
 - `mood_tags`: `touch_grass`, `main_character`, `lowkey_lazy`, `squad`, `date_mode`, `empty_head`.
 - `who_tags`: `solo`, `two`, `group`.
 - **To publish an item:** after you've checked it yourself, set `"verified": true` and `"verified_on": "YYYY-MM-DD"` (today).
@@ -98,6 +98,7 @@ Copy this into the `"items"` list of the right city file. Every field must be pr
 ## Settings
 
 `config.py` has everything you might tweak: moods (names, lines, colours, Pip's pick and why), activities, feedback questions, scoring weights, and the showtimes link per city.
+Every search shows 5 ideas (`results` in `SCORING`). If there aren't 5 of the real thing, the gaps are filled from that activity's `related` list, in order, and labelled "Also fits".
 If you change scoring rules in `suggester/picker.py`, change `static/picker.js` the same way. `tests/test_picker.py` will fail until they match.
 
 ## Visit counter and feedback

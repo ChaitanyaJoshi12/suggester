@@ -1,4 +1,4 @@
-var CONFIG = {"moods": [{"id": "empty_head", "art": "fried", "back": "movie", "name": "Brain: fried", "line": "Zero effort, please.", "good_for": "A light film, a few easy laughs", "weekend": "brain-off", "best": "movie", "why": "Sit back, switch off, let the screen do the work.", "mix": ["movie", "stage", "outdoors"], "a": "#eaf1f4", "b": "#b9cfdb", "c": "#8ea9c3"}, {"id": "lowkey_lazy", "art": "cozy", "back": "home", "name": "Cozy mode", "line": "Blanket. Snacks. Bliss.", "good_for": "Slow cafés, a good film, staying warm", "weekend": "cozy", "best": "movie", "why": "Good film, comfy seat, phone on silent.", "mix": ["movie", "boardgame_cafe", "outdoors"], "a": "#f3e9f5", "b": "#cfbfe0", "c": "#a594c5"}, {"id": "touch_grass", "art": "grass", "back": "walk", "name": "Touch grass", "line": "Need air. And a tree.", "good_for": "Parks, long walks, open skies", "weekend": "fresh-air", "best": "outdoors", "why": "Trees, fresh air and zero notifications.", "mix": ["outdoors", "boardgame_cafe", "music"], "a": "#f3f1d8", "b": "#bdd2ab", "c": "#83ab93"}, {"id": "squad", "art": "squad", "back": "games", "name": "Squad up", "line": "People over plans.", "good_for": "Board games, comedy nights", "weekend": "squad", "best": "boardgame_cafe", "why": "One table, big laughs, mild betrayal.", "mix": ["boardgame_cafe", "stage", "music"], "a": "#fdefd2", "b": "#f2cb93", "c": "#d99d68"}, {"id": "main_character", "art": "main", "back": "gig", "name": "Main character", "line": "The city's your film set.", "good_for": "Live gigs, big nights out", "weekend": "main-character", "best": "music", "why": "Lights, music, and you in the middle of it.", "mix": ["music", "stage", "outdoors"], "a": "#fbe3d0", "b": "#e8a58d", "c": "#b96f8b"}, {"id": "date_mode", "art": "date", "back": "dinner", "name": "Date mode", "line": "Just us two. No chaos.", "good_for": "A play, a gig, a long dinner", "weekend": "date", "best": "stage", "why": "Laugh together first. Dinner after.", "mix": ["stage", "outdoors", "music"], "a": "#f9dcd6", "b": "#cf8fa3", "c": "#70517b"}], "activities": [{"id": "movie", "art": "movie", "name": "Movie", "why": "Big screen, bigger popcorn."}, {"id": "stage", "art": "standup", "name": "Stand-up or a play", "why": "Good jokes, good stories, great seats."}, {"id": "music", "art": "gig", "name": "Live music", "why": "Loud, live and worth the late night."}, {"id": "boardgame_cafe", "art": "games", "name": "Board games", "why": "Dice, snacks and a little drama."}, {"id": "outdoors", "art": "walk", "name": "Out and about", "why": "Fresh air, nice views, no big plan."}, {"id": "surprise", "art": "surprise", "name": "Surprise me", "why": ""}], "counter": "chaitanyawebsite", "endpoint": "https://script.google.com/macros/s/AKfycbyHJ5JgBHL8LvzW_AU1v_KgQf99NQ51q0TdCpirnZj7_1ALfZNe9VkG9MP9zofsvRue/exec"};
+var CONFIG = {"moods": [{"id": "empty_head", "art": "fried", "back": "movie", "name": "Brain: fried", "line": "Zero effort, please.", "good_for": "A light film, a few easy laughs", "weekend": "brain-off", "best": "movie", "why": "Sit back, switch off, let the screen do the work.", "mix": ["movie", "stage", "outdoors"], "a": "#eaf1f4", "b": "#b9cfdb", "c": "#8ea9c3"}, {"id": "lowkey_lazy", "art": "cozy", "back": "home", "name": "Cozy mode", "line": "Blanket. Snacks. Bliss.", "good_for": "Slow cafés, a good film, staying warm", "weekend": "cozy", "best": "cafe", "why": "Warm cup, soft chair, nowhere to be.", "mix": ["cafe", "movie", "boardgame_cafe"], "a": "#f3e9f5", "b": "#cfbfe0", "c": "#a594c5"}, {"id": "touch_grass", "art": "grass", "back": "walk", "name": "Touch grass", "line": "Need air. And a tree.", "good_for": "Parks, long walks, open skies", "weekend": "fresh-air", "best": "outdoors", "why": "Trees, fresh air and zero notifications.", "mix": ["outdoors", "cafe", "music"], "a": "#f3f1d8", "b": "#bdd2ab", "c": "#83ab93"}, {"id": "squad", "art": "squad", "back": "games", "name": "Squad up", "line": "People over plans.", "good_for": "Board games, comedy nights", "weekend": "squad", "best": "boardgame_cafe", "why": "One table, big laughs, mild betrayal.", "mix": ["boardgame_cafe", "stage", "music"], "a": "#fdefd2", "b": "#f2cb93", "c": "#d99d68"}, {"id": "main_character", "art": "main", "back": "gig", "name": "Main character", "line": "The city's your film set.", "good_for": "Live gigs, big nights out", "weekend": "main-character", "best": "music", "why": "Lights, music, and you in the middle of it.", "mix": ["music", "stage", "outdoors"], "a": "#fbe3d0", "b": "#e8a58d", "c": "#b96f8b"}, {"id": "date_mode", "art": "date", "back": "dinner", "name": "Date mode", "line": "Just us two. No chaos.", "good_for": "A show, a cosy café, a long dinner", "weekend": "date", "best": "stage", "why": "Laugh together first. Dinner after.", "mix": ["stage", "cafe", "outdoors"], "a": "#f9dcd6", "b": "#cf8fa3", "c": "#70517b"}], "activities": [{"id": "movie", "art": "movie", "name": "Movie", "why": "Big screen, bigger popcorn."}, {"id": "stage", "art": "standup", "name": "Stand-up or a play", "why": "Good jokes, good stories, great seats."}, {"id": "music", "art": "gig", "name": "Live music", "why": "Loud, live and worth the late night."}, {"id": "boardgame_cafe", "art": "games", "name": "Board games", "why": "Dice, snacks and a little drama."}, {"id": "cafe", "art": "cafe", "name": "Cafés", "why": "Good coffee, a corner table, no clock."}, {"id": "outdoors", "art": "walk", "name": "Out and about", "why": "Fresh air, nice views, no big plan."}, {"id": "surprise", "art": "surprise", "name": "Surprise me", "why": ""}], "counter": "chaitanyawebsite", "endpoint": "https://script.google.com/macros/s/AKfycbyHJ5JgBHL8LvzW_AU1v_KgQf99NQ51q0TdCpirnZj7_1ALfZNe9VkG9MP9zofsvRue/exec"};
 /* Suggester picking rules: a copy of suggester/picker.py for the browser.
    tests/test_picker.py runs this file and checks it agrees with Python.
    No DOM code here, so it can run outside a browser. */
@@ -67,9 +67,7 @@ var Picker = (function () {
     if (prefs.who !== "any" && c.who_tags.indexOf(prefs.who) >= 0) s += w.who_tag;
     s += w.fit * (((settings.fit[prefs.mood]) || {})[c.category] || 0);
     if ((c.rating || 0) >= 7.5) s += w.good_rating;
-    s += w.jitter * rng();
-    if ((prefs.exclude || []).indexOf(c.id) >= 0) s -= 100;
-    return s;
+    return s + w.jitter * rng();
   }
   function ranked(cards, prefs, settings, rng) {
     var scored = cards.map(function (c) { return [score(c, prefs, settings, rng), c]; });
@@ -83,51 +81,53 @@ var Picker = (function () {
   function pick(cards, prefs, settings, now) {
     var w = settings.scoring;
     var rng = rngFromSeed(prefs.seed || 1);
-    var cats = settings.intents[prefs.intent];
+    var cats = settings.intents[prefs.intent], mixed = cats.length > 1, seen = prefs.exclude || [];
     var win = dayWindow(now, prefs.day);
 
     var pool = cards.filter(function (c) {
       return (c.city === prefs.city || c.city === "*") &&
         visibleNow(c, now, settings.event_max_age_days) && available(c, win, now);
     });
-    var strict = pool.filter(function (c) {
-      return cats.indexOf(c.category) >= 0 &&
-        (prefs.who === "any" || c.who_tags.indexOf(prefs.who) >= 0);
-    });
+    var fits = pool.filter(function (c) { return prefs.who === "any" || c.who_tags.indexOf(prefs.who) >= 0; });
+    function rank(list) { return ranked(list, prefs, settings, rng); }
+    function isSeen(c) { return seen.indexOf(c.id) >= 0; }
 
     var picks = [], usedIds = {}, usedVenues = {}, perCat = {};
-    function add(c, label, cap, sameVenueOk) {
-      if (usedIds[c.id]) return false;
-      if (!sameVenueOk && c.venue && usedVenues[c.venue]) return false;
-      var most = c.category === "movie" ? w.max_movies_in_mix : w.max_per_category;
-      if (cap && (perCat[c.category] || 0) >= most) return false;
-      picks.push({ id: c.id, label: label });
-      usedIds[c.id] = true;
-      if (c.venue) usedVenues[c.venue] = true;
-      perCat[c.category] = (perCat[c.category] || 0) + 1;
-      return true;
+    function addAll(list, label, capped, sameVenueOk) {
+      list.forEach(function (c) {
+        if (picks.length >= w.results || usedIds[c.id]) return;
+        if (!sameVenueOk && c.venue && usedVenues[c.venue]) return;
+        var most = c.category === "movie" ? w.max_movies_in_mix : w.max_per_category;
+        if (capped && (perCat[c.category] || 0) >= most) return;
+        picks.push({ id: c.id, label: label });
+        usedIds[c.id] = true;
+        if (c.venue) usedVenues[c.venue] = true;
+        perCat[c.category] = (perCat[c.category] || 0) + 1;
+      });
     }
 
-    var list = ranked(strict, prefs, settings, rng), i;
-    for (i = 0; i < list.length && picks.length < w.max_results; i++) add(list[i], "match", cats.length > 1);
-    for (i = 0; i < list.length && picks.length < w.min_results; i++) add(list[i], "match", cats.length > 1, true);
-    var matches = picks.length;
-    if (cats.length > 1) {                // films go last in a mix
+    var exact = rank(fits.filter(function (c) { return cats.indexOf(c.category) >= 0; })), related = [];
+    settings.related[prefs.intent].forEach(function (cat) {
+      if (cats.indexOf(cat) < 0) related = related.concat(rank(fits.filter(function (c) { return c.category === cat; })));
+    });
+
+    [false, true].forEach(function (repeats) {
+      var mine = exact.filter(function (c) { return isSeen(c) === repeats; });
+      addAll(mine, "match", mixed);
+      addAll(mine, "match", mixed, true);      // a second show at one venue beats a filler
+      addAll(related.filter(function (c) { return isSeen(c) === repeats; }), "related", false);
+    });
+    var rest = rank(pool);
+    addAll(rest.filter(function (c) { return !isSeen(c); }), "closest", true);
+    addAll(rest, "closest", true);
+
+    if (mixed) {                               // films go last in a mix
       var isFilm = {};
-      list.forEach(function (c) { if (c.category === "movie") isFilm[c.id] = true; });
+      pool.forEach(function (c) { if (c.category === "movie") isFilm[c.id] = true; });
       picks = picks.filter(function (p) { return !isFilm[p.id]; }).concat(picks.filter(function (p) { return isFilm[p.id]; }));
     }
-
-    if (matches < w.min_results) {
-      list = ranked(pool.filter(function (c) { return c.category === "anytime"; }), prefs, settings, rng);
-      for (i = 0; i < list.length && picks.length < w.min_results; i++) add(list[i], "anytime", false);
-    }
-    if (picks.length < w.min_results) {
-      list = ranked(pool.filter(function (c) { return c.category !== "anytime"; }), prefs, settings, rng);
-      for (i = 0; i < list.length && picks.length < w.min_results; i++) add(list[i], "closest", true);
-    }
-    var status = matches >= w.min_results ? "ok" : (matches ? "thin" : "none");
-    return { status: status, picks: picks };
+    var matches = picks.filter(function (p) { return p.label === "match"; }).length;
+    return { status: !exact.length ? "none" : matches >= w.results ? "ok" : "thin", picks: picks };
   }
 
   return { pick: pick, rngFromSeed: rngFromSeed, weekendWindow: weekendWindow, dayWindow: dayWindow };
@@ -488,6 +488,23 @@ var SCENES = (function () {
     P(54, 150, .84, mix(C, { laugh: 1 })) + P(125, 136, .84, mix(D, {})) + P(198, 136, .84, mix(A, { laugh: 1, top: "#8f7fae" })) + P(268, 150, .84, mix(E, { top: "#83ab93" })) +
     '<ellipse cx="160" cy="204" rx="176" ry="42" fill="#8f5a41"/><ellipse cx="160" cy="198" rx="176" ry="42" fill="url(#gWood)"/><path d="M104 178h112l18 34H86z" fill="#fffaf3"/><g fill="#7ba5a0"><path d="M112 182h18l-2 8h-19zM148 182h18v8h-18zM184 182h18l3 8h-19zM128 190h20v8h-21zM166 190h19l2 8h-21zM106 198h21l-2 9h-23zM147 198h20v9h-20zM187 198h21l4 9h-23z"/></g>' +
     '<g fill="#c4606a" transform="translate(144 160)"><circle cx="9" cy="5" r="5"/><path d="M3 10h12l8 7-7 2 4 10H-2l4-10-7-2z"/></g><g fill="#4f7a80" transform="translate(176 172) scale(.9)"><circle cx="9" cy="5" r="5"/><path d="M3 10h12l8 7-7 2 4 10H-2l4-10-7-2z"/></g><g transform="rotate(14 72 196)"><rect x="62" y="186" width="17" height="17" rx="3.500" fill="#fffaf3"/><g fill="#33283d"><circle cx="66.500" cy="190.500" r="1.700"/><circle cx="74.500" cy="198.500" r="1.700"/><circle cx="70.500" cy="194.500" r="1.700"/></g></g><g><path d="M244 184h18l-2 18h-14z" fill="#fffaf3"/><ellipse cx="253" cy="184" rx="9" ry="2.500" fill="#8d5b4c"/></g>');
+  S.cafe = wrap("Two people talking over coffee at a window table in a café",
+    '<rect width="320" height="232" fill="url(#gCafe)"/><rect x="72" y="18" width="176" height="122" rx="10" fill="#8f5a41"/><rect x="79" y="25" width="162" height="108" rx="5" fill="url(#gDay)"/><path d="M79 112q44-24 84-6 40-20 78 2v25H79z" fill="url(#gHill)"/><path d="M160 25v108" stroke="#8f5a41" stroke-width="6"/>' +
+    '<path d="M66 12h188l8 26q-12 9-25 0-12 9-25 0-12 9-26 0-13 9-26 0-13 9-26 0-12 9-25 0-13 9-25 0-12 9-26 0z" fill="#fffaf3"/><path d="M93 12h27l-3 26q-12 9-24 0zM147 12h26v26q-13 9-26 0zM200 12h27l8 26q-12 9-24 0z" fill="#c4606a" opacity=".85"/>' +
+    '<path d="M28 0v46" stroke="#4a3a5e" stroke-width="2.200"/><path d="M10 64q2-20 18-20t18 20z" fill="#5f8f78"/><path d="M292 0v46" stroke="#4a3a5e" stroke-width="2.200"/><path d="M274 64q2-20 18-20t18 20z" fill="#5f8f78"/><circle class="flicker" cx="28" cy="72" r="46" fill="url(#gGlow)" opacity=".7"/><circle class="flicker" cx="292" cy="72" r="46" fill="url(#gGlow)" opacity=".7"/>' +
+    P(84, 148, 1, mix(A, { laugh: 1, top: "#5f8f78" })) + P(236, 148, 1, mix(B, { glasses: 1, top: "#8f7fae", flip: 1 })) +
+    '<ellipse cx="160" cy="212" rx="150" ry="34" fill="#8f5a41"/><ellipse cx="160" cy="206" rx="150" ry="34" fill="url(#gWood)"/><g transform="translate(88 184)"><ellipse cx="11" cy="22" rx="19" ry="4" fill="#f3e4d2"/><path d="M0 4h22v8q0 9-9 9H9Q0 21 0 12z" fill="#fffaf3"/><path d="M22 7q8 0 7 6t-9 4" stroke="#fffaf3" stroke-width="3" fill="none"/><ellipse cx="11" cy="4" rx="11" ry="3" fill="#8d5b4c"/><path class="steam" d="M7-4q-5-6 0-11t0-9M15-4q-5-6 0-11t0-9" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none"/></g><g transform="translate(204 184)"><ellipse cx="11" cy="22" rx="19" ry="4" fill="#fffaf3"/><path d="M0 4h22v8q0 9-9 9H9Q0 21 0 12z" fill="#c4606a"/><path d="M22 7q8 0 7 6t-9 4" stroke="#c4606a" stroke-width="3" fill="none"/><ellipse cx="11" cy="4" rx="11" ry="3" fill="#8d5b4c"/><path class="steam" d="M7-4q-5-6 0-11t0-9M15-4q-5-6 0-11t0-9" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none"/></g><path d="M151 200l3-26h12l3 26q-9 5-18 0z" fill="#7ba5a0"/><path d="M160 176q-2-14-11-20M160 176q1-18 9-24M160 176v-26" stroke="#5f8f78" stroke-width="2.200" fill="none"/><g fill="#d98d80"><circle cx="148" cy="154" r="5.500"/><circle cx="170" cy="150" r="5.500"/></g><circle cx="160" cy="146" r="6" fill="#e6b25f"/>');
+  S.counter = wrap("A café counter with fresh bakes, plants and a steaming cup",
+    '<rect width="320" height="232" fill="url(#gRoom)"/><circle class="flicker" cx="160" cy="70" r="110" fill="url(#gGlow)" opacity=".7"/><rect x="22" y="22" width="112" height="76" rx="6" fill="#4a3a5e"/><g stroke="#fff1e0" stroke-width="2.600" stroke-linecap="round" opacity=".85"><path d="M36 40h40M36 54h62M36 68h52M36 82h58"/><path d="M114 40h8M114 54h8M114 68h8M114 82h8" stroke="#e6b25f"/></g>' +
+    '<path d="M166 52h134v7H166zM166 98h134v7H166z" fill="#a66a4f"/><g><rect x="176" y="30" width="14" height="22" rx="3" fill="#83ab93"/><rect x="196" y="26" width="14" height="26" rx="3" fill="#d98d80"/><rect x="216" y="32" width="14" height="20" rx="3" fill="#e6b25f"/><path d="M256 52l-3-14h22l-3 14z" fill="#fffaf3"/><path d="M264 38c-14-14-2-24-1-26 12 8 12 16 4 26 10-12 20-8 22-8-2 8-14 12-22 8-10 2-20-2-24-8 10-2 18 2 21 8z" fill="#6f9a78"/><path d="M230 98V84h20v14z" fill="#fffaf3"/><path d="M250 88q6 0 5 4t-6 3" stroke="#fffaf3" stroke-width="2" fill="none"/><path d="M262 98q0-14 13-14t13 14z" fill="#b96f8b"/></g>' +
+    '<path d="M0 168h320v64H0z" fill="#8f5a41"/><path d="M0 160h320v16H0z" fill="url(#gWood)"/><g stroke="#7a4a36" stroke-width="2" opacity=".6"><path d="M54 178v54M108 178v54M162 178v54M216 178v54M270 178v54"/></g>' +
+    '<g><path d="M34 160v-38q0-12 12-12h92q12 0 12 12v38z" fill="#fffaf3" opacity=".75"/><path d="M34 136h116" stroke="#a66a4f" stroke-width="3"/><g fill="#d99d58" stroke="#b8763c" stroke-width="1.600"><path d="M44 134q2-13 14-13t14 13q-6-5-14-5t-14 5zM80 134q2-13 14-13t14 13q-6-5-14-5t-14 5zM116 134q2-13 14-13t14 13q-6-5-14-5t-14 5z"/></g><g><path d="M46 158v-12h24v12zM82 158v-12h24v12z" fill="#8d5b4c"/><path d="M46 146h24v4H46zM82 146h24v4H82z" fill="#f9dcd6"/><circle cx="58" cy="143" r="3" fill="#c4606a"/><circle cx="94" cy="143" r="3" fill="#c4606a"/><path d="M118 158l3-11h18l3 11z" fill="#e6b25f"/><path d="M117 148q2-9 13-9t13 9z" fill="#8d5b4c"/></g><path d="M34 160v-38q0-12 12-12h92q12 0 12 12v38" stroke="#a66a4f" stroke-width="3" fill="none"/></g>' +
+    '<g transform="translate(186 118) scale(1.750)"><g transform="translate(0 0)"><ellipse cx="11" cy="22" rx="19" ry="4" fill="#fffaf3"/><path d="M0 4h22v8q0 9-9 9H9Q0 21 0 12z" fill="#c4606a"/><path d="M22 7q8 0 7 6t-9 4" stroke="#c4606a" stroke-width="3" fill="none"/><ellipse cx="11" cy="4" rx="11" ry="3" fill="#8d5b4c"/><path class="steam" d="M7-4q-5-6 0-11t0-9M15-4q-5-6 0-11t0-9" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none"/></g></g><path d="M262 160l4-26h24l4 26z" fill="#83ab93"/><path d="M278 134c-12-10-8-22-4-28 8 6 10 16 4 28 4-12 14-16 22-14-2 10-10 16-22 14-10 2-18-4-20-12 8-2 16 2 20 12z" fill="#5f8f78"/>');
+  S.lake = wrap("Two friends on a bench watching the sun set over a lake",
+    '<rect width="320" height="232" fill="url(#gDay)"/><circle cx="206" cy="84" r="30" fill="url(#gSun)"/><path d="M0 112q50-34 104-12 60-32 116-4 50-20 100 6v40H0z" fill="url(#gHill)"/><path d="M0 120h320v66H0z" fill="#9fc0c6"/><g stroke="#fff6e2" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M182 130h48M190 142h32M176 154h58M196 166h22"/><path d="M40 138h30M86 156h26M262 146h34" opacity=".6"/></g>' +
+    '<g class="sway"><path d="M60 146h44l-8 11H70z" fill="#8f5a41"/><path d="M82 146v-34l20 28z" fill="#fffaf3"/><path d="M79 146v-26l-13 22z" fill="#d98d80"/></g><path d="M130 46q6-7 12 0 6-7 12 0M252 40q5-6 10 0 5-6 10 0" stroke="#5f8f78" stroke-width="2.200" stroke-linecap="round" fill="none"/>' +
+    '<path d="M0 184q160-18 320 0v48H0z" fill="url(#gHill2)"/><path d="M24 232v-118" stroke="#7d5a49" stroke-width="9"/><path d="M20 134c-30 2-34-28-18-34-4-24 26-32 36-18 20-4 28 18 14 28 4 16-12 26-32 24z" fill="url(#gHill2)"/>' +
+    crowd(168, "#4a3a5e", [[144, 13, 0], [190, 14, -2]]) + '<path d="M110 178h116v8H110zM110 192h116v8H110z" fill="#a66a4f"/><path d="M120 174v48M216 174v48" stroke="#7a4a36" stroke-width="6" stroke-linecap="round"/><path d="M104 208h128v7H104z" fill="#b97a56"/>');
   S.gig = wrap("A singer with a guitar on a glowing stage, with the crowd dancing",
     '<rect width="320" height="232" fill="url(#gNight)"/><circle cx="160" cy="96" r="78" fill="url(#gSun)"/><circle cx="160" cy="96" r="100" fill="#f5ae86" opacity=".18"/><g class="flicker"><path d="M40 0l60 180h46z" fill="url(#gBeam)" opacity=".5"/><path d="M280 0l-60 180h-46z" fill="url(#gBeam)" opacity=".5"/></g><g fill="#211930"><rect x="26" y="0" width="28" height="10" rx="3"/><rect x="266" y="0" width="28" height="10" rx="3"/><rect x="18" y="118" width="38" height="56" rx="4"/><rect x="264" y="118" width="38" height="56" rx="4"/></g><g fill="#6f5d8a"><circle cx="37" cy="134" r="9"/><circle cx="37" cy="157" r="11"/><circle cx="283" cy="134" r="9"/><circle cx="283" cy="157" r="11"/></g>' +
     '<path d="M0 172h320v60H0z" fill="#4a2f4e"/><path d="M0 172h320v5H0z" fill="#e9a78a"/>' +
@@ -636,9 +653,9 @@ function Office(play, onDone) {
       '<path d="M46 214v-58h20v-18h22v30h14v-46h24v34h12v-22h20v40h14v-20h22v60z" fill="#7f86a8" opacity=".75"/><path d="M74 150h5v6h-5zM74 164h5v6h-5zM110 136h5v6h-5zM110 152h5v6h-5zM148 146h5v6h-5z" fill="#ffe3b0"/>' +
       '<path class="o-rain" d="' + rain + '" stroke="#eef3f8" stroke-width="2" stroke-linecap="round" opacity=".75"/><path d="M120 44v170M46 128h148" stroke="#fffaf3" stroke-width="6"/><rect x="28" y="220" width="184" height="12" rx="4" fill="#f1e2d0"/>' +
       /* clock and shelf */
-      '<circle cx="268" cy="84" r="27" fill="#fffaf3" stroke="#4a5a76" stroke-width="5"/><path d="M268 84v-16M268 84l11 8" stroke="#33283d" stroke-width="3.500" stroke-linecap="round"/><path d="M268 63v3M268 102v3M247 84h3M286 84h3" stroke="#a99c96" stroke-width="2" stroke-linecap="round"/>' +
-      /* the Monday sign */
-      '<g id="monday"><path d="M462 48l38-34 38 34" stroke="#8b7f78" stroke-width="2.500" fill="none"/><circle cx="500" cy="13" r="4" fill="#5a4a66"/><rect x="440" y="46" width="120" height="58" rx="8" fill="#c4606a"/><rect x="446" y="52" width="108" height="46" rx="5" fill="none" stroke="#f3c6bf" stroke-width="1.800"/><text x="500" y="82" text-anchor="middle" font-family="Bricolage, sans-serif" font-weight="800" font-size="21" fill="#fff6ee">MONDAY</text></g>' +
+      '<circle cx="268" cy="84" r="27" fill="#fffaf3" stroke="#4a5a76" stroke-width="5"/><path d="M268 84l-8-14M268 84l-1 12" stroke="#33283d" stroke-width="3.500" stroke-linecap="round"/><path d="M268 63v3M268 102v3M247 84h3M286 84h3" stroke="#a99c96" stroke-width="2" stroke-linecap="round"/>' +
+      /* the sign: FRIDAY, and it flips to WEEKEND when the laptop gives up */
+      '<g id="sign"><path d="M462 48l38-34 38 34" stroke="#8b7f78" stroke-width="2.500" fill="none"/><circle cx="500" cy="13" r="4" fill="#5a4a66"/><g class="side-a"><rect x="440" y="46" width="120" height="58" rx="8" fill="#c4606a"/><rect x="446" y="52" width="108" height="46" rx="5" fill="none" stroke="#f3c6bf" stroke-width="1.800"/><text x="500" y="82" text-anchor="middle" font-family="Bricolage, sans-serif" font-weight="800" font-size="22" fill="#fff6ee">FRIDAY</text></g><g class="side-b"><rect x="440" y="46" width="120" height="58" rx="8" fill="#3f776f"/><rect x="446" y="52" width="108" height="46" rx="5" fill="none" stroke="#bcdcd2" stroke-width="1.800"/><text x="500" y="82" text-anchor="middle" font-family="Bricolage, sans-serif" font-weight="800" font-size="19" fill="#fff6ee">WEEKEND</text></g></g>' +
       /* Pip: the chair, then tired and awake on top of each other */
       '<path d="M34 340c-4-70 10-112 44-118h110c34 6 46 48 42 118z" fill="#5d7f88"/><path d="M50 340c-2-60 8-94 34-100" stroke="#86a5ab" stroke-width="3" stroke-linecap="round" fill="none"/>' +
       '<g class="o-tired"><g transform="translate(-14 62) scale(.84)">' + PIP.office.tired + '</g></g><g class="o-awake"><g transform="translate(-14 22) scale(.84)">' + PIP.office.awake + "</g></g>" +
@@ -748,7 +765,7 @@ function Feedback(play) {
   var MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
   var LOOK = 1900;                       // ms to enjoy the back of a card before moving on
   var DATA = null, loading = true;
-  var mood = null, act = null, seed = newSeed(), shownIds = [];
+  var mood = null, act = null, seed = newSeed(), seenIds = [];
   var play = Sound.play, feedback = Feedback(play);
   var list = $("cards"), hero = $("hero");
 
@@ -956,7 +973,7 @@ function Feedback(play) {
       $("pick-city").scrollIntoView({ block: "center", behavior: smooth() });
       return;
     }
-    act = shown; seed = newSeed(); shownIds = [];
+    act = shown; seed = newSeed(); seenIds = [];
     play("yes"); buzz(15);
     go("ideas");
   }
@@ -1018,17 +1035,24 @@ function Feedback(play) {
       else state("oops", "Well, that didn't load.", "It's us, not you. Try again, or go with one of these. No internet needed:", true);
       return;
     }
-    var result = search(act, shuffled ? shownIds : []), byId = {};
+    var result = search(act, shuffled ? seenIds : []), byId = {};
     DATA.cards.forEach(function (c) { byId[c.id] = c; });
     result.picks.forEach(function (p, i) { $("results").appendChild(idea(byId[p.id], p.label, i)); });
-    shownIds = result.picks.map(function (p) { return p.id; });
+    var now = result.picks.map(function (p) { return p.id; });
+    var round = now.some(function (id) { return seenIds.indexOf(id) >= 0; });   // seen everything: start over
+    seenIds = round || !shuffled ? now : seenIds.concat(now);
+    if (shuffled && !result.picks.some(function (p) { return p.label === "match"; })) {   // none left of what they asked for:
+      var cats = DATA.settings.intents[intent(act)];                                      // bring those back next time
+      seenIds = seenIds.filter(function (id) { return cats.indexOf(byId[id].category) < 0; });
+    }
     var n = result.picks.length, hits = result.picks.filter(function (p) { return p.label === "match"; }).length;
     if (result.status === "none") {
-      state("home", "Nothing listed for that", "We have no " + lower(act) + " in " + cityName() + " this weekend. " + (n ? "These work any time, though:" : "These never sell out, though:"));
+      state("home", "Nothing listed for that", "We have no " + lower(act) + " in " + cityName() + " this weekend. " + (n ? "These come close, though:" : "These never sell out, though:"));
     } else {
       state("");
       var say = result.status === "ok" ? n + " ideas. Pick one and go." :
-        "Only " + hits + " proper " + (hits === 1 ? "match" : "matches") + " this weekend, so Pip added " + (n - hits) + " more that " + (n - hits === 1 ? "works" : "work") + " any time.";
+        hits ? hits + " spot on, and " + (n - hits) + " more that " + (n - hits === 1 ? "comes" : "come") + " close." :
+        "That's all the " + lower(act) + " we know in " + cityName() + ". These come close.";
       /* an invisible space makes two equal messages differ, so screen readers announce both */
       $("ideas-status").textContent = (shuffled ? "Shuffled! " : "") + say + (seed % 2 ? "\u00a0" : "");
     }
@@ -1041,7 +1065,7 @@ function Feedback(play) {
     a.appendChild(el("span", "sr-only", " (opens in a new tab)"));
     return a;
   }
-  var SCENE_FOR = { comedy: "standup", play: "standup", music: "gig", boardgame_cafe: "games", anytime: "walk", sports: "walk", movie: "movie" };
+  var SCENE_FOR = { comedy: ["standup"], play: ["standup"], music: ["gig"], boardgame_cafe: ["games"], cafe: ["cafe", "counter"], anytime: ["walk"], sports: ["walk"], movie: ["movie"] };
   function idea(c, label, i) {
     var li = el("li", "idea"), pic = el("div", "idea-pic"), body = el("div", "idea-body"), film = c.category === "movie", place = DATA.cities[city()];
     li.style.setProperty("--i", i);
@@ -1050,11 +1074,12 @@ function Feedback(play) {
       img.addEventListener("error", function () { img.remove(); pic.insertAdjacentHTML("afterbegin", art("movie")); });
       pic.appendChild(img);
     } else {
-      var scene = SCENE_FOR[c.category];
+      var water = c.category === "anytime" && /\b(lake|tank|drive|beach|beachfront|carter road|priyadarshini)\b/i.test(c.title + " " + c.venue);
+      var scenes = water ? ["lake"] : SCENE_FOR[c.category], scene = scenes[i % scenes.length];
       pic.innerHTML = art(scene);
-      if (scene !== "standup" && i % 2) pic.classList.add("mirror");      // same scene twice? at least face the other way
+      if (scene !== "standup" && Math.floor(i / scenes.length) % 2) pic.classList.add("mirror");      // same scene twice? at least face the other way
     }
-    pic.appendChild(el("span", "idea-tag", label === "match" ? c.type_label : label === "closest" ? "Closest match" : "Anytime idea"));
+    pic.appendChild(el("span", "idea-tag", label === "match" ? c.type_label : label === "closest" ? "Closest match" : "Also fits: " + c.type_label));
     if (c.rating) pic.appendChild(el("span", "idea-tag right", "IMDb " + c.rating.toFixed(1)));
     li.appendChild(pic);
 

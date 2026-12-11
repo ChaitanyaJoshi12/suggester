@@ -52,19 +52,23 @@ CATEGORIES = {
     "music": "Music",
     "sports": "Sports",
     "boardgame_cafe": "Board-game café",
-    "anytime": "Anytime idea",
+    "cafe": "Café",
+    "anytime": "Out and about",
 }
 EVENT_CATEGORIES = {"comedy", "play", "music", "sports"}
 
 # What each activity on screen 3 searches for. "outdoors" is our list of places to wander.
+# "related": where to look next, in this order, when there are fewer than 5 of the real thing.
 INTENTS = [
-    {"id": "movie", "categories": ["movie"]},
-    {"id": "stage", "categories": ["comedy", "play"]},
-    {"id": "music", "categories": ["music"]},
-    {"id": "boardgame_cafe", "categories": ["boardgame_cafe"]},
-    {"id": "outdoors", "categories": ["anytime"]},
-    {"id": "sports", "categories": ["sports"]},   # not offered yet: no sports listings
-    {"id": "surprise", "categories": ["movie", "comedy", "play", "music", "sports", "boardgame_cafe", "anytime"]},
+    {"id": "movie", "categories": ["movie"], "related": ["comedy", "play", "cafe"]},
+    {"id": "stage", "categories": ["comedy", "play"], "related": ["music", "cafe", "boardgame_cafe"]},
+    {"id": "music", "categories": ["music"], "related": ["comedy", "play", "cafe"]},
+    {"id": "boardgame_cafe", "categories": ["boardgame_cafe"], "related": ["cafe", "comedy", "anytime"]},
+    {"id": "cafe", "categories": ["cafe"], "related": ["boardgame_cafe", "anytime"]},
+    {"id": "outdoors", "categories": ["anytime"], "related": ["cafe", "boardgame_cafe"]},
+    {"id": "sports", "categories": ["sports"], "related": ["anytime", "boardgame_cafe"]},   # not offered yet: no sports listings
+    {"id": "surprise", "categories": ["movie", "comedy", "play", "music", "sports", "boardgame_cafe", "cafe", "anytime"],
+     "related": ["cafe", "anytime", "boardgame_cafe"]},
 ]
 # The cards people choose from. "art" is a scene in static/scenes.js.
 ACTIVITIES = [
@@ -72,6 +76,7 @@ ACTIVITIES = [
     {"id": "stage", "art": "standup", "name": "Stand-up or a play", "why": "Good jokes, good stories, great seats."},
     {"id": "music", "art": "gig", "name": "Live music", "why": "Loud, live and worth the late night."},
     {"id": "boardgame_cafe", "art": "games", "name": "Board games", "why": "Dice, snacks and a little drama."},
+    {"id": "cafe", "art": "cafe", "name": "Cafés", "why": "Good coffee, a corner table, no clock."},
     {"id": "outdoors", "art": "walk", "name": "Out and about", "why": "Fresh air, nice views, no big plan."},
     {"id": "surprise", "art": "surprise", "name": "Surprise me", "why": ""},
 ]
@@ -86,12 +91,12 @@ MOODS = [
      "why": "Sit back, switch off, let the screen do the work.", "mix": ["movie", "stage", "outdoors"],
      "a": "#eaf1f4", "b": "#b9cfdb", "c": "#8ea9c3"},
     {"id": "lowkey_lazy", "art": "cozy", "back": "home", "name": "Cozy mode", "line": "Blanket. Snacks. Bliss.",
-     "good_for": "Slow cafés, a good film, staying warm", "weekend": "cozy", "best": "movie",
-     "why": "Good film, comfy seat, phone on silent.", "mix": ["movie", "boardgame_cafe", "outdoors"],
+     "good_for": "Slow cafés, a good film, staying warm", "weekend": "cozy", "best": "cafe",
+     "why": "Warm cup, soft chair, nowhere to be.", "mix": ["cafe", "movie", "boardgame_cafe"],
      "a": "#f3e9f5", "b": "#cfbfe0", "c": "#a594c5"},
     {"id": "touch_grass", "art": "grass", "back": "walk", "name": "Touch grass", "line": "Need air. And a tree.",
      "good_for": "Parks, long walks, open skies", "weekend": "fresh-air", "best": "outdoors",
-     "why": "Trees, fresh air and zero notifications.", "mix": ["outdoors", "boardgame_cafe", "music"],
+     "why": "Trees, fresh air and zero notifications.", "mix": ["outdoors", "cafe", "music"],
      "a": "#f3f1d8", "b": "#bdd2ab", "c": "#83ab93"},
     {"id": "squad", "art": "squad", "back": "games", "name": "Squad up", "line": "People over plans.",
      "good_for": "Board games, comedy nights", "weekend": "squad", "best": "boardgame_cafe",
@@ -102,8 +107,8 @@ MOODS = [
      "why": "Lights, music, and you in the middle of it.", "mix": ["music", "stage", "outdoors"],
      "a": "#fbe3d0", "b": "#e8a58d", "c": "#b96f8b"},
     {"id": "date_mode", "art": "date", "back": "dinner", "name": "Date mode", "line": "Just us two. No chaos.",
-     "good_for": "A play, a gig, a long dinner", "weekend": "date", "best": "stage",
-     "why": "Laugh together first. Dinner after.", "mix": ["stage", "outdoors", "music"],
+     "good_for": "A show, a cosy café, a long dinner", "weekend": "date", "best": "stage",
+     "why": "Laugh together first. Dinner after.", "mix": ["stage", "cafe", "outdoors"],
      "a": "#f9dcd6", "b": "#cf8fa3", "c": "#70517b"},
 ]
 MOOD_IDS = [m["id"] for m in MOODS]
@@ -111,11 +116,11 @@ WHO_TAGS = ["solo", "two", "group"]
 
 # How well each category suits each mood (0 = meh, 2 = great). Used in scoring.
 MOOD_CATEGORY_FIT = {
-    "touch_grass":    {"sports": 2, "anytime": 2, "music": 1},
+    "touch_grass":    {"sports": 2, "anytime": 2, "cafe": 1, "music": 1},
     "main_character": {"music": 2, "comedy": 2, "play": 1, "sports": 1},
-    "lowkey_lazy":    {"movie": 2, "boardgame_cafe": 1, "anytime": 1},
+    "lowkey_lazy":    {"cafe": 2, "movie": 2, "boardgame_cafe": 1, "anytime": 1},
     "squad":          {"boardgame_cafe": 2, "comedy": 2, "sports": 1, "music": 1},
-    "date_mode":      {"play": 2, "music": 2, "movie": 1, "comedy": 1},
+    "date_mode":      {"play": 2, "music": 2, "cafe": 2, "movie": 1, "comedy": 1},
     "empty_head":     {"movie": 2, "comedy": 2, "anytime": 1},
 }
 
@@ -128,8 +133,7 @@ SCORING = {
     "jitter": 1.5,        # random 0..jitter added so reshuffle gives new picks
     "max_per_category": 2,
     "max_movies_in_mix": 1,   # 40 films vs a handful of everything else: stop them taking over
-    "max_results": 5,
-    "min_results": 3,
+    "results": 5,         # always this many, if the city has that many of anything
 }
 
 # Shown when the site can't load its data (offline) or nothing is verified.

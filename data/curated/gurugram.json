@@ -210,6 +210,371 @@
       "verified": true,
       "verified_on": "2026-12-11",
       "expires_on": null
+    },
+    {
+      "id": "ggn-unlocked-32nd-avenue",
+      "city": "gurugram",
+      "category": "boardgame_cafe",
+      "title": "Board games at Unlocked",
+      "venue": "Unlocked",
+      "area": "32nd Avenue, Sector 15",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Unlocked%2C+32nd+Avenue%2C+Sector+15%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "main_character"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "A bar and kitchen with a big game library. Sunday is usually game day.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-olly-cyber-hub",
+      "city": "gurugram",
+      "category": "cafe",
+      "title": "Olly, Olive's all-day café",
+      "venue": "Olly",
+      "area": "Cyber Hub, DLF Cyber City",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Olly%2C+Cyber+Hub%2C+DLF+Cyber+City%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "squad",
+        "main_character"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Fairy lights and a long brunch that can turn into dinner.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-cafe-amaretto",
+      "city": "gurugram",
+      "category": "cafe",
+      "title": "Cafe Amaretto",
+      "venue": "Cafe Amaretto",
+      "area": "South Point Mall, Golf Course Road",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Cafe+Amaretto%2C+South+Point+Mall%2C+Golf+Course+Road%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Bright bakery-café for good bread and an easy brunch.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-paul-ambience",
+      "city": "gurugram",
+      "category": "cafe",
+      "title": "Paul",
+      "venue": "Paul",
+      "area": "Ambience Mall",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Paul%2C+Ambience+Mall%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "empty_head",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "French-style bakery. Good before or after a film at the mall.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-di-ghent",
+      "city": "gurugram",
+      "category": "cafe",
+      "title": "Di Ghent Cafe",
+      "venue": "Di Ghent Cafe",
+      "area": "Cross Point Mall, DLF Phase 4",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Di+Ghent+Cafe%2C+Cross+Point+Mall%2C+DLF+Phase+4%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "European bakes and a proper slow brunch.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-coco-cafe-cococart",
+      "city": "gurugram",
+      "category": "cafe",
+      "title": "Cococart & Café",
+      "venue": "Cococart & Café",
+      "area": "Cyber Hub, DLF Cyber City",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Cococart+Cyber+Hub%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "empty_head",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Quick coffee and a treat, no planning needed.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-cafe-dori",
+      "city": "gurugram",
+      "category": "cafe",
+      "title": "Café Dori",
+      "venue": "Café Dori",
+      "area": "Grand View High Street, Sector 58",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Dori%2C+Grand+View+High+Street%2C+Sector+58%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "squad"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Big industrial space made for staying a while.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-espressos-anyday",
+      "city": "gurugram",
+      "category": "cafe",
+      "title": "Espressos AnyDay",
+      "venue": "Espressos AnyDay",
+      "area": "DLF Phase 4, Sector 28",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Espressos+AnyDay%2C+DLF+Phase+4%2C+Sector+28%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "date_mode",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two"
+      ],
+      "reason": "Sunlit upstairs spot with matcha, sandos and a balcony.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-pastiche",
+      "city": "gurugram",
+      "category": "cafe",
+      "title": "Pastiche",
+      "venue": "Pastiche",
+      "area": "32nd Avenue, Sector 15",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Pastiche%2C+32nd+Avenue%2C+Sector+15%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "main_character"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Art on the walls, books around, European-style plates.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-sultanpur-national-park",
+      "city": "gurugram",
+      "category": "anytime",
+      "title": "Birdwatching at Sultanpur National Park",
+      "venue": "Sultanpur National Park",
+      "area": "Sultanpur",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Sultanpur+National+Park%2C+Sultanpur%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Winter is bird season here. Go early and carry binoculars.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-damdama-lake",
+      "city": "gurugram",
+      "category": "anytime",
+      "title": "Half-day at Damdama Lake",
+      "venue": "Damdama Lake",
+      "area": "Sohna",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Damdama+Lake%2C+Sohna%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "squad"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Water, hills and a short drive out of town.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-tau-devi-lal-biodiversity-park",
+      "city": "gurugram",
+      "category": "anytime",
+      "title": "Walk in Tau Devi Lal Biodiversity Park",
+      "venue": "Tau Devi Lal Biodiversity Park",
+      "area": "Sector 52A",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Tau+Devi+Lal+Biodiversity+Park%2C+Sector+52A%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "lowkey_lazy",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A neighbourhood green patch for an easy walk.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-heritage-transport-museum",
+      "city": "gurugram",
+      "category": "anytime",
+      "title": "Heritage Transport Museum",
+      "venue": "Heritage Transport Museum",
+      "area": "Taoru",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Heritage+Transport+Museum%2C+Taoru%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "main_character",
+        "squad",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Vintage cars, old trains and lots of photos.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "ggn-32nd-avenue-evening",
+      "city": "gurugram",
+      "category": "anytime",
+      "title": "Evening stroll at 32nd Avenue",
+      "venue": "32nd Avenue",
+      "area": "Sector 15",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=32nd+Avenue%2C+Sector+15%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "main_character",
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Open-air lanes full of cafés. Just turn up and wander.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
     }
   ]
 }

@@ -63,7 +63,7 @@
       "start": null,
       "end": null,
       "price_text": null,
-      "link_url": "https://www.google.com/maps/search/?api=1&query=Church+Street%2C+MG+Road%2C+Bengaluru",
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Church+Street%2C+Ashok+Nagar%2C+Bengaluru",
       "link_label": "Open in Google Maps",
       "mood_tags": [
         "squad",
@@ -259,6 +259,499 @@
         "group"
       ],
       "reason": "A café that hosts board-game meetups.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-meeple-syrup",
+      "city": "bengaluru",
+      "category": "boardgame_cafe",
+      "title": "Meeple Syrup board game café",
+      "venue": "Meeple Syrup",
+      "area": "Jeevan Bima Nagar, HAL 3rd Stage",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Meeple+Syrup%2C+Jeevan+Bima+Nagar%2C+HAL+3rd+Stage%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "lowkey_lazy",
+        "date_mode"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Games, coffee and hosts who teach the rules. Call ahead at weekends.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-board-game-inc",
+      "city": "bengaluru",
+      "category": "boardgame_cafe",
+      "title": "Board Game Inc.",
+      "venue": "Board Game Inc.",
+      "area": "Kaikondrahalli, Sarjapur Road",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Board+Game+Inc.%2C+Kaikondrahalli%2C+Sarjapur+Road%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "100+ games with food and drinks. Walk-ins welcome.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "blr-goat-gaming-cafe",
+      "city": "bengaluru",
+      "category": "boardgame_cafe",
+      "title": "The G.O.A.T Gaming Cafe",
+      "venue": "The G.O.A.T Gaming Cafe",
+      "area": "Jayanagar",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=The+G.O.A.T+Gaming+Cafe%2C+Jayanagar%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "200+ board games and a game master to help you choose.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-boardgame-den",
+      "city": "bengaluru",
+      "category": "boardgame_cafe",
+      "title": "The Boardgame Den",
+      "venue": "The Boardgame Den",
+      "area": "Pavilion Mall, Church Street",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=The+Boardgame+Den%2C+Pavilion+Mall%2C+Church+Street%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "300+ games, and they can help you find people to play with.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "blr-lavonne",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "Lavonne",
+      "venue": "Lavonne",
+      "area": "Domlur, Indiranagar",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Lavonne%2C+Domlur%2C+Indiranagar%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Known for its almond croissants. Go before they run out.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-paper-and-pie",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "Paper & Pie",
+      "venue": "Paper & Pie",
+      "area": "100 Feet Road, Indiranagar",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Paper+%26+Pie%2C+100+Feet+Road%2C+Indiranagar%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Roomy, steady brunch spot. Good for people-watching.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-airlines-hotel",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "Airlines Hotel",
+      "venue": "Airlines Hotel",
+      "area": "Residency Road",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Airlines+Hotel%2C+Residency+Road%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "squad",
+        "touch_grass"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Dosas and filter coffee under old rain trees.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-backer-and-charlie",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "Bäcker & Charlie",
+      "venue": "Bäcker & Charlie",
+      "area": "Cox Town",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=B%C3%A4cker+%26+Charlie%2C+Cox+Town%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two"
+      ],
+      "reason": "Small German-style bakehouse. Pretzels, and Berliners if you are early.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-kind-roastery",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "The Kind Roastery & Brew Room",
+      "venue": "The Kind Roastery & Brew Room",
+      "area": "12th Main, Indiranagar",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=The+Kind+Roastery+%26+Brew+Room%2C+12th+Main%2C+Indiranagar%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Serious coffee, veg menu, and nobody hurries you.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-nerlu-cafe",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "Nerlu Café",
+      "venue": "Nerlu Café",
+      "area": "Crescent Road",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Nerlu+Caf%C3%A9%2C+Crescent+Road%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two"
+      ],
+      "reason": "Indian beans from different estates, changing often.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-claytopia",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "Claytopia Bistro",
+      "venue": "Claytopia Bistro",
+      "area": "3rd Block, Koramangala",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Claytopia+Bistro%2C+3rd+Block%2C+Koramangala%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Paint a mug together while you eat. An easy date idea.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-just-loaf",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "Just Loaf",
+      "venue": "Just Loaf",
+      "area": "4th B Block, Koramangala",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Just+Loaf%2C+4th+B+Block%2C+Koramangala%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "main_character",
+        "squad"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Red-and-white, very photogenic, and generous with pancakes.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-huvu-cafe",
+      "city": "bengaluru",
+      "category": "cafe",
+      "title": "Huvu Café",
+      "venue": "Huvu Café",
+      "area": "HAL 3rd Stage, Indiranagar",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Huvu+Caf%C3%A9%2C+HAL+3rd+Stage%2C+Indiranagar%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "date_mode",
+        "touch_grass"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Lots of light, plants and calm. Try the lemon tea cake.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-ulsoor-lake",
+      "city": "bengaluru",
+      "category": "anytime",
+      "title": "Walk by Ulsoor Lake",
+      "venue": "Ulsoor Lake",
+      "area": "Ulsoor",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Ulsoor+Lake%2C+Ulsoor%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "date_mode",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Wide water in the middle of town. Nicest early or near sunset.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-sankey-tank",
+      "city": "bengaluru",
+      "category": "anytime",
+      "title": "Walk by Sankey Tank",
+      "venue": "Sankey Tank",
+      "area": "Sadashivanagar",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Sankey+Tank%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "date_mode",
+        "lowkey_lazy",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A calm lakeside path with big trees.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-jakkur-lake",
+      "city": "bengaluru",
+      "category": "anytime",
+      "title": "Morning at Jakkur Lake",
+      "venue": "Jakkur Lake",
+      "area": "Jakkur",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Jakkur+Lake%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass"
+      ],
+      "who_tags": [
+        "solo",
+        "two"
+      ],
+      "reason": "Good birdlife and a long path. Usually open mornings and late afternoons.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-bangalore-palace",
+      "city": "bengaluru",
+      "category": "anytime",
+      "title": "Visit Bengaluru Palace",
+      "venue": "Bengaluru Palace",
+      "area": "Vasanth Nagar",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Bengaluru+Palace%2C+Vasanth+Nagar%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "main_character",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Turrets, carved wood and very main-character photos.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-ngma",
+      "city": "bengaluru",
+      "category": "anytime",
+      "title": "Slow hour at NGMA Bengaluru",
+      "venue": "National Gallery of Modern Art",
+      "area": "Palace Road",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=National+Gallery+of+Modern+Art%2C+Manikyavelu+Mansion%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "lowkey_lazy",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Modern Indian art in an old mansion with a leafy garden.",
+      "verified": true,
+      "verified_on": "2026-12-11",
+      "expires_on": null
+    },
+    {
+      "id": "blr-kr-market-flowers",
+      "city": "bengaluru",
+      "category": "anytime",
+      "title": "Early flower lanes at KR Market",
+      "venue": "KR Market",
+      "area": "Chickpet",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=K.R+Flower+Market%2C+Sethu+Rao+Road%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "main_character",
+        "squad"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Colour everywhere. Go early, wear shoes you do not mind getting wet.",
       "verified": true,
       "verified_on": "2026-12-11",
       "expires_on": null
