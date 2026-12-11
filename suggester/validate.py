@@ -37,6 +37,14 @@ def parse_datetime(value):
     return dt
 
 
+def event_end(item):
+    """Real end time if known. Otherwise start + 3 hours, used ONLY to decide when
+    to hide the event. The site never shows this guess."""
+    if item["end"]:
+        return parse_datetime(item["end"])
+    return parse_datetime(item["start"]) + timedelta(hours=3)
+
+
 def parse_date(value):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         raise ValueError("must look like YYYY-MM-DD")
@@ -116,8 +124,8 @@ def validate_item(item, city=None, today=None):
             except (TypeError, ValueError) as e:
                 err(f"{f} is not a valid date-time ({e})")
     if cat in config.EVENT_CATEGORIES:
-        if item["start"] is None or item["end"] is None:
-            err("events need both start and end")
+        if item["start"] is None:
+            err("events need a start (end may be null if the listing doesn't say)")
         if item["venue"] is None:
             err("events need a venue")
     if start and end and end <= start:
@@ -177,7 +185,7 @@ def is_visible(item, now, max_age_days=config.EVENT_MAX_AGE_DAYS):
     if item.get("expires_on") and parse_date(item["expires_on"]) < today:
         return False
     if item["category"] in config.EVENT_CATEGORIES:
-        if parse_datetime(item["end"]) < now:
+        if event_end(item) < now:
             return False
         if parse_date(item["verified_on"]) < today - timedelta(days=max_age_days):
             return False

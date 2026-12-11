@@ -78,6 +78,138 @@
       "verified": true,
       "verified_on": "2026-12-11",
       "expires_on": null
+    },
+    {
+      "id": "ggn-peeyush-kumar-2026-12-12",
+      "city": "gurugram",
+      "category": "comedy",
+      "title": "Peeyush Kumar Live",
+      "venue": "Nerds of Comedy Studio",
+      "area": "Sushant Lok Phase I, Sector 43",
+      "start": "2026-12-12T18:00:00+05:30",
+      "end": null,
+      "price_text": "₹399–699",
+      "link_url": "https://oazis.app/en/event/peeyush-kumar-live-stand-up-comedy-gurugram-2026-12-12",
+      "link_label": "See details on Oazis",
+      "mood_tags": [
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "An early-evening stand-up show, so dinner after still works.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-12"
+    },
+    {
+      "id": "ggn-stree-musketeers-2026-12-13",
+      "city": "gurugram",
+      "category": "comedy",
+      "title": "Stree Musketeers: Trisha, Rupali & Shikha",
+      "venue": "The Laughter Foyer",
+      "area": "Global Foyer Mall, Sector 43",
+      "start": "2026-12-13T19:00:00+05:30",
+      "end": "2026-12-13T20:30:00+05:30",
+      "price_text": "₹249–899",
+      "link_url": "https://oazis.app/en/event/stree-musketeers-ft-trisha-rupali-shikha",
+      "link_label": "See details on Oazis",
+      "mood_tags": [
+        "squad",
+        "empty_head",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Three comics on one bill in 90 minutes.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-13"
+    },
+    {
+      "id": "ggn-akshay-srivastava-2026-12-19",
+      "city": "gurugram",
+      "category": "comedy",
+      "title": "Akshay Srivastava Live",
+      "venue": "The Laughter Foyer",
+      "area": "Global Foyer Mall, Sector 43",
+      "start": "2026-12-19T20:00:00+05:30",
+      "end": "2026-12-19T21:45:00+05:30",
+      "price_text": "₹399–699",
+      "link_url": "https://oazis.app/en/event/akshay-srivastava-live-standup-comedy-gurugram-gurugram",
+      "link_label": "See details on Oazis",
+      "mood_tags": [
+        "squad",
+        "empty_head",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A Saturday-night stand-up show at a comedy club.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-19"
+    },
+    {
+      "id": "ggn-harshit-mahawar-2026-12-20",
+      "city": "gurugram",
+      "category": "comedy",
+      "title": "AIR 1: stand-up by Harshit Mahawar",
+      "venue": "Nerds of Comedy Studio",
+      "area": "Sushant Lok Phase I, Sector 43",
+      "start": "2026-12-20T18:00:00+05:30",
+      "end": "2026-12-20T19:30:00+05:30",
+      "price_text": "₹499",
+      "link_url": "https://oazis.app/en/event/air-1-a-standup-comedy-show-by-harshit-mahawar-gurugram-2026-12-20",
+      "link_label": "See details on Oazis",
+      "mood_tags": [
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A Sunday show that ends early enough for a work night.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-20"
+    },
+    {
+      "id": "ggn-game-on-board-cafe",
+      "city": "gurugram",
+      "category": "boardgame_cafe",
+      "title": "Game On Board Café",
+      "venue": "Game On Board Café",
+      "area": "Sector 51",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Game+On+Board+Caf%C3%A9%2C+Sector+51%2C+Gurugram",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "lowkey_lazy",
+        "date_mode"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Shelves of board games, and food while you play.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
     }
   ]
 }

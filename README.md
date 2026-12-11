@@ -87,7 +87,7 @@ Copy this into the `"items"` list of the right city file. Every field must be pr
 }
 ```
 
-- `category`: `comedy`, `play`, `music`, `sports` (events: need start, end, venue), `boardgame_cafe` (needs venue), `anytime`.
+- `category`: `comedy`, `play`, `music`, `sports` (events: need start and venue; set `end` to `null` if the listing does not say), `boardgame_cafe` (needs venue), `anytime`.
 - `mood_tags`: `touch_grass`, `main_character`, `lowkey_lazy`, `squad`, `date_mode`, `empty_head`.
 - `who_tags`: `solo`, `two`, `group`.
 - **To publish an item:** after you've checked it yourself, set `"verified": true` and `"verified_on": "YYYY-MM-DD"` (today).

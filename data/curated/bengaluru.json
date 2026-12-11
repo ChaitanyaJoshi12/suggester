@@ -79,6 +79,189 @@
       "verified": true,
       "verified_on": "2026-12-11",
       "expires_on": null
+    },
+    {
+      "id": "blr-praveen-d-rao-2026-12-12",
+      "city": "bengaluru",
+      "category": "music",
+      "title": "Praveen D Rao: Swara Sangama",
+      "venue": "Kamaraj Road",
+      "area": "between MG Road and Cubbon Road",
+      "start": "2026-12-12T16:00:00+05:30",
+      "end": "2026-12-12T17:30:00+05:30",
+      "price_text": "Free (RSVP)",
+      "link_url": "https://www.bengalurujatre.in/events/praveen-d-rao-swara-sangama-1795690792049",
+      "link_label": "See details on Bengaluru Jatre",
+      "mood_tags": [
+        "touch_grass",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A free afternoon concert in the middle of town.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-12"
+    },
+    {
+      "id": "blr-manganiyar-seduction-2026-12-12",
+      "city": "bengaluru",
+      "category": "music",
+      "title": "The Manganiyar Seduction",
+      "venue": "Kamaraj Road",
+      "area": "between MG Road and Cubbon Road",
+      "start": "2026-12-12T20:00:00+05:30",
+      "end": "2026-12-12T21:30:00+05:30",
+      "price_text": "Free (RSVP)",
+      "link_url": "https://www.bengalurujatre.in/events/the-manganiyar-seduction-1794811443267",
+      "link_label": "See details on Bengaluru Jatre",
+      "mood_tags": [
+        "date_mode",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Rajasthani Manganiyar music, staged as theatre, for free.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-12"
+    },
+    {
+      "id": "blr-sapan-verma-2026-12-13",
+      "city": "bengaluru",
+      "category": "comedy",
+      "title": "Sapan Verma: Out Of Syllabus",
+      "venue": "The Underground Comedy Club",
+      "area": "Koramangala",
+      "start": "2026-12-13T18:00:00+05:30",
+      "end": "2026-12-13T19:20:00+05:30",
+      "price_text": null,
+      "link_url": "https://allevents.in/bangalore/out-of-syllabus-sapan-verma-2026-new-tour/3900030703791842",
+      "link_label": "See details on AllEvents",
+      "mood_tags": [
+        "squad",
+        "empty_head",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "His 2026 tour show, done in 80 minutes.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-13"
+    },
+    {
+      "id": "blr-kucch-bhi-ho-sakta-hai-2026-12-13",
+      "city": "bengaluru",
+      "category": "play",
+      "title": "Kucch Bhi Ho Sakta Hai",
+      "venue": "Chowdiah Memorial Hall",
+      "area": "Malleswaram",
+      "start": "2026-12-13T18:30:00+05:30",
+      "end": "2026-12-13T21:00:00+05:30",
+      "price_text": null,
+      "link_url": "https://allevents.in/bangalore/kucch-bhi-ho-sakta-hai/3900030977006602",
+      "link_label": "See details on AllEvents",
+      "mood_tags": [
+        "date_mode",
+        "main_character",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "An actor's life story, told on stage.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-13"
+    },
+    {
+      "id": "blr-gaurav-kapoor-bunty-2026-12-19",
+      "city": "bengaluru",
+      "category": "comedy",
+      "title": "Gaurav Kapoor: BUNTY",
+      "venue": "MLR Convention Centre",
+      "area": "Whitefield",
+      "start": "2026-12-19T16:00:00+05:30",
+      "end": "2026-12-19T17:00:00+05:30",
+      "price_text": null,
+      "link_url": "https://allevents.in/bangalore/gaurav-kapoor-presents-bunty/3900030478676219",
+      "link_label": "See details on AllEvents",
+      "mood_tags": [
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "One hour of stand-up that leaves your evening free.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-19"
+    },
+    {
+      "id": "blr-vijay-antony-2026-12-19",
+      "city": "bengaluru",
+      "category": "music",
+      "title": "Vijay Antony Live in Concert",
+      "venue": "KTPO Ground",
+      "area": "Whitefield",
+      "start": "2026-12-19T19:00:00+05:30",
+      "end": "2026-12-19T22:00:00+05:30",
+      "price_text": null,
+      "link_url": "https://allevents.in/bangalore/vijay-antony-live-in-concert-bangalore/3900031080588501",
+      "link_label": "See details on AllEvents",
+      "mood_tags": [
+        "main_character",
+        "squad"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "A big Saturday-night concert to go to with your people.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-19"
+    },
+    {
+      "id": "blr-now-boarding-cafe",
+      "city": "bengaluru",
+      "category": "boardgame_cafe",
+      "title": "Now Boarding Cafe",
+      "venue": "Now Boarding Cafe",
+      "area": "Jayanagar",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Now+Boarding+Cafe%2C+Jayanagar%2C+Bengaluru",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "lowkey_lazy",
+        "date_mode"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "A café that hosts board-game meetups.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
     }
   ]
 }

@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import config
+from suggester.cards import curated_card
 from suggester.validate import ValidationError, is_visible, load_curated, validate_item
 from suggester.weekend import IST, day_window, now_ist, today_ist, weekend_window
 from tests.helpers import WEDNESDAY, make_item
@@ -47,8 +48,18 @@ class ValidateItemTests(unittest.TestCase):
         self.assertProblem(make_item(expires_on="2026-02-30"), "expires_on is not a valid date")
 
     def test_events_need_times_and_venue(self):
-        self.assertProblem(make_item(start=None), "events need both start and end")
+        self.assertProblem(make_item(start=None), "events need a start")
         self.assertProblem(make_item(venue=None), "events need a venue")
+
+    def test_event_end_may_be_unknown(self):
+        item = make_item(end=None)
+        self.assertValid(item)
+        card = curated_card(item)
+        self.assertEqual(card["when_text"], "Sun 22 Nov, 8:00 pm")   # no made-up end shown
+        during = datetime(2026, 11, 22, 22, 30, tzinfo=IST)
+        after = datetime(2026, 11, 22, 23, 30, tzinfo=IST)
+        self.assertTrue(is_visible(item, during))
+        self.assertFalse(is_visible(item, after))
 
     def test_anytime_idea_can_skip_times(self):
         self.assertValid(make_item(category="anytime", start=None, end=None))

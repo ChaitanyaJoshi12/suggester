@@ -3,6 +3,7 @@
 from datetime import date, datetime
 
 import config
+from suggester.validate import event_end
 from suggester.weekend import IST
 
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -20,8 +21,10 @@ def nice_time(dt):
 
 def when_text(start_iso, end_iso):
     s = datetime.fromisoformat(start_iso).astimezone(IST)
-    e = datetime.fromisoformat(end_iso).astimezone(IST)
     day = f"{DAYS[s.weekday()]} {s.day} {MONTHS[s.month - 1]}"
+    if not end_iso:   # end time unknown: don't guess, just show the start
+        return f"{day}, {nice_time(s)}"
+    e = datetime.fromisoformat(end_iso).astimezone(IST)
     if s.date() == e.date():
         return f"{day}, {nice_time(s)} – {nice_time(e)}"
     return f"{day}, {nice_time(s)} – {DAYS[e.weekday()]} {e.day} {MONTHS[e.month - 1]}"
@@ -58,7 +61,7 @@ def curated_card(item):
     return {
         "id": item["id"], "city": item["city"], "category": cat,
         "type_label": config.CATEGORIES[cat], "title": item["title"],
-        "when_text": when, "start": item["start"], "end": item["end"], "is_event": is_event,
+        "when_text": when, "start": item["start"], "end": event_end(item).isoformat() if is_event else None, "is_event": is_event,
         "venue": item["venue"], "where_text": place or city_name,
         "price_text": item["price_text"],
         "link_url": item["link_url"], "link_label": item["link_label"],

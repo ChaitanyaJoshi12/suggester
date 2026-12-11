@@ -113,3 +113,9 @@ What each step taught me: commands, concepts and why they matter.
 - **Read real data before publishing it.** The films looked fine, but "In cinemas now" was a promise we can't keep for a film released 7 weeks ago. The card now says "Listed as now playing (check showtimes)".
 - **Forgiving input.** OMDb emails a whole sample link, not just the key. The script now finds the key inside a pasted link, and the "never publish a key" check uses the same logic.
 - **SSL certificates.** To trust a secure website, a program needs a list of trusted certificate authorities. My Python had no list, so every `https://` call failed. The script now uses the Mac's own list. Turning checking *off* would also have "worked", but it would have been unsafe.
+
+## Step 10 — Finding events and cafés
+
+- **Drafts, not facts.** 18 events and cafés were added as `"verified": false`. They're in the data but not on the site until I check each link.
+- **"Unknown" is a real answer.** Some listings don't print a finish time. The validator used to demand one, which would have pushed us to invent it. Now `end` can be `null` and the card shows only the start. Behind the scenes the event hides 3 hours after it starts.
+- **Go to the source.** Listing sites disagreed on prices, venues and even dates, so the organiser's own page wins when there is one.

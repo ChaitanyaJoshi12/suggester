@@ -78,6 +78,164 @@
       "verified": true,
       "verified_on": "2026-12-11",
       "expires_on": null
+    },
+    {
+      "id": "bom-violin-trio-2026-12-12",
+      "city": "mumbai",
+      "category": "music",
+      "title": "Aadi Anant: The Violin Trio",
+      "venue": "Jamshed Bhabha Theatre, NCPA",
+      "area": "Nariman Point",
+      "start": "2026-12-12T18:30:00+05:30",
+      "end": null,
+      "price_text": "₹500–3,600",
+      "link_url": "https://www.ncpamumbai.com/event/citi-ncpa-aadi-anant-the-violin-trio/",
+      "link_label": "See details on NCPA",
+      "mood_tags": [
+        "date_mode",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "An evening of Indian music in a proper concert hall.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-12"
+    },
+    {
+      "id": "bom-sahil-shah-2026-12-13",
+      "city": "mumbai",
+      "category": "comedy",
+      "title": "Going Nowhere ft. Sahil Shah",
+      "venue": "Khar Comedy Club",
+      "area": "Khar West",
+      "start": "2026-12-13T20:00:00+05:30",
+      "end": "2026-12-13T21:30:00+05:30",
+      "price_text": "₹499",
+      "link_url": "https://mumbai2go.in/event/going-nowhere-ft-sahil-shah-20261213-4a86f4",
+      "link_label": "See details on Mumbai2go",
+      "mood_tags": [
+        "squad",
+        "empty_head",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A 90-minute comedy show to end the weekend.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-13"
+    },
+    {
+      "id": "bom-tis-the-season-2026-12-13",
+      "city": "mumbai",
+      "category": "music",
+      "title": "'Tis the Season: SOI Chamber Orchestra",
+      "venue": "Jamshed Bhabha Theatre, NCPA",
+      "area": "Nariman Point",
+      "start": "2026-12-13T19:00:00+05:30",
+      "end": null,
+      "price_text": "₹500–3,000",
+      "link_url": "https://www.ncpamumbai.com/event/tis-the-season/",
+      "link_label": "See details on NCPA",
+      "mood_tags": [
+        "date_mode",
+        "main_character",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A festive orchestra concert, with carols from 6:30 pm.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-13"
+    },
+    {
+      "id": "bom-crosstalk-2026-12-19",
+      "city": "mumbai",
+      "category": "comedy",
+      "title": "Crosstalk (NCPA with Soho Theatre)",
+      "venue": "Godrej Dance Theatre, NCPA",
+      "area": "Nariman Point",
+      "start": "2026-12-19T18:00:00+05:30",
+      "end": null,
+      "price_text": "₹1,000 + GST",
+      "link_url": "https://www.ncpamumbai.com/event/crosstalk/",
+      "link_label": "See details on NCPA",
+      "mood_tags": [
+        "date_mode",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Urooj Ashfaq and three more comics. Also at 8 pm; ages 16+.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-19"
+    },
+    {
+      "id": "bom-bohot-zor-se-2026-12-20",
+      "city": "mumbai",
+      "category": "play",
+      "title": "Bohot Zor Se Pyaar Laga Hai",
+      "venue": "Third Bell Studios",
+      "area": "Andheri West",
+      "start": "2026-12-20T20:00:00+05:30",
+      "end": null,
+      "price_text": "₹499",
+      "link_url": "https://www.timeout.com/mumbai/things-to-do/mumbai-events-in-december-2026",
+      "link_label": "See details on Time Out",
+      "mood_tags": [
+        "date_mode",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A Hindi musical in the style of a cosy baithak.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": "2026-12-20"
+    },
+    {
+      "id": "bom-pair-a-dice-cafe",
+      "city": "mumbai",
+      "category": "boardgame_cafe",
+      "title": "Pair A Dice Cafe",
+      "venue": "Pair A Dice Cafe",
+      "area": "Andheri West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Pair+A+Dice+Cafe%2C+Andheri+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "lowkey_lazy",
+        "date_mode"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Board games and café food under one roof.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
     }
   ]
 }
