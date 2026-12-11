@@ -199,3 +199,11 @@ What each step taught me: commands, concepts and why they matter.
 - **Design the bad days too.** I faked each problem (offline, one match, nothing at all) to see its message. Offline opened scrolled to the bottom, because the focused button was down there, so I moved the button up.
 - **Decoration must be safe to lose.** The sparkles play once, clean up after themselves, and never run with reduced motion. Nothing waits for them.
 - **Don't make people start over.** "Change city" keeps the mood and plan already chosen.
+
+## Redesign 5 — Vibration and final checks
+
+- **Tiny buzzes.** `navigator.vibrate(15)` buzzes an Android phone for 15 thousandths of a second. iPhones don't offer this to websites, so the code checks first and quietly does nothing.
+- **Check by script, then by eye.** A script looked at 5 screens at 6 sizes for sideways overflow, small buttons and controls with no name. Then I looked at all 30 pictures together, which shows things a script can't.
+- **A number gave away a bug.** The desk page grew 8 pixels after the second tap, because a longer headline wrapped and nudged the laptop. Now space for two lines is always reserved.
+- **Screen readers announce changes.** Two reshuffles in a row gave the same message, which may stay silent. An invisible space now makes each message different.
+- **Read the brief again at the end.** Going through it line by line showed exactly what was left to do: vibration.

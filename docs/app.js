@@ -238,6 +238,13 @@ var Sound = (function () {
   return { play: play, toggle: toggle, sounds: sounds, chain: chain };
 })();
 
+/* A tiny buzz under the thumb, on phones that can (Android; iPhones don't offer it to websites). */
+function buzz(pattern) {
+  "use strict";
+  if (!navigator.vibrate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { navigator.vibrate(pattern); } catch (e) { /* not important */ }
+}
+
 /* Scene 2: break the laptop in three taps. Looks live in desk.css; this only counts taps
    and moves the story along. Desk(play, onDone) returns { start, stop }. */
 function Desk(play, onDone) {
@@ -265,6 +272,7 @@ function Desk(play, onDone) {
     line.classList.add("swap");
     status.textContent = LINES[taps] + " " + (taps < 3 ? taps + " of 3 taps." : "The laptop is in pieces.");
     play("crack" + taps);
+    buzz([15, 25, [40, 30, 60]][taps - 1]);       // each tap feels bigger than the last
     if (taps === 3) timer = setTimeout(grow, HOLD);
   }
 
@@ -466,7 +474,7 @@ function Desk(play, onDone) {
   function wireSteps() {
     var form = $("#step-vibe");
     form.addEventListener("submit", findWeekend);
-    form.addEventListener("change", function () { checkReady(); play("blip"); });
+    form.addEventListener("change", function () { checkReady(); play("blip"); buzz(10); });
     $("#specific").addEventListener("toggle", function () {
       if (this.open) this.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
     });
@@ -489,7 +497,7 @@ function Desk(play, onDone) {
     });
     $("#tune").addEventListener("toggle", function () { if (this.open) this.querySelectorAll("input:checked").forEach(centre); });
     $("#reshuffle").addEventListener("click", function () {
-      state.seed = newSeed(); render(true); play("blip");
+      state.seed = newSeed(); render(true); play("blip"); buzz(10);
       var top = $("#results-status").getBoundingClientRect().top;
       if (top < 0) window.scrollBy({ top: top - 16, behavior: reduceMotion ? "auto" : "smooth" });
     });
@@ -551,7 +559,8 @@ function Desk(play, onDone) {
       " this time. The rest are extras, and we've labelled them.";
     else if (n) msg = "Nothing in " + city.name + " fits that exactly, so here's the next best thing.";
     else msg = city.name + " has gone quiet on us. These never sell out, though:";
-    $("#results-status").textContent = (isReshuffle ? "Shuffled! " : "") + msg;
+    $("#results-status").textContent = (isReshuffle ? "Shuffled! " : "") + msg +
+      (/\u00a0$/.test($("#results-status").textContent) ? "" : "\u00a0");   // an invisible change, so screen readers speak it every time
     $("#results-evergreen").hidden = n > 0;
     $("#reshuffle").hidden = n === 0;
   }

@@ -25,6 +25,7 @@ function Desk(play, onDone) {
     line.classList.add("swap");
     status.textContent = LINES[taps] + " " + (taps < 3 ? taps + " of 3 taps." : "The laptop is in pieces.");
     play("crack" + taps);
+    buzz([15, 25, [40, 30, 60]][taps - 1]);       // each tap feels bigger than the last
     if (taps === 3) timer = setTimeout(grow, HOLD);
   }
 

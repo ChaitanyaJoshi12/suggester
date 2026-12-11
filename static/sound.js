@@ -103,3 +103,10 @@ var Sound = (function () {
   }
   return { play: play, toggle: toggle, sounds: sounds, chain: chain };
 })();
+
+/* A tiny buzz under the thumb, on phones that can (Android; iPhones don't offer it to websites). */
+function buzz(pattern) {
+  "use strict";
+  if (!navigator.vibrate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { navigator.vibrate(pattern); } catch (e) { /* not important */ }
+}

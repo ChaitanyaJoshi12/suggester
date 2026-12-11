@@ -160,7 +160,7 @@
   function wireSteps() {
     var form = $("#step-vibe");
     form.addEventListener("submit", findWeekend);
-    form.addEventListener("change", function () { checkReady(); play("blip"); });
+    form.addEventListener("change", function () { checkReady(); play("blip"); buzz(10); });
     $("#specific").addEventListener("toggle", function () {
       if (this.open) this.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
     });
@@ -183,7 +183,7 @@
     });
     $("#tune").addEventListener("toggle", function () { if (this.open) this.querySelectorAll("input:checked").forEach(centre); });
     $("#reshuffle").addEventListener("click", function () {
-      state.seed = newSeed(); render(true); play("blip");
+      state.seed = newSeed(); render(true); play("blip"); buzz(10);
       var top = $("#results-status").getBoundingClientRect().top;
       if (top < 0) window.scrollBy({ top: top - 16, behavior: reduceMotion ? "auto" : "smooth" });
     });
@@ -245,7 +245,8 @@
       " this time. The rest are extras, and we've labelled them.";
     else if (n) msg = "Nothing in " + city.name + " fits that exactly, so here's the next best thing.";
     else msg = city.name + " has gone quiet on us. These never sell out, though:";
-    $("#results-status").textContent = (isReshuffle ? "Shuffled! " : "") + msg;
+    $("#results-status").textContent = (isReshuffle ? "Shuffled! " : "") + msg +
+      (/\u00a0$/.test($("#results-status").textContent) ? "" : "\u00a0");   // an invisible change, so screen readers speak it every time
     $("#results-evergreen").hidden = n > 0;
     $("#reshuffle").hidden = n === 0;
   }

@@ -281,7 +281,8 @@ body[data-step="results"] {
 .actions .btn { flex: 1; max-width: 240px; min-height: 54px; pointer-events: auto; box-shadow: var(--shadow); }
 .after, .feedback { text-align: center; margin: 4px 0; }
 .btn.link { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-height: 480px) { .actions { position: static; } }
+.actions .btn { white-space: nowrap; padding-inline: 12px; }
+@media (max-height: 480px) { .actions { position: static; } .results-title { font-size: 1.7rem; } }
 
 .sparkles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
 .spark { position: absolute; width: 12px; height: 12px; border-radius: 3px; background: var(--ink); }
