@@ -102,11 +102,19 @@ def movie_card(movie, fetched_on, today):
     }
 
 
+def intent_categories():
+    """Activity id -> categories. Surprise me gets its own list per mood, e.g. surprise_squad."""
+    cats = {i["id"]: i["categories"] for i in config.INTENTS}
+    for mood in config.MOODS:
+        cats[f"surprise_{mood['id']}"] = [c for act in mood["mix"] for c in cats[act]]
+    return cats
+
+
 def picker_settings():
     """The subset of config the picker needs. Sent to the browser too."""
     return {
         "scoring": config.SCORING,
         "fit": config.MOOD_CATEGORY_FIT,
-        "intents": {i["id"]: i["categories"] for i in config.INTENTS},
+        "intents": intent_categories(),
         "event_max_age_days": config.EVENT_MAX_AGE_DAYS,
     }

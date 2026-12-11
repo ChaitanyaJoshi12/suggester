@@ -1,215 +1,362 @@
-/* Suggester UI: screens, cards, sound. Picking rules live in picker.js (above, once built). */
+/* Suggester UI: one page, four stages. The picking rules live in picker.js.
+   Stages follow the address bar (#moods, #plans, #ideas), so the Back button works. */
 (function () {
   "use strict";
   if (typeof document === "undefined") return;
 
-  var $ = function (sel) { return document.querySelector(sel); };
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var DATA = null;
-  var state = { city: null, mood: null, intent: null, who: "any", day: "any", seed: newSeed(), shown: [] };
-  var steps = ["city", "mood", "intent", "results"];
-  var MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-  var DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
+  var $ = function (id) { return document.getElementById(id); };
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MOODS = {}, ACTS = {};
+  CONFIG.moods.forEach(function (m) { MOODS[m.id] = m; });
+  CONFIG.activities.forEach(function (a) { ACTS[a.id] = a; });
+  var MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
+  var LOOK = 1900;                       // ms to enjoy the back of a card before moving on
+  var DATA = null, loading = true;
+  var mood = null, act = null, seed = newSeed(), shownIds = [];
+  var play = Sound.play, feedback = Feedback(play);
+  var list = $("cards"), hero = $("hero");
 
-  function newSeed() {
-    var a = new Uint32Array(1);
-    (window.crypto || window.msCrypto).getRandomValues(a);
-    return a[0] || 1;
+  function newSeed() { var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0] || 1; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function art(name) { return SCENES.S[name].replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"'); }
+  function smooth() { return calm ? "auto" : "smooth"; }
+
+  /* ---------- stages ---------- */
+  var stageNow = "office", BARS = { office: "#e0dcd7", moods: "#fff3e6" };
+  function go(name) { if (location.hash === "#" + name) show(name); else location.hash = name; }
+  function fromAddress() {
+    var name = location.hash.slice(1);
+    if (["moods", "plans", "ideas"].indexOf(name) < 0) name = "office";
+    if (name === "ideas" && !(mood && act && city())) name = mood ? "plans" : "moods";
+    if (name === "plans" && !mood) name = "moods";
+    if (name !== "office" && "#" + name !== location.hash) history.replaceState(null, "", "#" + name);
+    if (name === stageNow && name !== "ideas") return;
+    show(name);
   }
+  function show(name) {
+    stageNow = name;
+    dropHero();
+    document.body.setAttribute("data-stage", name);
+    document.body.setAttribute("data-mood", name === "office" || name === "moods" ? "" : mood.id);
+    document.querySelector('meta[name="theme-color"]').content = BARS[name] || mood.a;
+    $("skip-intro").hidden = name !== "office";
+    $("host").hidden = name !== "moods" && name !== "plans";
+    list.hidden = name !== "moods"; $("plans").hidden = name !== "plans"; $("ideas").hidden = name !== "ideas";
+    if (name === "office") office.start(); else if (!$("office").hidden) office.stop();
+    window.scrollTo(0, 0);
+    if (name === "moods") openMoods();
+    if (name === "plans") openPlans();
+    if (name === "ideas") openIdeas();
+  }
+  var office = Office(play, function () { $("office").hidden = true; go("moods"); });
 
-  /* ---------- sound: off by default, only after a tap ---------- */
-  var sound = { on: false, clips: null };
-  function initSound() {
-    var btn = $("#sound-toggle");
-    btn.hidden = false;
-    btn.addEventListener("click", function () {
-      sound.on = !sound.on;
-      if (sound.on && !sound.clips) {
-        sound.clips = { pop: new Audio("sounds/pop.wav"), tada: new Audio("sounds/tada.wav") };
-        sound.clips.pop.volume = 0.5; sound.clips.tada.volume = 0.5;
-      }
-      btn.setAttribute("aria-pressed", String(sound.on));
-      btn.querySelector(".sound-icon").textContent = sound.on ? "🔊" : "🔇";
-      btn.querySelector(".sound-text").textContent = sound.on ? "Sound on" : "Sound off";
-      play("pop");
+  /* ---------- stage 3: the cards ---------- */
+  function front(m) {
+    return '<svg class="art" viewBox="0 0 200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + SCENES.FRONT[m.art] + '</svg><span class="txt"><span class="name">' + m.name + '</span><span class="feel">' + m.line + "</span></span>";
+  }
+  function buildCards() {
+    CONFIG.moods.forEach(function (m) {
+      var li = el("li", "card"), b = el("button", "face");
+      li.setAttribute("data-mood", m.id);
+      b.type = "button"; b.setAttribute("aria-label", m.name + ". " + m.line); b.innerHTML = front(m);
+      b.addEventListener("click", function () { pick(m, li); });
+      li.appendChild(b); list.appendChild(li);
     });
   }
-  function play(name) {
-    if (!sound.on || !sound.clips) return;
-    var clip = sound.clips[name];
-    try { clip.currentTime = 0; var p = clip.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ }
+  function openMoods() {
+    $("title").textContent = "What's the mood?";
+    $("sub").textContent = "Pip's dealing. Pick a card.";
+    $("again").textContent = "Deal again";
+    list.classList.remove("away");
+    [].forEach.call(list.children, function (c) { c.style.visibility = ""; });
+    $("title").focus({ preventScroll: true });
+    deal();
   }
 
-  /* ---------- loading data ---------- */
+  /* the deal: off the deck, spin up, drop upright into place */
+  var GAP = 260, FLIGHT = 640;
+  function spin(sel, frames, o) { var e = $("host").querySelector(sel); if (e.animate) e.animate(frames, o); }
+  function deal() {
+    if (calm || !list.animate) return;
+    var cards = [].slice.call(list.children), r = $("pip").getBoundingClientRect(), k = r.width / 270;
+    var hx = r.left + (332 - 40) * k, hy = r.top + (296 + 44) * k;                 // where the hand lets go
+    cards.forEach(function (c, i) {
+      var b = c.getBoundingClientRect(), dx = hx - (b.left + b.width / 2), dy = hy - (b.top + b.height / 2), side = i % 2 ? 1 : -1;
+      c.style.zIndex = 10 - i;
+      c.getAnimations().forEach(function (a) { a.cancel(); });
+      c.animate([
+        { transform: "translate(" + dx + "px," + dy + "px) rotateZ(" + side * -400 + "deg) rotateX(50deg) scale(.14)", opacity: 0 },
+        { transform: "translate(" + dx * .94 + "px," + (dy - 24) + "px) rotateZ(" + side * -330 + "deg) rotateX(48deg) scale(.22)", opacity: 1, offset: .1, easing: "cubic-bezier(.2,.6,.5,1)" },
+        { transform: "translate(" + dx * .1 + "px,-70px) rotateZ(" + side * -20 + "deg) rotateX(12deg) scale(1.03)", opacity: 1, offset: .66, easing: "cubic-bezier(.6,0,.9,.6)" },
+        { transform: "translate(0,7px) rotateZ(" + side * 2 + "deg) scale(1.01,.985)", offset: .88 },
+        { transform: "none", opacity: 1 }
+      ], { duration: FLIGHT, delay: 200 + i * GAP + GAP * .55, fill: "backwards" });
+    });
+    play("deal");
+    var each = { duration: GAP, delay: 200, iterations: cards.length }, two = { duration: GAP * 2, delay: 200, iterations: cards.length / 2, easing: "ease-in-out" };
+    spin(".p-fore", [{ transform: "none", easing: "cubic-bezier(.5,0,.8,.5)" }, { transform: "rotate(-5deg)", offset: .15 }, { transform: "rotate(142deg)", offset: .55, easing: "ease-out" }, { transform: "rotate(150deg)", offset: .65 }, { transform: "none" }], each);
+    spin(".p-held", [{ opacity: 1 }, { opacity: 1, offset: .52 }, { opacity: 0, offset: .56 }, { opacity: 0, offset: .97 }, { opacity: 1 }], each);
+    spin(".p-head", [{ transform: "none" }, { transform: "rotate(3deg) translateY(2px)", offset: .5 }, { transform: "none" }], two);
+    spin(".p-earR", [{ transform: "none" }, { transform: "rotate(5deg)" }, { transform: "none" }], two);
+  }
+
+  /* one click: the card flips, zooms up, shows its scene, then moves on by itself */
+  var timer = null, next = null;
+  function dropHero() {
+    clearTimeout(timer); next = null;
+    hero.hidden = true; hero.classList.remove("leaving"); hero.textContent = "";
+  }
+  function pick(m, li) {
+    if (!hero.hidden) return;
+    mood = m; act = null;
+    play("flip"); buzz(10);
+    [].forEach.call(list.children, function (c) { c.getAnimations().forEach(function (a) { a.finish(); }); });
+    var b = li.getBoundingClientRect();
+    hero.setAttribute("data-mood", m.id);
+    hero.innerHTML = '<div class="big"><div class="turn"><div class="face side" aria-hidden="true">' + front(m) + '</div><div class="face side rear">' + SCENES.S[m.back] +
+      '<div class="txt"><h2>' + m.name + '</h2><span class="label">Good for</span><p>' + m.good_for + "</p></div></div></div></div>";
+    hero.hidden = false;
+    var big = hero.firstChild, turn = big.firstChild, e = big.getBoundingClientRect();
+    li.style.visibility = "hidden";
+    list.classList.add("away");
+    next = moveOn;
+    if (calm || !big.animate) {
+      turn.classList.add("rear-up");
+      timer = setTimeout(moveOn, LOOK + 400);
+    } else {
+      var from = "translate(" + (b.left + b.width / 2 - e.left - e.width / 2) + "px," + (b.top + b.height / 2 - e.top - e.height / 2) + "px) scale(" + b.width / e.width + "," + b.height / e.height + ")";
+      var both = [big.animate([{ transform: from }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(.3,.9,.3,1)" }),
+        turn.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }], { duration: 500, easing: "ease", fill: "forwards" })];
+      /* swap sides exactly when the card is edge-on: same clock as the turn, so it can never show mirrored */
+      [["hidden", "visible"], ["visible", "hidden"]].forEach(function (v, i) {
+        both.push(turn.children[1 - i].animate([{ visibility: v[0] }, { visibility: v[0], offset: .5 }, { visibility: v[1], offset: .5 }, { visibility: v[1] }], { duration: 500, easing: "ease", fill: "forwards" }));
+      });
+      setTimeout(function () { turn.classList.add("rear-up"); both.forEach(function (a) { a.cancel(); }); }, 580);   // settle, even on a slow phone
+      timer = setTimeout(moveOn, 560 + LOOK);
+    }
+    hero.setAttribute("aria-label", m.name + ". Good for: " + m.good_for);
+    hero.focus({ preventScroll: true });
+  }
+  function moveOn() {
+    if (!next) return;
+    next = null; clearTimeout(timer);
+    var copy = hero.cloneNode(true);                         // the card fades out over the new screen
+    copy.removeAttribute("id"); copy.setAttribute("aria-hidden", "true"); copy.classList.add("leaving");
+    document.body.appendChild(copy);
+    setTimeout(function () { copy.remove(); }, calm ? 150 : 380);
+    if (copy.animate) copy.firstChild.animate(calm ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: "none", opacity: 1 }, { transform: "scale(1.18)", opacity: 0 }], { duration: calm ? 150 : 380, fill: "forwards", easing: "ease-in" });
+    go("plans");
+  }
+
+  /* ---------- the plan: Pip's best pick, or tap another ---------- */
+  var best = null, shown = null, agreed = false, gone = "";       // Pip's pick / in the frame / said yes / wanted but not here
+  function city() { var c = document.querySelector("[name=city]:checked"); return c ? c.value : ""; }
+  function cityName() { return city() ? document.querySelector("[name=city]:checked + label").textContent : ""; }
+  function intent(a) { return a === "surprise" ? "surprise_" + mood.id : a; }
+  function search(a, exclude) {
+    return Picker.pick(DATA.cards, { city: city(), mood: mood.id, intent: intent(a), who: "any", day: "any", seed: seed, exclude: exclude || [] }, DATA.settings, Date.now());
+  }
+  function has(a) { return !DATA || !city() || search(a).status !== "none"; }
+  function lower(a) { return ACTS[a].name.toLowerCase(); }
+  function mix() { return mood.mix.filter(has).map(lower).join(", "); }
+
+  function openPlans() {
+    $("title").textContent = mood.name + "? Nice.";
+    $("sub").textContent = "Pip has a pick for you.";
+    $("again").textContent = "Change mood";
+    agreed = false;
+    if (act && has(act)) { shown = act; gone = ""; suggest(true); } else suggest(false);
+    $("title").focus({ preventScroll: true });
+  }
+  function suggest(keep) {
+    best = mood.mix.filter(has)[0] || mood.best;              // never recommend something this city has none of
+    gone = keep && !has(shown) ? shown : "";
+    if (!keep || gone) { shown = best; agreed = false; }
+    drawPlan();
+  }
+  function drawPlan() {
+    var none = gone || (best !== mood.best && mood.best);
+    $("best-pic").innerHTML = art(ACTS[shown].art);
+    $("best-label").textContent = shown === best ? "Best for " + mood.name : "Your pick";
+    $("best-name").textContent = ACTS[shown].name;
+    $("best-why").textContent = shown === "surprise" ? "Pip mixes a few that suit your mood: " + mix() + "." :
+      shown !== best ? ACTS[shown].why : !none ? mood.why : "No " + lower(none) + " listed in " + cityName() + " right now, so Pip suggests this instead.";
+    $("acts").textContent = "";
+    CONFIG.activities.forEach(function (a) {
+      if (a.id === shown || !has(a.id)) return;
+      var b = el("button", "act"), name = el("span", null, a.name);
+      b.type = "button"; b.setAttribute("data-act", a.id); b.innerHTML = art(a.art);
+      if (a.id === best) name.appendChild(el("small", null, "Pip's pick"));
+      b.appendChild(name); $("acts").appendChild(b);
+    });
+    askCity();
+  }
+  function askCity() {
+    var need = agreed && !city();
+    $("pick-city").classList.toggle("ask", need);
+    $("legend").textContent = need ? "Nice. Which city?" : "Where are you?";
+  }
+  /* the tapped picture grows out of its little card into the big frame */
+  function feature(tile) {
+    var from = tile.getBoundingClientRect(), frame = $("best");
+    shown = tile.getAttribute("data-act"); agreed = false; gone = ""; drawPlan();
+    play("pick"); buzz(10);
+    frame.scrollIntoView({ block: "nearest" });
+    $("go").focus({ preventScroll: true });
+    if (!frame.animate) return;
+    var to = frame.getBoundingClientRect();
+    frame.getAnimations().forEach(function (a) { a.cancel(); });
+    if (calm) { frame.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 }); return; }
+    frame.animate([
+      { transformOrigin: "0 0", transform: "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + from.width / to.width + "," + from.height / to.height + ")", opacity: .7 },
+      { transformOrigin: "0 0", transform: "none", opacity: 1 }
+    ], { duration: 460, easing: "cubic-bezier(.25,1,.35,1)" });
+  }
+  function sayYes() {
+    agreed = true; askCity();
+    if (!city()) {
+      play("pick");
+      document.querySelector("[name=city]").focus({ preventScroll: true });
+      $("pick-city").scrollIntoView({ block: "center", behavior: smooth() });
+      return;
+    }
+    act = shown; seed = newSeed(); shownIds = [];
+    play("yes"); buzz(15);
+    go("ideas");
+  }
+  function wirePlans() {
+    $("again").addEventListener("click", function () { if (stageNow === "plans") go("moods"); else if (hero.hidden) deal(); });
+    $("go").addEventListener("click", sayYes);
+    $("acts").addEventListener("click", function (e) { var t = e.target.closest(".act"); if (t) feature(t); });
+    $("pick-city").addEventListener("change", function () {
+      var ready = agreed;
+      play("pick");
+      suggest(true);                                          // a new city can change what's on offer
+      if (ready && agreed && !keyed) sayYes();                // they already said yes: carry on
+    });
+    /* arrow keys move through the cities, so a keyboard visitor confirms with Enter instead */
+    var keyed = false;
+    $("pick-city").addEventListener("keydown", function (e) {
+      keyed = true;
+      if (e.key === "Enter" && agreed && city()) { e.preventDefault(); sayYes(); }
+    });
+    $("pick-city").addEventListener("pointerdown", function () { keyed = false; });
+  }
+
+  /* ---------- stage 4: the ideas ---------- */
   function load() {
-    $("#error").hidden = true;
-    $("#app").hidden = true;
-    $("#loading").hidden = false;
+    loading = true;
     fetch("data/site-data.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (data) {
-        DATA = data;
-        $("#loading").hidden = true;
-        $("#app").hidden = false;
-        if (state.intent) { showStep("results"); render(false); } else { showStep(state.city ? "mood" : "city", true); }
-      })
-      .catch(function () {
-        $("#loading").hidden = true;
-        $("#error").hidden = false;
-        $("#retry").focus();
+      .then(function (d) { DATA = d; }, function () { DATA = null; })
+      .then(function () {
+        loading = false;
+        if (stageNow === "ideas") render(false);
+        if (stageNow === "plans") suggest(true);
       });
   }
+  function openIdeas() { render(false); $("ideas-title").focus({ preventScroll: true }); }
 
-  /* ---------- steps ---------- */
-  function showStep(name, noFocus) {
-    steps.forEach(function (s) { $("#step-" + s).hidden = s !== name; });
-    window.scrollTo(0, 0);
-    if (noFocus) return;
-    if (name === "results") { $("#results-title").focus(); return; }
-    var form = $("#step-" + name);
-    var target = form.querySelector("input:checked") || form.querySelector("input");
-    target.focus();
-  }
-
-  function nextFrom(step) {
-    var form = $("#step-" + step);
-    var chosen = form.querySelector("input:checked");
-    if (!chosen) { form.querySelector("input").focus(); return; }
-    state[step] = chosen.value;
-    if (step === "mood") {
-      document.documentElement.style.setProperty("--accent", DATA.moods[state.mood].accent);
-    }
-    if (step === "intent") {
-      state.seed = newSeed(); state.shown = [];
-      showStep("results");
-      render(false);
-      play("tada");
-    } else {
-      showStep(steps[steps.indexOf(step) + 1]);
-    }
-  }
-
-  function wireSteps() {
-    ["city", "mood", "intent"].forEach(function (step) {
-      var form = $("#step-" + step);
-      form.addEventListener("submit", function (e) { e.preventDefault(); nextFrom(step); });
-      // A real tap/click on a tile picks it and moves on. Keyboard users
-      // move with arrow keys and press Enter (or the Next button).
-      form.querySelectorAll(".tile").forEach(function (tile) {
-        tile.addEventListener("click", function (e) {
-          if (e.detail === 0) return;          // keyboard-triggered, don't auto-advance
-          play("pop");
-          if (!reduceMotion) {
-            tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop");
-          }
-          setTimeout(function () { nextFrom(step); }, reduceMotion ? 0 : 220);
-        });
-      });
-    });
-    document.querySelectorAll("[data-back]").forEach(function (b) {
-      b.addEventListener("click", function () { showStep(b.getAttribute("data-back")); });
-    });
-    ["who", "day"].forEach(function (name) {
-      document.querySelectorAll('input[name="' + name + '"]').forEach(function (r) {
-        r.addEventListener("change", function () { state[name] = r.value; state.shown = []; render(false); });
-      });
-    });
-    $("#reshuffle").addEventListener("click", function () { state.seed = newSeed(); render(true); play("pop"); });
-    $("#restart").addEventListener("click", function () {
-      document.querySelectorAll("#app form").forEach(function (f) { f.reset(); });
-      state.city = state.mood = state.intent = null;
-      document.documentElement.style.removeProperty("--accent");
-      showStep("city");
-    });
-    $("#retry").addEventListener("click", load);
-  }
-
-  /* ---------- results ---------- */
   function fmtDate(ms) { var d = new Date(ms + 5.5 * 3600 * 1000); return DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()]; }
-  function mapsUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
+  function span(from, to) {                                  // "Fri 11 – Sun 13 Dec"
+    var a = fmtDate(from), b = fmtDate(to);
+    return (a.slice(-3) === b.slice(-3) ? a.slice(0, -4) : a) + " – " + b;
   }
+  function state(scene, title, text, retry) {
+    $("state").hidden = !scene; $("results").hidden = scene === "surprise" || scene === "oops";
+    if (!scene) return;
+    $("state-art").innerHTML = art(scene);
+    $("state-title").textContent = title; $("state-text").textContent = text;
+    $("retry").hidden = !retry;
+    $("state-ideas").hidden = scene === "surprise" || $("results").children.length > 0;
+  }
+  function render(shuffled) {
+    var w = Picker.dayWindow(Date.now(), "any");
+    $("ideas-title").textContent = "Your " + mood.weekend + " weekend";
+    $("ideas-context").textContent = ACTS[act].name + " · " + cityName() + " · " + span(w[0], w[1]);
+    $("results").textContent = ""; $("ideas-status").textContent = "";
+    $("reshuffle").hidden = !DATA; $("feedback").hidden = !DATA;
+    if (!DATA) {
+      if (loading) state("surprise", "Pip's on it.", "Pulling ideas out of the hat…");
+      else if (navigator.onLine === false) state("oops", "You're offline.", "Not a bad start to a weekend, honestly. Try again when you're back, or go with one of these:", true);
+      else state("oops", "Well, that didn't load.", "It's us, not you. Try again, or go with one of these. No internet needed:", true);
+      return;
+    }
+    var result = search(act, shuffled ? shownIds : []), byId = {};
+    DATA.cards.forEach(function (c) { byId[c.id] = c; });
+    result.picks.forEach(function (p, i) { $("results").appendChild(idea(byId[p.id], p.label, i)); });
+    shownIds = result.picks.map(function (p) { return p.id; });
+    var n = result.picks.length, hits = result.picks.filter(function (p) { return p.label === "match"; }).length;
+    if (result.status === "none") {
+      state("home", "Nothing listed for that", "We have no " + lower(act) + " in " + cityName() + " this weekend. " + (n ? "These work any time, though:" : "These never sell out, though:"));
+    } else {
+      state("");
+      var say = result.status === "ok" ? n + " ideas. Pick one and go." :
+        "Only " + hits + " proper " + (hits === 1 ? "match" : "matches") + " this weekend, so Pip added " + (n - hits) + " more that " + (n - hits === 1 ? "works" : "work") + " any time.";
+      /* an invisible space makes two equal messages differ, so screen readers announce both */
+      $("ideas-status").textContent = (shuffled ? "Shuffled! " : "") + say + (seed % 2 ? "\u00a0" : "");
+    }
+    feedback.context({ city: cityName(), mood: mood.name, category: ACTS[act].name });
+  }
+
   function link(href, text, cls) {
     var a = el("a", cls, text);
     a.href = href; a.target = "_blank"; a.rel = "noopener";
-    var arrow = el("span", null, " ↗"); arrow.setAttribute("aria-hidden", "true"); a.appendChild(arrow);
-    var hint = el("span", "sr-only", " (opens in a new tab)"); a.appendChild(hint);
+    a.appendChild(el("span", "sr-only", " (opens in a new tab)"));
     return a;
   }
-
-  function render(isReshuffle) {
-    var now = Date.now();
-    var city = DATA.cities[state.city], mood = DATA.moods[state.mood];
-    var prefs = { city: state.city, mood: state.mood, intent: state.intent, who: state.who, day: state.day,
-                  seed: state.seed, exclude: isReshuffle ? state.shown : [] };
-    var result = Picker.pick(DATA.cards, prefs, DATA.settings, now);
-    var byId = {};
-    DATA.cards.forEach(function (c) { byId[c.id] = c; });
-
-    var w = Picker.dayWindow(now, state.day);
-    var whenLabel = state.day === "any" ? fmtDate(w[0]) + " – " + fmtDate(w[1]) : fmtDate(w[0]);
-    $("#results-context").textContent = city.name + " · " + mood.emoji + " " + mood.name + " · " +
-      DATA.intents[state.intent] + " · " + whenLabel;
-
-    var list = $("#cards");
-    list.textContent = "";
-    result.picks.forEach(function (p, i) { list.appendChild(card(byId[p.id], p.label, city, i)); });
-    state.shown = result.picks.map(function (p) { return p.id; });
-
-    var n = result.picks.length, matches = result.picks.filter(function (p) { return p.label === "match"; }).length;
-    var msg;
-    if (result.status === "ok") msg = "Found " + n + " ideas for you.";
-    else if (result.status === "thin") msg = "Only " + matches + " " + (matches === 1 ? "match" : "matches") +
-      " so far, so we've added a few extras (labelled).";
-    else if (n) msg = "Nothing verified matches that in " + city.name + " yet. Here are the closest vibes we've got.";
-    else msg = "Nothing verified for " + city.name + " this weekend yet. Here are a few easy ideas instead.";
-    $("#results-status").textContent = (isReshuffle ? "New picks. " : "") + msg;
-    $("#results-evergreen").hidden = n > 0;
-    $("#reshuffle").hidden = n === 0;
-  }
-
-  function card(c, label, city, i) {
-    var li = el("li", "card");
+  var SCENE_FOR = { comedy: "standup", play: "standup", music: "gig", boardgame_cafe: "games", anytime: "walk", sports: "walk", movie: "movie" };
+  function idea(c, label, i) {
+    var li = el("li", "idea"), pic = el("div", "idea-pic"), body = el("div", "idea-body"), film = c.category === "movie", place = DATA.cities[city()];
     li.style.setProperty("--i", i);
-    var pills = el("div", "pills");
-    pills.appendChild(el("span", "pill", c.type_label));
-    if (label === "anytime" && c.category !== "anytime") pills.appendChild(el("span", "pill flag", "Anytime idea"));
-    if (label === "closest") pills.appendChild(el("span", "pill flag", "Closest vibe"));
-    li.appendChild(pills);
-
-    var head = el("div", "card-head");
     if (c.poster) {
-      var img = el("img"); img.src = c.poster; img.alt = ""; img.loading = "lazy"; img.width = 64; img.height = 96;
-      head.appendChild(img);
+      var img = el("img"); img.alt = ""; img.width = 141; img.height = 212; img.loading = "lazy"; img.src = c.poster;
+      img.addEventListener("error", function () { img.remove(); pic.insertAdjacentHTML("afterbegin", art("movie")); });
+      pic.appendChild(img);
+    } else {
+      var scene = SCENE_FOR[c.category];
+      pic.innerHTML = art(scene);
+      if (scene !== "standup" && i % 2) pic.classList.add("mirror");      // same scene twice? at least face the other way
     }
-    head.appendChild(el("h2", null, c.title));
-    li.appendChild(head);
+    pic.appendChild(el("span", "idea-tag", label === "match" ? c.type_label : label === "closest" ? "Closest match" : "Anytime idea"));
+    if (c.rating) pic.appendChild(el("span", "idea-tag right", "IMDb " + c.rating.toFixed(1)));
+    li.appendChild(pic);
 
+    body.appendChild(el("h2", null, c.title));
+    body.appendChild(el("p", null, c.reason));
     var facts = el("dl", "facts");
-    var where = c.category === "movie" ? "Cinemas in " + city.name : c.where_text;
-    [["When", c.when_text], ["Where", where], ["Price", c.price_text || "Check price on site"]].forEach(function (f) {
+    [["When", c.when_text], ["Where", film ? "Cinemas in " + place.name : c.where_text], ["Price", c.price_text || "Check price on site"]].forEach(function (f) {
       facts.appendChild(el("dt", null, f[0])); facts.appendChild(el("dd", null, f[1]));
     });
-    li.appendChild(facts);
-    li.appendChild(el("p", "reason", c.reason));
-
-    var links = el("div", "card-links");
-    var href = c.category === "movie" ? city.showtimes_url : c.link_url;
-    var text = c.category === "movie" ? city.showtimes_label : c.link_label;
-    links.appendChild(link(href, text, "btn small primary"));
-    var mq = c.category === "movie" ? "cinemas in " + city.name : c.maps_query;
-    if (mq && href.indexOf("https://www.google.com/maps") !== 0) links.appendChild(link(mapsUrl(mq), "Open in Maps", "btn small"));
-    li.appendChild(links);
-    li.appendChild(el("p", "trust", c.trust_text));
+    body.appendChild(facts);
+    var links = el("div", "links"), href = film ? place.showtimes_url : c.link_url, maps = film ? "cinemas in " + place.name : c.maps_query;
+    links.appendChild(link(href, film ? place.showtimes_label : c.link_label, "btn"));
+    if (maps && href.indexOf("https://www.google.com/maps") !== 0) links.appendChild(link("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(maps), "Open in Maps", "btn ghost"));
+    body.appendChild(links);
+    body.appendChild(el("p", "trust" + (c.verified_on ? " ok" : ""), c.trust_text));
+    li.appendChild(body);
     return li;
+  }
+  function wireIdeas() {
+    $("reshuffle").addEventListener("click", function () {
+      seed = newSeed(); render(true); play("shuffle"); buzz(10);
+      var top = $("ideas-status").getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 16, behavior: smooth() });
+    });
+    $("change-plan").addEventListener("click", function () { go("plans"); });
+    $("change-mood").addEventListener("click", function () { go("moods"); });
+    $("retry").addEventListener("click", function () { load(); render(false); });
   }
 
   /* ---------- start ---------- */
-  initSound();
-  wireSteps();
+  $("defs").innerHTML = PIP.defs + SCENES.defs;
+  $("host-pip").outerHTML = PIP.full;
+  buildCards(); wirePlans(); wireIdeas();
+  hero.addEventListener("click", moveOn);                     // in a hurry? tap to carry on
+  document.addEventListener("keydown", function (e) { if (next && (e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); moveOn(); } });
+  $("skip-intro").addEventListener("click", function () { go("moods"); });
+  Sound.button($("sound-toggle"));
+  window.addEventListener("hashchange", fromAddress);
   load();
+  if (location.hash.length > 1) fromAddress(); else office.start();
 })();

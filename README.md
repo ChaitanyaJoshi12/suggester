@@ -1,7 +1,7 @@
 # Suggester (beta)
 
 A tiny, free website that helps you decide what to do this weekend in Gurugram, Bengaluru or Mumbai.
-Pick a city → a mood → what you fancy → get 3–5 ideas.
+Break the laptop → pick a mood card → take Pip's pick (or another) → get 3–5 ideas.
 
 Live: https://chaitanyajoshi12.github.io/suggester/
 
@@ -32,6 +32,8 @@ To look at it locally:
 ```
 
 Then open http://localhost:8766.
+
+**On your phone:** put the phone on the same Wi-Fi as the Mac, run `ipconfig getifaddr en0` to get the Mac's address, then open `http://THAT-ADDRESS:8766` on the phone.
 
 **Preview your unverified drafts** (writes to `preview/`, which is git-ignored and never published):
 
@@ -95,8 +97,22 @@ Copy this into the `"items"` list of the right city file. Every field must be pr
 
 ## Settings
 
-`config.py` has everything you might tweak: the feedback form link (`FEEDBACK_FORM_URL`), moods, colours, scoring weights, and the showtimes link per city.
+`config.py` has everything you might tweak: moods (names, lines, colours, Pip's pick and why), activities, feedback questions, scoring weights, and the showtimes link per city.
 If you change scoring rules in `suggester/picker.py`, change `static/picker.js` the same way. `tests/test_picker.py` will fail until they match.
+
+## Visit counter and feedback
+
+Both are optional. The site works without them. Both values are public, so they're safe in `config.py`:
+
+- `GOATCOUNTER_CODE`: the CODE part of your `https://CODE.goatcounter.com` address.
+- `FEEDBACK_ENDPOINT`: your Apps Script web app address, ending in `/exec`. Until it's set, the live site links to the old Google Form.
+
+The script to paste into your Google Sheet is `apps-script/feedback.gs.txt`. Run `setup` in it once, then deploy it as a web app (Execute as: Me, Who has access: Anyone).
+**After any change to the script:** Deploy > Manage deployments > pencil > Version: New version > Deploy. Otherwise the site keeps using the old version.
+
+- **See visits:** open `https://CODE.goatcounter.com`. Visits from your own Mac and home Wi-Fi preview aren't counted.
+- **See feedback:** open the sheet's "Feedback" tab.
+- If you change a mood name, activity name or feedback answer in `config.py`, change the list in the script too (a test reminds you).
 
 ## Tests
 
@@ -120,7 +136,9 @@ config.py           settings (no secrets)
 suggester/          validate.py, picker.py, cards.py, weekend.py
 data/               movies.json, cache/omdb.json, curated/<city>.json
 templates/          Jinja2 HTML templates
-static/             style.css, picker.js + ui.js (joined into app.js), sounds, favicon
+static/             pip.js (the bunny), scenes.js (pictures), office.js (hammer), sound.js, feedback.js,
+                    picker.js, ui.js (joined into app.js); style.css + office.css (joined); fonts
+apps-script/        feedback.gs.txt, pasted into your Google Sheet (not published)
 tests/              unittest tests (incl. Python-vs-JS picker comparison)
 docs/               GENERATED site, published by GitHub Pages
 ```

@@ -8,7 +8,8 @@ Steps:
   2. keep cards that happen on the chosen day and match category + who's coming
   3. score: mood tag, who tag, how well the category fits the mood, good rating,
      plus a small random "jitter" so Reshuffle gives a different mix
-  4. pick top scores with variety (max 2 per category, 1 per venue unless results are thin)
+  4. pick top scores with variety (max 2 per category, 1 per venue unless results are thin);
+     in a mix, at most 1 film, shown after the other ideas
   5. too few? add anytime ideas, then "closest vibes" from other categories
 """
 
@@ -139,7 +140,8 @@ def pick(cards, prefs, settings, now_ms):
             return False
         if one_per_venue and card.get("venue") and card["venue"] in used_venues:
             return False
-        if cap_categories and per_cat.get(card["category"], 0) >= w["max_per_category"]:
+        cap = w["max_movies_in_mix"] if card["category"] == "movie" else w["max_per_category"]
+        if cap_categories and per_cat.get(card["category"], 0) >= cap:
             return False
         picks.append({"id": card["id"], "label": label})
         used_ids.add(card["id"])
@@ -158,6 +160,9 @@ def pick(cards, prefs, settings, now_ms):
             break
         add(c, "match", cap_categories=len(categories) > 1, one_per_venue=False)
     matches = len(picks)
+    if len(categories) > 1:
+        films = {c["id"] for c in best if c["category"] == "movie"}
+        picks.sort(key=lambda p: p["id"] in films)   # keeps the order, films last
 
     if matches < w["min_results"]:
         anytime = [c for c in pool if c["category"] == "anytime"]

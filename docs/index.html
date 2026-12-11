@@ -6,22 +6,28 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' https://image.tmdb.org; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="Can't decide what to do this weekend? Pick a city and a mood.">
-  <meta name="theme-color" content="#fbf7f1">
+        content="default-src 'self'; img-src 'self' https://image.tmdb.org https://chaitanyawebsite.goatcounter.com; script-src 'self' https://gc.zgo.at; style-src 'self'; connect-src 'self' https://chaitanyawebsite.goatcounter.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Can't decide what to do this weekend? Pick a mood and Pip finds you a plan.">
+  <meta name="theme-color" content="#d8d5d2">
   <title>Suggester</title>
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <noscript><link rel="stylesheet" href="noscript.css"></noscript>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body data-stage="office" data-mood="">
   <a class="skip" href="#main">Skip to content</a>
   
   <header class="top">
-    <a class="brand" href="./"><span aria-hidden="true">🎯</span> Suggester <span class="beta">beta</span></a>
+    <a class="brand" href="./">Suggester <span class="beta">beta</span></a>
     
-<button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
-  <span aria-hidden="true" class="sound-icon">🔇</span> <span class="sound-text">Sound off</span>
-</button>
+<div class="top-tools">
+  <button type="button" class="skip-intro" id="skip-intro">Skip intro</button>
+  <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="if-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="if-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr-only">Sound</span><span class="if-off" aria-hidden="true">Off</span><span class="if-on" aria-hidden="true">On</span>
+  </button>
+</div>
 
   </header>
   <main id="main" tabindex="-1">
@@ -30,198 +36,139 @@
   <div class="panel">
     <h1>Suggester needs JavaScript</h1>
     <p>This little site picks plans for you in your browser, which needs JavaScript switched on. Turn it on and reload, or try one of these:</p>
-    <ul class="evergreen">
-      <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
-    </ul>
+    <ul class="evergreen"><li><strong>Cook something new</strong> Pick a recipe with what&#39;s already in the kitchen.</li><li><strong>Walk with no destination</strong> Head to the nearest park or market and wander.</li><li><strong>Call someone you miss</strong> The friend you keep meaning to catch up with.</li><li><strong>Cards or board games at home</strong> Invite two people over; snacks optional, chaos guaranteed.</li><li><strong>Rewatch a comfort film</strong> No decisions required.</li></ul>
   </div>
 </noscript>
+<div id="defs" class="defs"></div>
 
-<div id="app" hidden>
-  <!-- Step 1: city -->
-  <form class="step" id="step-city" data-step="city">
-    <fieldset>
-      <legend><span class="kicker">Step 1 of 3</span><span class="q">Where are you this weekend?</span></legend>
-      <div class="tiles tiles-3">
-        
-        <input type="radio" name="city" id="city-gurugram" value="gurugram" class="sr-only" required>
-        <label for="city-gurugram" class="tile"><span class="emoji" aria-hidden="true">🏙️</span><span class="tile-name">Gurugram</span></label>
-        
-        <input type="radio" name="city" id="city-bengaluru" value="bengaluru" class="sr-only" required>
-        <label for="city-bengaluru" class="tile"><span class="emoji" aria-hidden="true">🌳</span><span class="tile-name">Bengaluru</span></label>
-        
-        <input type="radio" name="city" id="city-mumbai" value="mumbai" class="sr-only" required>
-        <label for="city-mumbai" class="tile"><span class="emoji" aria-hidden="true">🌊</span><span class="tile-name">Mumbai</span></label>
-        
-      </div>
-    </fieldset>
-    <div class="nav"><button type="submit" class="btn primary">Next</button></div>
-  </form>
-
-  <!-- Step 2: mood -->
-  <form class="step" id="step-mood" data-step="mood" hidden>
-    <fieldset>
-      <legend><span class="kicker">Step 2 of 3</span><span class="q">What's the mood?</span></legend>
-      <div class="tiles tiles-2">
-        
-        <input type="radio" name="mood" id="mood-touch_grass" value="touch_grass" class="sr-only" required>
-        <label for="mood-touch_grass" class="tile mood" data-mood="touch_grass">
-          <span class="emoji" aria-hidden="true">🌿</span>
-          <span class="tile-name">Touch grass</span>
-          <span class="tile-line">Get outside and move a little.</span>
-        </label>
-        
-        <input type="radio" name="mood" id="mood-main_character" value="main_character" class="sr-only" required>
-        <label for="mood-main_character" class="tile mood" data-mood="main_character">
-          <span class="emoji" aria-hidden="true">✨</span>
-          <span class="tile-name">Main character energy</span>
-          <span class="tile-line">Go big. Do the thing you&#39;ll talk about on Monday.</span>
-        </label>
-        
-        <input type="radio" name="mood" id="mood-lowkey_lazy" value="lowkey_lazy" class="sr-only" required>
-        <label for="mood-lowkey_lazy" class="tile mood" data-mood="lowkey_lazy">
-          <span class="emoji" aria-hidden="true">🛋️</span>
-          <span class="tile-name">Lowkey lazy</span>
-          <span class="tile-line">Minimum effort, maximum comfort.</span>
-        </label>
-        
-        <input type="radio" name="mood" id="mood-squad" value="squad" class="sr-only" required>
-        <label for="mood-squad" class="tile mood" data-mood="squad">
-          <span class="emoji" aria-hidden="true">🍕</span>
-          <span class="tile-name">Squad assembled</span>
-          <span class="tile-line">Something fun for the whole gang.</span>
-        </label>
-        
-        <input type="radio" name="mood" id="mood-date_mode" value="date_mode" class="sr-only" required>
-        <label for="mood-date_mode" class="tile mood" data-mood="date_mode">
-          <span class="emoji" aria-hidden="true">💘</span>
-          <span class="tile-name">Date mode</span>
-          <span class="tile-line">Good for two, easy to talk over.</span>
-        </label>
-        
-        <input type="radio" name="mood" id="mood-empty_head" value="empty_head" class="sr-only" required>
-        <label for="mood-empty_head" class="tile mood" data-mood="empty_head">
-          <span class="emoji" aria-hidden="true">🫠</span>
-          <span class="tile-name">No thoughts head empty</span>
-          <span class="tile-line">Switch your brain off and just enjoy.</span>
-        </label>
-        
-      </div>
-    </fieldset>
-    <div class="nav">
-      <button type="button" class="btn ghost" data-back="city">Back</button>
-      <button type="submit" class="btn primary">Next</button>
+<!-- Stages 0 to 2: the office, the hammer, the burst (office.js, office.css) -->
+<section class="office" id="office" data-taps="0" aria-labelledby="office-line">
+  <div class="office-words">
+    <h1 id="office-line">You look like you need a weekend.</h1>
+    <p id="office-note">Can't break the real one. This one's free.</p>
+  </div>
+  <div class="room">
+    <div class="o-stage">
+      <div class="o-layer" id="office-back"></div>
+      <button type="button" class="laptop" id="laptop" aria-label="Break the laptop" aria-describedby="office-note">
+        <span class="screen" id="screen">
+          <span class="screen-light"></span>
+          <svg class="inbox" viewBox="0 0 368 228" aria-hidden="true" focusable="false">
+            <path d="M0 0h368v228H0z" fill="#f6f2ea"/><path d="M0 0h368v34H0z" fill="#5f7392"/><path d="M0 34h84v194H0z" fill="#dfe4ea"/>
+            <circle cx="18" cy="17" r="5" fill="#f3b3a6"/><circle cx="34" cy="17" r="5" fill="#ffe08a"/><circle cx="50" cy="17" r="5" fill="#a9cbb0"/>
+            <text x="100" y="23">Inbox</text><path d="M318 9h38q8 0 8 8t-8 8h-38q-8 0-8-8t8-8z" fill="#c4606a"/><text class="count" x="337" y="22">999+</text>
+            <path d="M14 54h54M14 74h44M14 94h50M14 114h36M14 134h48" stroke="#a3b0c2" stroke-width="7" stroke-linecap="round"/>
+            <path d="M84 68h284M84 102h284M84 136h284M84 170h284M84 204h284" stroke="#e2dace" stroke-width="1.500"/>
+            <path d="M120 51h92M120 85h74M120 119h104M120 153h64M120 187h88M120 221h70" stroke="#5c5564" stroke-width="7" stroke-linecap="round"/>
+            <path d="M228 51h108M212 85h130M242 119h84M202 153h142M226 187h100M208 221h128" stroke="#c9c1ba" stroke-width="7" stroke-linecap="round"/>
+            <g fill="#c4606a"><circle cx="102" cy="51" r="5"/><circle cx="102" cy="85" r="5"/><circle cx="102" cy="153" r="5"/><circle cx="102" cy="187" r="5"/></g>
+          </svg>
+          <span class="leak"></span>
+          <svg class="cracks" viewBox="0 0 368 228" aria-hidden="true" focusable="false"><g class="crack-1"><path pathLength="1" d="M192 118L163 95L151 85"/><path pathLength="1" d="M192 118L214 95L228 83"/><path pathLength="1" d="M192 118L225 111L245 105"/><path pathLength="1" d="M192 118L200 138L208 149"/><path pathLength="1" d="M192 118L155 124L135 133"/></g><g class="crack-2"><path pathLength="1" d="M192 118L163 95L122 61L86 27L48 0"/><path pathLength="1" d="M192 118L191 94L177 52L181 32L172 0"/><path pathLength="1" d="M192 118L214 95L246 53L269 25L300 0"/><path pathLength="1" d="M192 118L225 111L276 96L330 90L368 82"/><path pathLength="1" d="M192 118L228 132L273 147L331 163L368 178"/><path pathLength="1" d="M192 118L200 138L220 178L232 203L250 228"/><path pathLength="1" d="M192 118L173 142L152 175L134 199L112 228"/><path pathLength="1" d="M192 118L155 124L96 145L42 154L0 168"/><path pathLength="1" d="M192 118L157 110L95 86L51 77L0 60"/><path pathLength="1" d="M122 61L177 52"/><path pathLength="1" d="M177 52L246 53"/><path pathLength="1" d="M276 96L273 147"/><path pathLength="1" d="M273 147L220 178"/><path pathLength="1" d="M152 175L96 145"/><path pathLength="1" d="M95 86L122 61"/></g></svg>
+          <span class="shards"><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span></span>
+        </span>
+        <span class="tap-here"><span class="if-tap">Tap here to break it</span></span>
+      </button>
+      <div class="rays"></div>
+      <div class="o-layer front" id="office-front"></div>
     </div>
-  </form>
+  </div>
+  <p class="sr-only" id="office-status" role="status"></p>
+</section>
+<div class="glow" id="glow" aria-hidden="true" hidden></div>
 
-  <!-- Step 3: intent -->
-  <form class="step" id="step-intent" data-step="intent" hidden>
-    <fieldset>
-      <legend><span class="kicker">Step 3 of 3</span><span class="q">Something in mind?</span></legend>
-      <div class="tiles tiles-2">
-        
-        <input type="radio" name="intent" id="intent-movie" value="movie" class="sr-only" required>
-        <label for="intent-movie" class="tile"><span class="emoji" aria-hidden="true">🎬</span><span class="tile-name">A movie</span></label>
-        
-        <input type="radio" name="intent" id="intent-stage" value="stage" class="sr-only" required>
-        <label for="intent-stage" class="tile"><span class="emoji" aria-hidden="true">🎤</span><span class="tile-name">Comedy or a play</span></label>
-        
-        <input type="radio" name="intent" id="intent-music" value="music" class="sr-only" required>
-        <label for="intent-music" class="tile"><span class="emoji" aria-hidden="true">🎶</span><span class="tile-name">Live music</span></label>
-        
-        <input type="radio" name="intent" id="intent-sports" value="sports" class="sr-only" required>
-        <label for="intent-sports" class="tile"><span class="emoji" aria-hidden="true">🏏</span><span class="tile-name">Sports</span></label>
-        
-        <input type="radio" name="intent" id="intent-boardgame_cafe" value="boardgame_cafe" class="sr-only" required>
-        <label for="intent-boardgame_cafe" class="tile"><span class="emoji" aria-hidden="true">🎲</span><span class="tile-name">Board-game café</span></label>
-        
-        <input type="radio" name="intent" id="intent-surprise" value="surprise" class="sr-only" required>
-        <label for="intent-surprise" class="tile"><span class="emoji" aria-hidden="true">🎁</span><span class="tile-name">Surprise me</span></label>
-        
-      </div>
-    </fieldset>
-    <div class="nav">
-      <button type="button" class="btn ghost" data-back="mood">Back</button>
-      <button type="submit" class="btn primary">Show me ideas</button>
-    </div>
-  </form>
+<!-- Stages 3 and 4 share Pip and the heading on the left -->
+<section class="host" id="host" hidden>
+  <div class="words">
+    <h1 id="title" tabindex="-1">What's the mood?</h1>
+    <p class="sub" id="sub">Pip's dealing. Pick a card.</p>
+    <button type="button" class="btn ghost" id="again">Deal again</button>
+  </div>
+  <div id="host-pip"></div>
+</section>
 
-  <!-- Results -->
-  <section class="step" id="step-results" data-step="results" hidden aria-labelledby="results-title">
-    <h1 id="results-title" class="results-title" tabindex="-1">Your weekend picks</h1>
-    <p class="context" id="results-context"></p>
+<ul class="cards" id="cards" aria-label="Moods" hidden></ul>
 
-    <div class="refine">
-      <fieldset class="seg">
-        <legend>Who's coming?</legend>
-        <div class="seg-row">
-          
-          <input type="radio" name="who" id="who-any" value="any" class="sr-only" checked>
-          <label for="who-any">Anyone</label>
-          
-          <input type="radio" name="who" id="who-solo" value="solo" class="sr-only">
-          <label for="who-solo">Just me</label>
-          
-          <input type="radio" name="who" id="who-two" value="two" class="sr-only">
-          <label for="who-two">Two of us</label>
-          
-          <input type="radio" name="who" id="who-group" value="group" class="sr-only">
-          <label for="who-group">A group</label>
-          
-        </div>
-      </fieldset>
-      <fieldset class="seg">
-        <legend>Which day?</legend>
-        <div class="seg-row">
-          
-          <input type="radio" name="day" id="day-any" value="any" class="sr-only" checked>
-          <label for="day-any">Whole weekend</label>
-          
-          <input type="radio" name="day" id="day-sat" value="sat" class="sr-only">
-          <label for="day-sat">Saturday</label>
-          
-          <input type="radio" name="day" id="day-sun" value="sun" class="sr-only">
-          <label for="day-sun">Sunday</label>
-          
-        </div>
-      </fieldset>
-    </div>
-
-    <p class="status" id="results-status" role="status" aria-live="polite"></p>
-    <ol class="cards" id="cards" aria-label="Suggestions"></ol>
-    <ul class="evergreen" id="results-evergreen" hidden>
-      <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
-    </ul>
-
-    <div class="nav actions">
-      <button type="button" class="btn primary" id="reshuffle"><span aria-hidden="true">🔀</span> Reshuffle</button>
-      <button type="button" class="btn ghost" id="restart">Start over</button>
-    </div>
-    <p class="feedback">
-      <a class="btn link" href="https://docs.google.com/forms/d/e/1FAIpQLSfrLudZspE5yAcfyvwP4qRg9WOJEkrfI7ElWqDBM3tVmmLiDg/viewform" target="_blank" rel="noopener">Tell us what you think <span aria-hidden="true">↗</span></a>
+<section class="plans" id="plans" aria-label="Pick a plan" hidden>
+  <fieldset class="cities" id="pick-city"><legend id="legend">Where are you?</legend>
+    <div class="chips">
+      <input type="radio" name="city" id="city-gurugram" value="gurugram"><label for="city-gurugram">Gurugram</label>
+      <input type="radio" name="city" id="city-bengaluru" value="bengaluru"><label for="city-bengaluru">Bengaluru</label>
+      <input type="radio" name="city" id="city-mumbai" value="mumbai"><label for="city-mumbai">Mumbai</label>
       
-    </p>
+    </div>
+  </fieldset>
+  <section class="best" id="best" aria-labelledby="best-name">
+    <div class="pic" id="best-pic"></div>
+    <div class="say">
+      <span class="label" id="best-label"></span>
+      <h2 id="best-name"></h2>
+      <p id="best-why"></p>
+      <button type="button" class="btn" id="go" aria-describedby="best-name best-why">Yes, let's do this</button>
+    </div>
   </section>
-</div>
+  <h2 class="or" id="or">Not feeling it? Pick another</h2>
+  <div class="acts" id="acts" role="group" aria-labelledby="or"></div>
+</section>
 
-<!-- Loading / error states -->
-<div class="panel" id="loading" role="status" aria-live="polite" hidden>
-  <p><span class="spinner" aria-hidden="true"></span> Loading this weekend's ideas…</p>
-</div>
-<div class="panel" id="error" role="alert" hidden>
-  <h1>Couldn't load ideas</h1>
-  <p>Looks like you're offline, or the site hiccupped. Retry, or pick one of these easy ones:</p>
-  <ul class="evergreen">
-    <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
-  </ul>
-  <button type="button" class="btn primary" id="retry">Retry</button>
-</div>
+<!-- Stage 4: the ideas -->
+<section class="ideas" id="ideas" aria-labelledby="ideas-title" hidden>
+  <div class="ideas-top">
+    <div>
+      <h1 id="ideas-title" tabindex="-1">Your weekend</h1>
+      <p class="sub" id="ideas-context"></p>
+    </div>
+    <div class="ideas-tools">
+      <button type="button" class="btn" id="reshuffle">Shuffle</button>
+      <button type="button" class="btn ghost" id="change-plan">Change plan</button>
+      <button type="button" class="btn ghost" id="change-mood">Change mood</button>
+    </div>
+  </div>
+  <p class="status" id="ideas-status" role="status"></p>
+  <ol class="results" id="results" aria-label="Ideas"></ol>
+  <div class="state" id="state" hidden>
+    <div class="state-art" id="state-art"></div>
+    <div class="state-words">
+      <h2 id="state-title"></h2>
+      <p id="state-text"></p>
+      <button type="button" class="btn" id="retry" hidden>Try again</button>
+      <div id="state-ideas" hidden><ul class="evergreen"><li><strong>Cook something new</strong> Pick a recipe with what&#39;s already in the kitchen.</li><li><strong>Walk with no destination</strong> Head to the nearest park or market and wander.</li><li><strong>Call someone you miss</strong> The friend you keep meaning to catch up with.</li><li><strong>Cards or board games at home</strong> Invite two people over; snacks optional, chaos guaranteed.</li><li><strong>Rewatch a comfort film</strong> No decisions required.</li></ul></div>
+    </div>
+  </div>
+
+  <section class="feedback" id="feedback" aria-labelledby="feedback-title">
+    <form id="feedback-form" novalidate>
+      <h2 id="feedback-title">Quick one before you go</h2>
+      
+      <fieldset class="taps"><legend>Would you actually do one of these?</legend>
+        <div><input type="radio" name="would_do" id="would_do-1" value="Yes"><label for="would_do-1">Yes</label><input type="radio" name="would_do" id="would_do-2" value="Maybe"><label for="would_do-2">Maybe</label><input type="radio" name="would_do" id="would_do-3" value="No"><label for="would_do-3">No</label></div>
+      </fieldset>
+      <div id="feedback-rest" hidden>
+      <fieldset class="taps"><legend>What was missing?</legend>
+        <div><input type="radio" name="missing" id="missing-1" value="Not enough options for my city"><label for="missing-1">Not enough options for my city</label><input type="radio" name="missing" id="missing-2" value="Not my kind of plans"><label for="missing-2">Not my kind of plans</label><input type="radio" name="missing" id="missing-3" value="Felt outdated or wrong"><label for="missing-3">Felt outdated or wrong</label><input type="radio" name="missing" id="missing-4" value="Too generic"><label for="missing-4">Too generic</label><input type="radio" name="missing" id="missing-5" value="Other"><label for="missing-5">Other</label></div>
+      </fieldset>
+      
+      <fieldset class="taps"><legend>Open it again next weekend?</legend>
+        <div><input type="radio" name="again" id="again-1" value="Definitely"><label for="again-1">Definitely</label><input type="radio" name="again" id="again-2" value="Probably"><label for="again-2">Probably</label><input type="radio" name="again" id="again-3" value="Not sure"><label for="again-3">Not sure</label><input type="radio" name="again" id="again-4" value="No"><label for="again-4">No</label></div>
+      </fieldset>
+      
+      <label class="box">Anything else? <small>Optional</small><textarea id="feedback-text" maxlength="200" rows="2"></textarea></label>
+      <label class="box">Your name <small>Optional</small><input type="text" id="feedback-name" maxlength="200" autocomplete="off"></label>
+      <div class="sr-only" aria-hidden="true"><label>Leave this empty <input type="text" id="feedback-website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn" id="feedback-send">Send feedback</button>
+      </div>
+      <p class="feedback-status" id="feedback-status" role="status"></p>
+    </form>
+    <p class="feedback-link" id="feedback-link" hidden><strong>Was this any use?</strong> <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfrLudZspE5yAcfyvwP4qRg9WOJEkrfI7ElWqDBM3tVmmLiDg/viewform" target="_blank" rel="noopener">Tell us<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <div id="feedback-thanks" tabindex="-1" hidden><h2>Thank you!</h2><p>That really helps. Now go enjoy your weekend.</p></div>
+  </section>
+</section>
 
   </main>
+  <div class="stagecard" id="hero" role="group" tabindex="-1" hidden></div>
   <footer class="foot">
-    <a href="about.html">About &amp; credits</a>
-    <span aria-hidden="true">·</span>
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrLudZspE5yAcfyvwP4qRg9WOJEkrfI7ElWqDBM3tVmmLiDg/viewform" target="_blank" rel="noopener">Tell us what you think</a>
-    
+    <p>No accounts, no cookies. We count visits anonymously, and feedback is up to you.</p>
+    <p class="credits">This product uses the TMDB API but is not endorsed or certified by TMDB. Ratings come from IMDb through the <a href="https://www.omdbapi.com/" target="_blank" rel="noopener">OMDb API</a>. <a href="about.html">About &amp; credits</a></p>
   </footer>
   <script src="app.js" defer></script>
 </body>

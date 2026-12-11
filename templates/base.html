@@ -6,28 +6,30 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' https://image.tmdb.org; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="Can't decide what to do this weekend? Pick a city and a mood.">
-  <meta name="theme-color" content="#fbf7f1">
+        content="default-src 'self'; img-src 'self' https://image.tmdb.org{{ csp.img }}; script-src 'self'{{ csp.script }}; style-src 'self'; connect-src 'self'{{ csp.connect }}; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Can't decide what to do this weekend? Pick a mood and Pip finds you a plan.">
+  <meta name="theme-color" content="{% block theme_color %}#fff8ef{% endblock %}">
   <title>{% block title %}{{ title }}{% endblock %}</title>
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <noscript><link rel="stylesheet" href="noscript.css"></noscript>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body{% block body_attr %}{% endblock %}>
   <a class="skip" href="#main">Skip to content</a>
   {% if preview %}<p class="preview-banner" role="note">PREVIEW BUILD: shows unverified drafts. Never publish this folder.</p>{% endif %}
   <header class="top">
-    <a class="brand" href="./"><span aria-hidden="true">🎯</span> {{ title }} <span class="beta">beta</span></a>
+    <a class="brand" href="./">{{ title }} <span class="beta">beta</span></a>
     {% block header_extra %}{% endblock %}
   </header>
   <main id="main" tabindex="-1">
     {% block main %}{% endblock %}
   </main>
+  {% block after %}{% endblock %}
   <footer class="foot">
-    <a href="about.html">About &amp; credits</a>
-    <span aria-hidden="true">·</span>
-    {% if feedback_url %}<a href="{{ feedback_url }}" target="_blank" rel="noopener">Tell us what you think</a>
-    {% else %}<span>Feedback form coming soon</span>{% endif %}
+    <p>{{ privacy_line }}</p>
+    <p class="credits">This product uses the TMDB API but is not endorsed or certified by TMDB. Ratings come from IMDb through the <a href="https://www.omdbapi.com/" target="_blank" rel="noopener">OMDb API</a>. <a href="about.html">About &amp; credits</a></p>
   </footer>
   {% block scripts %}{% endblock %}
 </body>

@@ -1,0 +1,99 @@
+/**
+ * Suggester feedback -> this Google Sheet.
+ * Paste ALL of this into Extensions > Apps Script of your feedback sheet. No keys or passwords in here.
+ *
+ * Header row (setup() writes it for you):
+ * Timestamp | City | Mood | Activity | Would do one | What was missing | Open again | Comment | Name
+ *
+ * Changed this script? Deploy > Manage deployments > pencil > Version: New version > Deploy.
+ * Without that, the website keeps using the old version.
+ *
+ * @OnlyCurrentDoc
+ */
+
+// Only these exact answers are accepted. Must match config.py (a test checks).
+var ALLOWED = {
+  "city": ["Gurugram", "Bengaluru", "Mumbai"],
+  "mood": ["Brain: fried", "Cozy mode", "Touch grass", "Squad up", "Main character", "Date mode"],
+  "activity": ["Movie", "Stand-up or a play", "Live music", "Board games", "Out and about", "Surprise me"],
+  "would_do": ["Yes", "Maybe", "No"],
+  "missing": ["Not enough options for my city", "Not my kind of plans", "Felt outdated or wrong", "Too generic", "Other"],
+  "again": ["Definitely", "Probably", "Not sure", "No"]
+};
+// end of list
+
+var HEADERS = ["Timestamp", "City", "Mood", "Activity", "Would do one", "What was missing", "Open again", "Comment", "Name"];
+var MAX_TEXT = 200;       // characters, for the comment and the name
+var MAX_PER_HOUR = 120;   // stops someone flooding the sheet
+
+/** Run this once from the editor. It makes the "Feedback" tab and its header row. */
+function setup() {
+  var sheet = feedbackSheet();
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
+  sheet.setFrozenRows(1);
+}
+
+/** The website sends each feedback here. */
+function doPost(e) {
+  try {
+    var raw = e && e.postData && e.postData.contents;
+    if (!raw || raw.length > 4000) return reply("ignored");
+    var row = cleanRow(JSON.parse(raw));
+    if (!row) return reply("ignored");
+
+    var lock = LockService.getScriptLock();          // one at a time, so rows never overwrite each other
+    lock.waitLock(10000);
+    try {
+      if (tooMany()) return reply("ignored");
+      feedbackSheet().appendRow(row);
+    } finally {
+      lock.releaseLock();
+    }
+    return reply("ok");
+  } catch (err) {
+    return reply("ignored");
+  }
+}
+
+/** Opening the web address in a browser shows this, so you can check it works. */
+function doGet() { return reply("Suggester feedback is running."); }
+
+/** Checks everything again here, because anyone can send anything to a public address. */
+function cleanRow(d) {
+  if (!d || typeof d !== "object" || d.website) return null;      // "website" is a hidden box only robots fill in
+  var picks = {}, keys = Object.keys(ALLOWED);
+  for (var i = 0; i < keys.length; i++) {
+    var value = d[keys[i]] || "";
+    if (value !== "" && ALLOWED[keys[i]].indexOf(value) < 0) return null;
+    picks[keys[i]] = value;
+  }
+  var comment = plain(d.text);
+  if (!picks.would_do && !picks.missing && !picks.again && !comment) return null;
+  return [when(d.at), picks.city, picks.mood, picks.activity, picks.would_do, picks.missing, picks.again, comment, plain(d.name)];
+}
+
+/** Short, single-line, and never treated as a spreadsheet formula. */
+function plain(value) {
+  if (typeof value !== "string") return "";
+  var text = value.replace(/\s+/g, " ").trim().slice(0, MAX_TEXT);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
+}
+
+/** The time they pressed send, unless their clock is clearly wrong. */
+function when(sent) {
+  var now = new Date(), then = new Date(typeof sent === "string" ? sent : NaN);
+  return Math.abs(now - then) < 24 * 3600 * 1000 ? then : now;
+}
+
+function tooMany() {
+  var cache = CacheService.getScriptCache(), key = "h" + Math.floor(Date.now() / 3600000), n = Number(cache.get(key) || 0);
+  cache.put(key, String(n + 1), 3600);
+  return n >= MAX_PER_HOUR;
+}
+
+function feedbackSheet() {
+  var book = SpreadsheetApp.getActiveSpreadsheet();
+  return book.getSheetByName("Feedback") || book.insertSheet("Feedback");
+}
+
+function reply(text) { return ContentService.createTextOutput(text); }
