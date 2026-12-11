@@ -101,8 +101,8 @@
         "group"
       ],
       "reason": "An evening of Indian music in a proper concert hall.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-12"
     },
     {
@@ -128,8 +128,8 @@
         "group"
       ],
       "reason": "A 90-minute comedy show to end the weekend.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-13"
     },
     {
@@ -155,8 +155,8 @@
         "group"
       ],
       "reason": "A festive orchestra concert, with carols from 6:30 pm.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-13"
     },
     {
@@ -181,8 +181,8 @@
         "group"
       ],
       "reason": "Urooj Ashfaq and three more comics. Also at 8 pm; ages 16+.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-19"
     },
     {
@@ -207,8 +207,8 @@
         "group"
       ],
       "reason": "A Hindi musical in the style of a cosy baithak.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-20"
     },
     {
@@ -233,8 +233,8 @@
         "group"
       ],
       "reason": "Board games and café food under one roof.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     }
   ]

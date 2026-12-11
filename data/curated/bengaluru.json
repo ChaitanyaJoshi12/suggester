@@ -102,8 +102,8 @@
         "group"
       ],
       "reason": "A free afternoon concert in the middle of town.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-12"
     },
     {
@@ -128,8 +128,8 @@
         "group"
       ],
       "reason": "Rajasthani Manganiyar music, staged as theatre, for free.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-12"
     },
     {
@@ -155,8 +155,8 @@
         "group"
       ],
       "reason": "His 2026 tour show, done in 80 minutes.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-13"
     },
     {
@@ -182,8 +182,8 @@
         "group"
       ],
       "reason": "An actor's life story, told on stage.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-13"
     },
     {
@@ -208,8 +208,8 @@
         "group"
       ],
       "reason": "One hour of stand-up that leaves your evening free.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-19"
     },
     {
@@ -233,8 +233,8 @@
         "group"
       ],
       "reason": "A big Saturday-night concert to go to with your people.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": "2026-12-19"
     },
     {
@@ -259,8 +259,8 @@
         "group"
       ],
       "reason": "A café that hosts board-game meetups.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     }
   ]

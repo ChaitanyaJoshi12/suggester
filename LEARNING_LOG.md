@@ -119,3 +119,8 @@ What each step taught me: commands, concepts and why they matter.
 - **Drafts, not facts.** 18 events and cafés were added as `"verified": false`. They're in the data but not on the site until I check each link.
 - **"Unknown" is a real answer.** Some listings don't print a finish time. The validator used to demand one, which would have pushed us to invent it. Now `end` can be `null` and the card shows only the start. Behind the scenes the event hides 3 hours after it starts.
 - **Go to the source.** Listing sites disagreed on prices, venues and even dates, so the organiser's own page wins when there is one.
+
+## Step 11 — First events and cafés go live
+
+- I checked all 18 drafts and they were published with the date in `verified_on`.
+- **Events clean up after themselves.** Each one hides once it's over, and any event not re-checked for 10 days disappears. Next weekend's events appear from Monday, because the site only shows "this weekend".
