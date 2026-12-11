@@ -3,7 +3,7 @@
 A tiny, free website that helps you decide what to do this weekend in Gurugram, Bengaluru or Mumbai.
 Pick a city → a mood → what you fancy → get 3–5 ideas.
 
-Live: https://chaitanyajoshi12.github.io/suggester/ (once GitHub Pages is switched on)
+Live: https://chaitanyajoshi12.github.io/suggester/
 
 How it works: Python on your laptop reads `data/` and writes a plain static website into `docs/`.
 GitHub Pages serves `docs/`. No server, no database, no accounts, no API keys in the site.

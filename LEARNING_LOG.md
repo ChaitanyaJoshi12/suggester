@@ -88,3 +88,15 @@ What each step taught me: commands, concepts and why they matter.
 - **Commits contain your email.** Every commit stores the author's name and email, and a public repo shows them to everyone. GitHub offers a private "noreply" address for this.
 - **Rewriting history is normally a no.** Changing the email replaced all 6 commits with new copies. That was safe only because nothing had been uploaded yet. After sharing, rewriting history breaks other people's copies.
 - **Attribution.** Free APIs often ask for credit. TMDB wants its logo and a set notice, so both are on the About page.
+
+## Step 7b — Going live
+
+**Commands**
+- `gh auth login` — connect this laptop to GitHub. Being signed in on the website is separate and doesn't count.
+- `gh repo create ChaitanyaJoshi12/suggester --public` — make the public repo.
+- `git push -u origin main` — upload the commits. `-u` remembers the destination, so next time plain `git push` is enough.
+
+**Concepts**
+- **GitHub Pages** is free web hosting from a repo. It's set to serve the `docs/` folder of `main`, so every push that changes `docs/` updates the live site within a minute or two.
+- **Public means public.** Anyone can read the code, so I checked the list of files before uploading. `.env` isn't in it, and asking the live site for `/.env` gives "404 Not Found".
+- **Check the real thing.** A site can work on my laptop and break online, for example from a wrong path. So the whole flow was tested again on the live address.
