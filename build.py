@@ -77,8 +77,9 @@ def build(out_dir, preview):
         "built_on": today.isoformat(),
         "cities": {k: {"name": v["name"], "showtimes_url": v["showtimes_url"],
                        "showtimes_label": v["showtimes_label"]} for k, v in config.CITIES.items()},
-        "moods": {m["id"]: {"name": m["name"], "emoji": m["emoji"], "accent": m["accent"]} for m in config.MOODS},
+        "moods": {m["id"]: {"name": m["name"], "emoji": m["emoji"], "accent": m["accent"], "weekend": m["weekend"]} for m in config.MOODS},
         "intents": {i["id"]: i["label"] for i in config.INTENTS},
+        "category_emoji": config.CATEGORY_EMOJI,
         "settings": picker_settings(),
         "cards": cards,
     }

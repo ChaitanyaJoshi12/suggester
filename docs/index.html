@@ -37,7 +37,7 @@
     <h1>Suggester needs JavaScript</h1>
     <p>This little site picks plans for you in your browser, which needs JavaScript switched on. Turn it on and reload, or try one of these:</p>
     <ul class="evergreen">
-      <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
+      <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong> Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong> Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong> The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong> Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong> No decisions required.</li>
     </ul>
   </div>
 </noscript>
@@ -274,12 +274,12 @@
 
   <!-- Results -->
   <section class="step" id="step-results" data-step="results" hidden aria-labelledby="results-title">
-    <h1 id="results-title" class="results-title" tabindex="-1">Your weekend picks</h1>
+    <h1 id="results-title" class="results-title" tabindex="-1">Your weekend</h1>
     <p class="context" id="results-context"></p>
 
     <div class="refine">
       <fieldset class="seg">
-        <legend>Change the mood</legend>
+        <legend>Different mood?</legend>
         <div class="seg-row">
           
           <input type="radio" name="remood" id="remood-touch_grass" value="touch_grass" class="sr-only">
@@ -302,6 +302,8 @@
           
         </div>
       </fieldset>
+      <details class="specific tune" id="tune">
+      <summary>Fine-tune <span class="tune-now" id="tune-now"></span></summary>
       <fieldset class="seg">
         <legend>What kind of plan?</legend>
         <div class="seg-row">
@@ -359,18 +361,20 @@
           
         </div>
       </fieldset>
+      </details>
     </div>
 
     <p class="status" id="results-status" role="status" aria-live="polite"></p>
     <ol class="cards" id="cards" aria-label="Suggestions"></ol>
     <ul class="evergreen" id="results-evergreen" hidden>
-      <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
+      <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong> Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong> Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong> The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong> Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong> No decisions required.</li>
     </ul>
 
-    <div class="nav actions">
+    <div class="actions">
       <button type="button" class="btn primary" id="reshuffle"><span aria-hidden="true">🔀</span> Reshuffle</button>
-      <button type="button" class="btn ghost" id="restart">Start over</button>
+      <button type="button" class="btn" id="change-mood">Change mood</button>
     </div>
+    <p class="after"><button type="button" class="btn link" id="change-city">Change city</button></p>
     <p class="feedback">
       <a class="btn link" href="https://docs.google.com/forms/d/e/1FAIpQLSfrLudZspE5yAcfyvwP4qRg9WOJEkrfI7ElWqDBM3tVmmLiDg/viewform" target="_blank" rel="noopener">Tell us what you think <span aria-hidden="true">↗</span></a>
       
@@ -378,17 +382,19 @@
   </section>
 </div>
 
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
 <!-- Loading / error states -->
 <div class="panel" id="loading" role="status" aria-live="polite" hidden>
-  <p><span class="spinner" aria-hidden="true"></span> Loading this weekend's ideas…</p>
+  <p><span class="spinner" aria-hidden="true"></span> Rounding up your weekend…</p>
 </div>
 <div class="panel" id="error" role="alert" hidden>
-  <h1>Couldn't load ideas</h1>
-  <p>Looks like you're offline, or the site hiccupped. Retry, or pick one of these easy ones:</p>
+  <h1 id="error-title">Well, that didn't load.</h1>
+  <p id="error-text">It's us, not you. Try again, or go with one of these. No internet needed.</p>
+  <button type="button" class="btn primary" id="retry">Try again</button>
   <ul class="evergreen">
-    <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong>: Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong>: Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong>: The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong>: Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong>: No decisions required.</li>
+    <li><span aria-hidden="true">🍳</span> <strong>Cook something new</strong> Pick a recipe with what&#39;s already in the kitchen.</li><li><span aria-hidden="true">🚶</span> <strong>Walk with no destination</strong> Head to the nearest park or market and wander.</li><li><span aria-hidden="true">📞</span> <strong>Call someone you miss</strong> The friend you keep meaning to catch up with.</li><li><span aria-hidden="true">🃏</span> <strong>Cards or board games at home</strong> Invite two people over; snacks optional, chaos guaranteed.</li><li><span aria-hidden="true">🎞️</span> <strong>Rewatch a comfort film</strong> No decisions required.</li>
   </ul>
-  <button type="button" class="btn primary" id="retry">Retry</button>
 </div>
 
   </main>

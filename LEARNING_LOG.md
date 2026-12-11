@@ -190,3 +190,12 @@ What each step taught me: commands, concepts and why they matter.
 - **Measure the fit.** On a short phone the button covered two moods. Shorter lines and tighter tiles for small screens fixed it, checked at five sizes.
 - **Sound can fall asleep.** Safari can pause a page's sound (after switching tabs, for example). The site now wakes it, or starts a fresh one, before playing. The old version also passed my Safari-engine test, so I haven't proved this was the cause of the silence I noticed.
 - **Say the state.** The speaker icon now says "Off" or "On", because each browser starts with sound off.
+
+## Redesign 4 — Results
+
+- **Show the answer first.** Four rows of options pushed the first idea almost off a phone screen. The mood switcher stayed, and the other three rows folded into "Fine-tune", which shows the current choices in one line.
+- **One label colours the page.** The page's `<body>` gets `data-mood="squad"`, and the header, chips and cards all pick up that mood's two colours. Switching mood repaints everything.
+- **Check which element a rule hits.** A faint box appeared because my background rule matched two elements with the same attribute. Writing `body[...]` fixed it.
+- **Design the bad days too.** I faked each problem (offline, one match, nothing at all) to see its message. Offline opened scrolled to the bottom, because the focused button was down there, so I moved the button up.
+- **Decoration must be safe to lose.** The sparkles play once, clean up after themselves, and never run with reduced motion. Nothing waits for them.
+- **Don't make people start over.** "Change city" keeps the mood and plan already chosen.

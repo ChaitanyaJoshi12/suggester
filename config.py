@@ -46,6 +46,7 @@ CATEGORIES = {
     "boardgame_cafe": "Board-game café",
     "anytime": "Anytime idea",
 }
+CATEGORY_EMOJI = {"movie": "🎬", "comedy": "🎤", "play": "🎭", "music": "🎶", "sports": "🏏", "boardgame_cafe": "🎲", "anytime": "🌤️"}
 EVENT_CATEGORIES = {"comedy", "play", "music", "sports"}
 
 # The "something in mind?" step. Each choice maps to categories.
@@ -63,17 +64,17 @@ INTENTS = [
 # tests/test_contrast.py checks they pass WCAG AA (4.5:1).
 MOODS = [
     {"id": "touch_grass", "emoji": "🌿", "name": "Touch grass",
-     "line": "Get out, move a bit.", "accent": "#8fd694", "accent2": "#e6ee7a"},
+     "line": "Get out, move a bit.", "weekend": "touch-grass", "accent": "#8fd694", "accent2": "#e6ee7a"},
     {"id": "main_character", "emoji": "✨", "name": "Main character energy",
-     "line": "Go big. Brag later.", "accent": "#ffb05c", "accent2": "#ff93a8"},
+     "line": "Go big. Brag later.", "weekend": "main-character", "accent": "#ffb05c", "accent2": "#ff93a8"},
     {"id": "lowkey_lazy", "emoji": "🛋️", "name": "Lowkey lazy",
-     "line": "Zero effort. Comfy.", "accent": "#b3bdff", "accent2": "#e5bdff"},
+     "line": "Zero effort. Comfy.", "weekend": "lowkey lazy", "accent": "#b3bdff", "accent2": "#e5bdff"},
     {"id": "squad", "emoji": "🍕", "name": "Squad assembled",
-     "line": "Fun for the gang.", "accent": "#ffdb5c", "accent2": "#ffa866"},
+     "line": "Fun for the gang.", "weekend": "squad", "accent": "#ffdb5c", "accent2": "#ffa866"},
     {"id": "date_mode", "emoji": "💘", "name": "Date mode",
-     "line": "Plans made for two.", "accent": "#ff9ac4", "accent2": "#ffb9a3"},
+     "line": "Plans made for two.", "weekend": "date-mode", "accent": "#ff9ac4", "accent2": "#ffb9a3"},
     {"id": "empty_head", "emoji": "🫠", "name": "No thoughts head empty",
-     "line": "Switch off. Enjoy.", "accent": "#8fd9ee", "accent2": "#a9f0cf"},
+     "line": "Switch off. Enjoy.", "weekend": "no-thoughts", "accent": "#8fd9ee", "accent2": "#a9f0cf"},
 ]
 MOOD_IDS = [m["id"] for m in MOODS]
 WHO_TAGS = ["solo", "two", "group"]

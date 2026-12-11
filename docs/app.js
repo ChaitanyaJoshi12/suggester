@@ -341,7 +341,13 @@ function Desk(play, onDone) {
     $("#loading").hidden = loadState !== "loading";
     $("#error").hidden = loadState !== "error";
     $("#app").hidden = loadState !== "ready";
-    if (loadState === "error") $("#retry").focus();
+    if (loadState === "error") {
+      if (navigator.onLine === false) {
+        $("#error-title").textContent = "You're offline.";
+        $("#error-text").textContent = "Honestly? Not a bad start to a weekend. Try again once you're back, or go with one of these:";
+      }
+      $("#retry").focus();
+    }
     if (loadState !== "ready") return;
     showStep("vibe");
   }
@@ -360,6 +366,7 @@ function Desk(play, onDone) {
   function toApp() {
     setScene("app", "#fff6ee");
     $("#skip-intro").hidden = true;
+    document.body.setAttribute("data-step", "vibe");
     syncApp();
   }
   function leaveDesk() { $("#desk").hidden = true; toApp(); }
@@ -397,7 +404,7 @@ function Desk(play, onDone) {
   function showStep(name) {
     steps.forEach(function (s) { $("#step-" + s).hidden = s !== name; });
     document.body.setAttribute("data-step", name);
-    document.querySelector('meta[name="theme-color"]').content = name === "vibe" ? "#ffd3bf" : "#fff6ee";
+    document.querySelector('meta[name="theme-color"]').content = name === "vibe" ? "#ffd3bf" : DATA.moods[state.mood].accent;
     window.scrollTo(0, 0);
     if (name === "results") {
       document.querySelectorAll(".refine input:checked").forEach(centre);
@@ -435,11 +442,12 @@ function Desk(play, onDone) {
     showStep("results");
     render(false);
     play("win");
+    sparkle();
   }
 
   function setMood(id) {
     state.mood = id;
-    document.documentElement.style.setProperty("--accent", DATA.moods[id].accent);
+    document.body.setAttribute("data-mood", id);      // the whole results page takes its colours
     $("#mood-" + id).checked = true;        // keep the mood screen and
     $("#remood-" + id).checked = true;      // the results switcher in step
   }
@@ -470,6 +478,7 @@ function Desk(play, onDone) {
     document.querySelectorAll('input[name="remood"]').forEach(function (r) {
       r.addEventListener("change", function () {
         setMood(r.value); state.shown = []; render(false); play("blip");
+        document.querySelector('meta[name="theme-color"]').content = DATA.moods[r.value].accent;
         centre(r);
       });
     });
@@ -478,13 +487,18 @@ function Desk(play, onDone) {
         setIntent(r.value); state.shown = []; render(false); play("blip"); centre(r);
       });
     });
-    $("#reshuffle").addEventListener("click", function () { state.seed = newSeed(); render(true); play("blip"); });
-    $("#restart").addEventListener("click", function () {
-      form.reset();
-      $("#specific").open = false;
+    $("#tune").addEventListener("toggle", function () { if (this.open) this.querySelectorAll("input:checked").forEach(centre); });
+    $("#reshuffle").addEventListener("click", function () {
+      state.seed = newSeed(); render(true); play("blip");
+      var top = $("#results-status").getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 16, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    $("#change-mood").addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      $("#remood-" + state.mood).focus({ preventScroll: true });
+    });
+    $("#change-city").addEventListener("click", function () {       // keeps the mood and plan already picked
       $("#vibe-opener").textContent = "Round two.";
-      state.city = state.mood = state.intent = null;
-      document.documentElement.style.removeProperty("--accent");
       showStep("vibe");
     });
     $("#retry").addEventListener("click", load);
@@ -518,8 +532,12 @@ function Desk(play, onDone) {
 
     var w = Picker.dayWindow(now, state.day);
     var whenLabel = state.day === "any" ? fmtDate(w[0]) + " – " + fmtDate(w[1]) : fmtDate(w[0]);
-    $("#results-context").textContent = city.name + " · " + mood.emoji + " " + mood.name + " · " +
-      DATA.intents[state.intent] + " · " + whenLabel;
+    var title = $("#results-title");
+    title.textContent = "Your ";
+    title.appendChild(el("span", null, mood.weekend));       // the mood never splits over two lines
+    title.appendChild(document.createTextNode(" weekend"));
+    $("#results-context").textContent = mood.emoji + " " + city.name + " · " + whenLabel;
+    $("#tune-now").textContent = [DATA.intents[state.intent], labelOf("who"), labelOf("day")].join(" · ");
 
     var list = $("#cards");
     list.textContent = "";
@@ -528,40 +546,65 @@ function Desk(play, onDone) {
 
     var n = result.picks.length, matches = result.picks.filter(function (p) { return p.label === "match"; }).length;
     var msg;
-    if (result.status === "ok") msg = "Found " + n + " ideas for you.";
-    else if (result.status === "thin") msg = "Only " + matches + " " + (matches === 1 ? "match" : "matches") +
-      " so far, so we've added a few extras (labelled).";
-    else if (n) msg = "Nothing verified matches that in " + city.name + " yet. Here are the closest vibes we've got.";
-    else msg = "Nothing verified for " + city.name + " this weekend yet. Here are a few easy ideas instead.";
-    $("#results-status").textContent = (isReshuffle ? "New picks. " : "") + msg;
+    if (result.status === "ok") msg = n + " ideas. Pick one and go.";
+    else if (result.status === "thin") msg = "Only " + matches + " proper " + (matches === 1 ? "match" : "matches") +
+      " this time. The rest are extras, and we've labelled them.";
+    else if (n) msg = "Nothing in " + city.name + " fits that exactly, so here's the next best thing.";
+    else msg = city.name + " has gone quiet on us. These never sell out, though:";
+    $("#results-status").textContent = (isReshuffle ? "Shuffled! " : "") + msg;
     $("#results-evergreen").hidden = n > 0;
     $("#reshuffle").hidden = n === 0;
+  }
+  function labelOf(name) { return $('input[name="' + name + '"]:checked + label').textContent; }
+
+  /* A small pop of confetti, only the first time ideas appear. Decoration: nothing waits for it. */
+  var sparkled = false;
+  function sparkle() {
+    var box = $("#sparkles"), r = $("#results-title").getBoundingClientRect();
+    if (sparkled || reduceMotion || !box.animate) return;
+    sparkled = true;
+    for (var i = 0; i < 18; i++) {
+      var bit = el("i", "spark spark-" + i % 4), angle = Math.PI * 2 * (i + Math.random()) / 18, far = 70 + Math.random() * 110;
+      bit.style.left = r.left + Math.min(r.width, 420) / 2 + "px";
+      bit.style.top = r.top + r.height / 2 + "px";
+      box.appendChild(bit);
+      var x = Math.cos(angle) * far * 1.3, y = Math.sin(angle) * far;
+      bit.animate([
+        { transform: "translate(0, 0) scale(.3)", opacity: 1 },
+        { transform: "translate(" + x + "px, " + y + "px) rotate(200deg) scale(1)", opacity: 1, offset: 0.6 },
+        { transform: "translate(" + x * 1.1 + "px, " + (y + 50) + "px) rotate(320deg) scale(.5)", opacity: 0 }
+      ], { duration: 600, easing: "cubic-bezier(.2, .8, .4, 1)", fill: "forwards" });
+    }
+    setTimeout(function () { box.textContent = ""; }, 700);
   }
 
   function card(c, label, city, i) {
     var li = el("li", "card");
     li.style.setProperty("--i", i);
+    var cap = el("div", "card-cap"), words = el("div", "card-words"), body = el("div", "card-body");
     var pills = el("div", "pills");
-    pills.appendChild(el("span", "pill", c.type_label));
+    pills.appendChild(el("span", label === "anytime" && c.category === "anytime" ? "pill flag" : "pill", c.type_label));
     if (label === "anytime" && c.category !== "anytime") pills.appendChild(el("span", "pill flag", "Anytime idea"));
     if (label === "closest") pills.appendChild(el("span", "pill flag", "Closest vibe"));
-    li.appendChild(pills);
-
-    var head = el("div", "card-head");
+    words.appendChild(pills);
+    words.appendChild(el("h2", null, c.title));
+    cap.appendChild(words);
     if (c.poster) {
-      var img = el("img"); img.src = c.poster; img.alt = ""; img.loading = "lazy"; img.width = 64; img.height = 96;
-      head.appendChild(img);
+      var img = el("img"); img.src = c.poster; img.alt = ""; img.loading = "lazy"; img.width = 80; img.height = 120;
+      cap.appendChild(img);
+    } else {
+      var pic = el("span", "card-emoji", DATA.category_emoji[c.category]); pic.setAttribute("aria-hidden", "true");
+      cap.appendChild(pic);
     }
-    head.appendChild(el("h2", null, c.title));
-    li.appendChild(head);
+    li.appendChild(cap);
 
     var facts = el("dl", "facts");
     var where = c.category === "movie" ? "Cinemas in " + city.name : c.where_text;
     [["When", c.when_text], ["Where", where], ["Price", c.price_text || "Check price on site"]].forEach(function (f) {
       facts.appendChild(el("dt", null, f[0])); facts.appendChild(el("dd", null, f[1]));
     });
-    li.appendChild(facts);
-    li.appendChild(el("p", "reason", c.reason));
+    body.appendChild(facts);
+    body.appendChild(el("p", "reason", c.reason));
 
     var links = el("div", "card-links");
     var href = c.category === "movie" ? city.showtimes_url : c.link_url;
@@ -569,8 +612,9 @@ function Desk(play, onDone) {
     links.appendChild(link(href, text, "btn small primary"));
     var mq = c.category === "movie" ? "cinemas in " + city.name : c.maps_query;
     if (mq && href.indexOf("https://www.google.com/maps") !== 0) links.appendChild(link(mapsUrl(mq), "Open in Maps", "btn small"));
-    li.appendChild(links);
-    li.appendChild(el("p", "trust", c.trust_text));
+    body.appendChild(links);
+    body.appendChild(el("p", "trust", c.trust_text));
+    li.appendChild(body);
     return li;
   }
 
