@@ -222,7 +222,7 @@ function Desk(play, onDone) {
   var HOLD = 550;                        // ms between the smash and moving on
   var $ = function (id) { return document.getElementById(id); };
   var desk = $("desk"), laptop = $("laptop"), line = $("desk-line"), status = $("desk-status"), glow = $("glow");
-  var taps = 0, timer = null, growing = null;
+  var taps = 0, timer = null;
 
   function calm() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
@@ -244,21 +244,31 @@ function Desk(play, onDone) {
     if (taps === 3) timer = setTimeout(grow, HOLD);
   }
 
+  /* Animate the glow, then carry on. The timer is the boss, not the animation,
+     so a slow phone (or an old browser) can never get stuck here. */
+  function animateGlow(frames, ms, next) {
+    if (glow.animate) glow.animate(frames, { duration: ms, easing: "cubic-bezier(.6, 0, .3, 1)", fill: "forwards" });
+    timer = setTimeout(next, ms);
+  }
+  function clearGlow() {
+    clearTimeout(timer);
+    glow.hidden = true;
+    if (glow.getAnimations) glow.getAnimations().forEach(function (a) { a.cancel(); });
+  }
+
   /* The glowing screen expands until it is the whole page. */
   function grow() {
     var r = $("screen").getBoundingClientRect();
     var from = "inset(" + [r.top, innerWidth - r.right, innerHeight - r.bottom, r.left]
       .map(function (n) { return Math.max(0, Math.round(n)) + "px"; }).join(" ") + " round 8px)";
+    var grown = calm() ? [{ opacity: 0 }, { opacity: 1 }]
+      : [{ clipPath: from }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }];
     glow.hidden = false;
     play("whoosh");
-    growing = calm()
-      ? glow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 })
-      : glow.animate([{ clipPath: from }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 450, easing: "cubic-bezier(.6, 0, .3, 1)" });
-    growing.onfinish = function () {
+    animateGlow(grown, calm() ? 150 : 450, function () {
       onDone();
-      growing = glow.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm() ? 150 : 250 });
-      growing.onfinish = function () { glow.hidden = true; };
-    };
+      animateGlow([{ opacity: 1 }, { opacity: 0 }], calm() ? 150 : 250, clearGlow);
+    });
   }
 
   laptop.addEventListener("click", tap);
@@ -266,7 +276,7 @@ function Desk(play, onDone) {
 
   return {
     start: function () { taps = 0; status.textContent = ""; show(); desk.hidden = false; laptop.focus(); },
-    stop: function () { clearTimeout(timer); if (growing) growing.cancel(); glow.hidden = true; desk.hidden = true; }
+    stop: function () { clearGlow(); desk.hidden = true; }
   };
 }
 

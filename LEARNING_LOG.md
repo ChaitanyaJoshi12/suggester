@@ -171,3 +171,4 @@ What each step taught me: commands, concepts and why they matter.
 - **Change your mind in place.** The results page has a mood switcher, so nobody has to start again to try another mood.
 - **Sound from maths.** The Web Audio API makes sounds from waves: a square wave is the classic old video-game bleep, and filtered random noise sounds like glass. The old sound files are gone.
 - **Measure what you can't hear.** A check of each sound's loudness showed two were nearly silent.
+- **Don't let an animation hold the door.** The next screen waited for "animation finished", which arrives late on a slow device. Now a timer moves things on and the animation is only decoration.
