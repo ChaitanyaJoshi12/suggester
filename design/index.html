@@ -9,125 +9,35 @@
 </head>
 <body>
 <!-- STYLE SAMPLE ONLY. Lives outside /docs, so it is never published. -->
-<main>
+<div id="defs"></div>
+<main id="main" data-stage="moods">
   <section class="host">
     <div class="words">
       <p class="kicker">Suggester</p>
-      <h1>What's the mood?</h1>
-      <p class="sub">Pip's dealing. Pick a card.</p>
-      <button type="button" class="btn ghost" id="deal">Deal again</button>
+      <h1 id="title" tabindex="-1">What's the mood?</h1>
+      <p class="sub" id="sub">Pip's dealing. Pick a card.</p>
+      <button type="button" class="btn ghost" id="again">Deal again</button>
     </div>
-
-    <svg class="pip" id="pip" viewBox="0 0 320 440" role="img" aria-label="Pip, a relaxed bunny in a hoodie, dealing cards">
-      <defs>
-        <linearGradient id="fur" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#f3d3ae"/><stop offset="1" stop-color="#dba780"/></linearGradient>
-        <linearGradient id="earIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b7a4"/><stop offset="1" stop-color="#d98d80"/></linearGradient>
-        <linearGradient id="hoodie" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#b4cdb6"/><stop offset="1" stop-color="#749f93"/></linearGradient>
-        <linearGradient id="sleeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c5ae"/><stop offset="1" stop-color="#82aa9b"/></linearGradient>
-        <linearGradient id="jogger" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#75668c"/><stop offset="1" stop-color="#594c70"/></linearGradient>
-        <linearGradient id="deck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a78a"/><stop offset="1" stop-color="#b66f88"/></linearGradient>
-        <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a78a"/><stop offset="1" stop-color="#8c5e80"/></linearGradient>
-        <radialGradient id="blush"><stop offset="0" stop-color="#e58f7e" stop-opacity=".65"/><stop offset="1" stop-color="#e58f7e" stop-opacity="0"/></radialGradient>
-      </defs>
-      <ellipse cx="160" cy="424" rx="92" ry="9" fill="#33283d" opacity=".13"/>
-      <!-- tail -->
-      <circle cx="90" cy="306" r="18" fill="#f3d3ae"/><circle cx="80" cy="298" r="11" fill="#f8e0c4"/>
-      <!-- legs + sneakers -->
-      <path d="M112 292h94l4 40q1 34-5 64h-36l-8-66-8 66h-36q-7-32-9-64z" fill="url(#jogger)"/>
-      <path d="M161 330l-2-28" stroke="#4a3e60" stroke-width="2.500" stroke-linecap="round" fill="none"/>
-      <path d="M115 386h39v12h-39zM167 386h39v12h-39z" fill="#4f4365"/>
-      <g id="shoeL"><path d="M117 396h36q3 8 2 17H92q-3-11 10-13z" fill="#fff6ea"/><path d="M90 411h66v7q0 5-6 5H97q-8 0-7-12z" fill="#d98d6c"/><path d="M116 399l9 8M125 398l8 8" stroke="#d98d6c" stroke-width="2.500" stroke-linecap="round"/></g>
-      <g><path d="M168 396h36l15 4q13 2 10 13h-63q-1-9 2-17z" fill="#fff6ea"/><path d="M165 411h66q1 12-7 12h-53q-6 0-6-5z" fill="#d98d6c"/><path d="M196 398l-8 8M205 399l-9 8" stroke="#d98d6c" stroke-width="2.500" stroke-linecap="round"/></g>
-      <!-- hood behind the head -->
-      <path d="M98 190q2-32 62-34 62 2 64 34 0 26-64 26t-62-26z" fill="#668f84"/>
-      <!-- body -->
-      <path d="M116 196q44 22 90 0 17 10 20 46l5 56q1 12-11 13-58 8-118 0-12-1-11-13l5-56q4-36 20-46z" fill="url(#hoodie)"/>
-      <path d="M92 296q68 10 138 0l1 4q0 10-11 11-58 8-118 0-11-1-11-11z" fill="#668f84" opacity=".55"/>
-      <path d="M124 262q36-7 74 0l11 34q-48 6-96 0z" fill="#668f84" opacity=".35"/>
-      <path d="M145 207q-3 18-1 34M178 207q4 16 1 29" stroke="#fff3e2" stroke-width="3.500" stroke-linecap="round" fill="none"/>
-      <!-- head -->
-      <g id="head">
-        <g id="earL"><path d="M124 92q-26-30-24-66 2-20 15-19 15 2 25 31 8 25 8 50z" fill="url(#fur)"/><path d="M127 82q-18-26-17-51 1-11 7-10 8 2 14 23 5 19 6 37z" fill="url(#earIn)"/></g>
-        <g id="earR"><path d="M172 88q4-38 22-58 16-15 33-3 24 18 25 52 0 14-11 14-9 0-14-13-7-19-15-18-9 2-12 34z" fill="url(#fur)"/><path d="M206 37q8-8 18-3 17 10 20 40 1 10-4 10t-8-11q-8-24-24-25-8-3-2-11z" fill="url(#earIn)"/></g>
-        <path d="M160 72c44 0 68 25 70 60 2 40-30 62-70 62s-72-22-70-62c2-35 26-60 70-60z" fill="url(#fur)"/>
-        <path d="M146 80q-4-20 9-27-3 9 4 13 3-13 15-15-5 11 1 29z" fill="#e9bf98"/>
-        <g transform="translate(0 -5) rotate(-3 160 92)"><path d="M106 96q52-16 108 0" stroke="#5a4a66" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M114 84q18-6 36-2 5 2 3 10-4 14-18 14-16 0-20-13-2-7-1-9zM170 82q18-4 36 2 1 3-1 9-4 13-20 13-14 0-18-14-2-8 3-10z" fill="url(#lens)" stroke="#5a4a66" stroke-width="3"/><path d="M122 89l9-2M178 87l9-1" stroke="#fff3e2" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
-        <ellipse cx="160" cy="161" rx="36" ry="25" fill="#fff3e2"/>
-        <ellipse cx="108" cy="154" rx="17" ry="12" fill="url(#blush)"/><ellipse cx="212" cy="154" rx="17" ry="12" fill="url(#blush)"/>
-        <g id="eyes"><ellipse cx="131" cy="130" rx="9" ry="12" fill="#33283d"/><ellipse cx="189" cy="130" rx="9" ry="12" fill="#33283d"/><circle cx="134.500" cy="125.500" r="3.200" fill="#fff"/><circle cx="192.500" cy="125.500" r="3.200" fill="#fff"/>
-        <!-- relaxed eyelids -->
-        <path d="M119 124q12-13 25-2l-1-8q-12-8-23 2zM176 122q13-11 25 2l-1-8q-11-10-23-2z" fill="#e8be95"/><path d="M120 125q11-9 23-2M177 123q12-7 23 2" stroke="#33283d" stroke-width="2.500" stroke-linecap="round" fill="none"/></g>
-        <path d="M120 113q9-5 18-3M183 109q10-2 17 4" stroke="#b27b58" stroke-width="3.500" stroke-linecap="round" fill="none"/>
-        <path d="M152 147q8-4 16 0 2 2-1 5l-5 4q-2 1-4 0l-5-4q-3-3-1-5z" fill="#c9705f"/>
-        <path d="M160 156v4q-8 10-19 3M160 160q10 13 25-1" stroke="#33283d" stroke-width="2.500" stroke-linecap="round" fill="none"/>
-      </g>
-      <!-- left arm holding the deck -->
-      <path d="M103 212q-21 22-18 47 3 16 22 14l34-8-4-22-21 2q-1-14 8-26z" fill="url(#sleeve)"/>
-      <g transform="rotate(-14 160 256)"><rect x="140" y="232" width="38" height="52" rx="6" fill="#fff6ea"/><rect x="137" y="229" width="38" height="52" rx="6" fill="#f3dcc6"/><rect x="134" y="226" width="38" height="52" rx="6" fill="url(#deck)"/><path d="M153 240l8 12-8 12-8-12z" fill="#fff3e2" opacity=".8"/></g>
-      <path d="M134 243q12-4 16 4 3 8-2 14-7 6-15 2z" fill="#edc49c"/>
-      <!-- right arm: flicks the cards -->
-      <g id="arm"><path d="M214 206q20 6 32 30l14 24-19 13-20-22q-14-12-19-25z" fill="url(#sleeve)"/><path d="M240 269l20-14q4-1 5 3l2 5-20 14q-4 1-6-3z" fill="#668f84"/><path d="M247 276q-1-9 8-12 11-3 17 5 5 8-1 15-7 7-16 3-7-3-8-11z" fill="#edc49c"/><path d="M266 268q10-5 14 1 1 5-9 8z" fill="#edc49c"/></g>
-    </svg>
+    <div id="host-pip"></div>
   </section>
 
-  <ul class="cards" id="cards"></ul>
+  <ul class="cards" id="cards" aria-label="Moods"></ul>
+
+  <section class="plans" id="plans" hidden>
+    <fieldset class="cities"><legend>Where are you?</legend>
+      <div class="chips">
+        <input type="radio" name="city" id="c1" value="Gurugram"><label for="c1">Gurugram</label>
+        <input type="radio" name="city" id="c2" value="Bengaluru"><label for="c2">Bengaluru</label>
+        <input type="radio" name="city" id="c3" value="Mumbai"><label for="c3">Mumbai</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>What do you feel like doing?</legend><div class="acts" id="acts"></div></fieldset>
+    <p class="note" id="note" role="status"></p>
+  </section>
 </main>
-<template id="dinner">
-  <svg viewBox="0 0 320 232" role="img" aria-label="Two people sharing a candle-lit dinner by a window at dusk">
-    <defs>
-      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b3a63"/><stop offset=".5" stop-color="#a4637f"/><stop offset="1" stop-color="#f0b48f"/></linearGradient>
-      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d4a66"/><stop offset="1" stop-color="#3f3050"/></linearGradient>
-      <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1e0"/><stop offset="1" stop-color="#e3bfae"/></linearGradient>
-      <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9826b"/><stop offset="1" stop-color="#a94f5f"/></linearGradient>
-      <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb3ae"/><stop offset="1" stop-color="#4f7a80"/></linearGradient>
-      <radialGradient id="candle"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc98a" stop-opacity=".38"/><stop offset="1" stop-color="#ffb787" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="320" height="232" fill="url(#wall)"/>
-    <!-- arched window -->
-    <path d="M74 172V92a86 78 0 0 1 172 0v80z" fill="#8a5f74"/><path d="M82 172V94a78 70 0 0 1 156 0v78z" fill="url(#dusk)"/>
-    <path d="M199 55a12 12 0 1 0 11 17 11 11 0 0 1-11-17z" fill="#ffeccb"/>
-    <path d="M110 58h1.500v1.500h-1.500zM137 43h2v2h-2zM163 60h1.500v1.500h-1.500zM122 84h1.500v1.500h-1.500zM216 92h1.500v1.500h-1.500z" fill="#fff1d8"/>
-    <path d="M82 172v-34h17v-14h16v22h14v-30h19v24h15v-13h20v21h14v-31h17v22h10v33z" fill="#5b4168" opacity=".8"/>
-    <path d="M103 130h3v4h-3zM134 124h3v4h-3zM140 132h3v4h-3zM178 134h3v4h-3zM203 126h3v4h-3zM209 136h3v4h-3z" fill="#ffd99a"/>
-    <path d="M160 24v148" stroke="#8a5f74" stroke-width="4"/>
-    <!-- string lights -->
-    <path d="M0 18q42 30 80 8 40 26 80 0 42 26 82 0 38 20 78-10" stroke="#2f2440" stroke-width="1.600" fill="none"/>
-    <g class="bulbs" fill="#ffdf9e"><circle cx="22" cy="31" r="3.600"/><circle cx="55" cy="36" r="3.600"/><circle cx="104" cy="37" r="3.600"/><circle cx="136" cy="36" r="3.600"/><circle cx="186" cy="36" r="3.600"/><circle cx="218" cy="36" r="3.600"/><circle cx="264" cy="33" r="3.600"/><circle cx="296" cy="26" r="3.600"/></g>
-    <!-- her -->
-    <g class="lean-r">
-      <path d="M58 92q-22 4-25 34-3 34 8 58l42-6q10-24 8-50-2-32-33-36z" fill="#2f2233"/>
-      <path d="M34 232q-4-54 24-66 14-5 30 0 27 10 31 66z" fill="url(#dress)"/>
-      <path d="M65 148h20v15q-9 11-20 2z" fill="#a9694b"/>
-      <path d="M62 163q12 10 27 0l2 5q-15 13-31 1z" fill="#a9694b"/>
-      <path d="M54 121q0-25 22-26 23 1 23 26 0 31-22 33-22-1-23-33z" fill="#c07f5c"/>
-      <path d="M51 127q-3-34 25-36 24 1 26 30-20-4-29-18-5 15-22 24z" fill="#3b2b40"/>
-      <path d="M71 125q4 4 9 0M88 124q4 4 8-1" stroke="#33283d" stroke-width="2" stroke-linecap="round" fill="none"/>
-      <path d="M78 138q7 6 14-1" stroke="#7c3340" stroke-width="2.200" stroke-linecap="round" fill="none"/><ellipse cx="69" cy="133" rx="5.500" ry="3.500" fill="#d9745f" opacity=".5"/>
-      <circle cx="54" cy="141" r="2.600" fill="#ffd99a"/>
-      <path d="M104 190q10 4 22 1" stroke="#c07f5c" stroke-width="11" stroke-linecap="round"/>
-    </g>
-    <!-- him -->
-    <g class="lean-l">
-      <path d="M200 232q3-58 33-67 12-4 28 1 26 9 28 66z" fill="url(#shirt)"/>
-      <path d="M235 146h20v18q-11 10-20-1z" fill="#d59c78"/><path d="M232 163l13 11 13-11 5 6-18 16-18-16z" fill="#d9ebe4"/>
-      <path d="M220 118q0-26 24-27 24 1 23 28-1 33-24 35-22-2-23-36z" fill="#ecb993"/>
-      <path d="M220 128q1 28 23 30 23-2 24-30-5 7-9 8-14-5-28 0-6-2-10-8z" fill="#5a3b36"/>
-      <path d="M216 120q-8-14 3-22 2-14 18-13 14-8 24 3 14 2 11 17 4 9-5 17 0-15-9-19-14 5-27-1-11 3-15 18z" fill="#5a3b36"/>
-      <path d="M225 122q4-4 8 0M241 122q5-4 9 0" stroke="#33283d" stroke-width="2" stroke-linecap="round" fill="none"/>
-      <path d="M229 139q7 7 14 0" stroke="#fff1e0" stroke-width="2.600" stroke-linecap="round" fill="none"/><ellipse cx="253" cy="130" rx="5.500" ry="3.500" fill="#dd8268" opacity=".5"/>
-      <path d="M214 190q-10 4-22 1" stroke="#ecb993" stroke-width="11" stroke-linecap="round"/>
-    </g>
-    <!-- table -->
-    <path d="M60 196q100-18 200 0l16 36H44z" fill="url(#cloth)"/><path d="M60 196q100-18 200 0-100 14-200 0z" fill="#fff8ec"/>
-    <circle class="flicker" cx="160" cy="160" r="74" fill="url(#candle)"/>
-    <path d="M154 166h12v28q-6 3-12 0z" fill="#fff3e2"/><path class="flame" d="M160 146q8 10 4 17-4 4-8 0-4-7 4-17z" fill="#ffb454"/><path d="M160 154q4 5 2 9-2 2-4 0-2-4 2-9z" fill="#fff0c4"/>
-    <ellipse cx="160" cy="195" rx="13" ry="3.500" fill="#c98f78"/>
-    <!-- glasses, plates, rose -->
-    <g fill="#fff" fill-opacity=".55"><path d="M127 168h15q1 14-6.500 15t-8.500-15zM178 168h15q-1 14-8.500 15t-6.500-15z"/><path d="M133.500 182h2v12h-2zM184.500 182h2v12h-2zM129 193h11v2h-11zM180 193h11v2h-11z"/></g>
-    <path d="M127.500 174h14q-1 8-6.500 8.500t-7.500-8.500zM178.500 174h14q-2 8-7.500 8.500t-6.500-8.500z" fill="#9c3f57"/>
-    <ellipse cx="104" cy="199" rx="21" ry="5" fill="#fff"/><ellipse cx="104" cy="198" rx="12" ry="2.800" fill="#e8b48c"/><ellipse cx="216" cy="199" rx="21" ry="5" fill="#fff"/><ellipse cx="216" cy="198" rx="12" ry="2.800" fill="#a9bf8f"/>
-  </svg>
-</template>
+<div class="stagecard" id="hero" role="group" tabindex="-1" hidden></div>
+<script src="pip.js"></script>
+<script src="scenes.js"></script>
 <script src="sample.js"></script>
 </body>
 </html>

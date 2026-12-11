@@ -217,3 +217,11 @@ What each step taught me: commands, concepts and why they matter.
 - **Soft colours come from close neighbours.** Each card blends three related shades instead of one loud colour.
 - **How a thrown card works.** It starts tiny in the bunny's hand, spins as it rises, then drops upright into its place with a small bounce. The cards leave 0.19 seconds apart, which makes it feel like dealing.
 - **Inspired by, not copied from.** Famous cartoon characters are protected, so Pip has his own colours, clothes and face.
+
+## v3 sample, round 2 — Dealer Pip, real scenes, no extra button
+
+- **Cut the step that does nothing.** Flipping a card and then pressing "This one!" asked for the same decision twice. Now one click flips the card, zooms it up, shows the scene and moves on by itself. A tap skips the wait.
+- **Reuse parts to draw fast.** One small "draw a friend" helper takes skin, hair, clothes and mood. Seven scenes share it, so everyone looks like they live in the same world and the files stay small.
+- **Bend at the elbow.** Pip's forearm turns around his elbow point. With the pivot in the wrong place, his whole elbow dropped. Getting the pivot right is most of character animation.
+- **One clock for linked animations.** The card's turn and the swap of its two sides used separate timers, so a slow device could show mirrored text. Now they share one timing.
+- **Show the choices.** The old fold-out hid the activities and quietly chose "Surprise me". Now all six are on screen and nothing is chosen for you.
