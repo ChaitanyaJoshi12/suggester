@@ -62,6 +62,37 @@ var PIP = (function () {
   var fore = '<g class="p-fore"><g class="p-held"><g transform="rotate(8 196 346)"><rect x="172" y="318" width="34" height="46" rx="4" fill="url(#pDeck)" stroke="#fffaf3" stroke-width="2.200"/><path d="M189 328l8 13-8 13-8-13z" fill="none" stroke="#fffaf3" stroke-width="1.600"/></g></g><path d="M272 328c20 2 26 26 10 36l-54 4-4-30z" fill="url(#pSleeve)"/><path d="M217 339l11-2 4 31-11 2z" fill="#fffaf3"/><path d="M214 340l5-1 4 31-5 1z" fill="#8d4a35"/><circle cx="217" cy="354" r="7" fill="url(#pGold)" stroke="#8d4a35" stroke-width="1"/><circle cx="217" cy="354" r="4.500" fill="#fffaf3"/><path d="M217 351v3h2.500" stroke="#33283d" stroke-width="1.100" fill="none"/><g fill="url(#pGold)"><circle cx="240" cy="363" r="2"/><circle cx="247" cy="362.500" r="2"/><circle cx="254" cy="362" r="2"/></g><path d="M220 341c-12-6-24-4-30 2-5 5-1 9 6 8-8 2-10 8-4 10-4 4 0 8 8 7l21-1z" fill="#edceb3"/><path d="M196 351h9M193 360h10" stroke="#b98878" stroke-width="1.500" stroke-linecap="round"/></g>';
 
 
+  /* ---- the dealer only: no tie, open collar, shades off, slimmer cut. Everyone else keeps the outfit above. ---- */
+  var dealer = (function () {
+    var s0 = head.indexOf('<path d="M110 130l18 2'), s1 = head.indexOf('<path d="M117 108c-2-28');
+    var face = head.slice(0, s0).replace(/<path d="M226 184l3 8[^>]*><path d="M226 185[^>]*>/, "").replace(/<ellipse cx="176" cy="184"[^>]*>/, ""), hat = head.slice(s1), shades = head.slice(s0, s1);
+    function eye(x, y, k, look) {
+      return '<g transform="translate(' + x + " " + y + ") scale(" + k + ' 1)"><path d="M-17 1C-11-9 8-11 17-3 14 8 6 12-2 12-10 12-15 7-17 1z" fill="#fffdf8"/><circle cx="' + look + '" cy="1.500" r="8.200" fill="#6f8f62"/><circle cx="' + look + '" cy="1.500" r="8.200" fill="none" stroke="#3f5a3c" stroke-width="1.500"/><circle cx="' + (look + .5) + '" cy="1.500" r="4" fill="#231a1c"/><circle cx="' + (look + 3) + '" cy="-.500" r="1.800" fill="#fff"/>' +
+        '<path d="M-19 1C-13-14 9-16 19-4 9-5-6-5-19 1z" fill="#d9ae92"/><path d="M-21 2C-10-5 7-6 19-3" stroke="#33231f" stroke-width="3.600" stroke-linecap="round" fill="none"/></g>';
+    }
+    var dHead = face + eye(154, 148, 1.050, 5) + eye(209, 143, .82, 4) + '<g transform="translate(17 43) scale(.9 .88) rotate(1 170 130)">' + shades + '</g>' +
+      '<path d="M134 133c10-4 22-3 34 3" stroke="#5a3d33" stroke-width="5.500" stroke-linecap="round" fill="none"/><path d="M197 128c7-8 18-9 26-4" stroke="#5a3d33" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+      '<g transform="translate(-1 -8) rotate(-4 180 110)">' + hat + "</g>";
+    var f0 = body.indexOf('<path d="M122 594h44'), shoes = body.slice(f0, body.indexOf('<path d="M150 204')), cut = shoes.indexOf('<path d="M202 594');
+    var dBody = '<ellipse cx="186" cy="627" rx="112" ry="8" fill="#33283d" opacity=".15"/>' +
+      '<g transform="translate(22 6)">' + body.slice(body.indexOf('<circle cx="98" cy="424"'), body.indexOf('<path d="M110 424')) + "</g>" +
+      /* long, slim trousers; weight on one hip */
+      '<path d="M134 408h90c4 16 9 30 10 48 2 50 6 96 13 142h-35c-6-46-16-92-30-134-3 44-6 90-9 134h-35c-6-46-12-92-13-138 0-20 5-36 9-52z" fill="url(#pTrouser)"/><path d="M182 464c-6-14-8-30-6-46" stroke="#8f7855" stroke-width="1.800" stroke-linecap="round" fill="none" opacity=".6"/><path d="M148 428c-3 60 2 116 8 168M214 428c6 60 12 116 16 168" stroke="#8f7855" stroke-width="1.700" opacity=".5" fill="none"/><path d="M138 589h35M211 589h35" stroke="#8f7855" stroke-width="1.400" opacity=".7"/>' +
+      '<g transform="translate(7 0)">' + shoes.slice(0, cut) + '</g><g transform="translate(4 0)">' + shoes.slice(cut) + "</g>" +
+      /* neck, chest, open white shirt */
+      '<path d="M159 200l40 6c0 18 4 30 16 38l-36 96-36-96c12-8 16-22 16-44z" fill="#dcb094"/><path d="M159 214c12 10 28 12 40 6l1 12c-12 10-30 8-41-4z" fill="#8d5a4a" opacity=".35"/><path d="M152 252c8 6 18 8 25 5M207 252c-8 6-16 8-23 5" stroke="#a97a66" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/><path d="M180 270v30" stroke="#a97a66" stroke-width="1.600" stroke-linecap="round" fill="none" opacity=".4"/>' +
+      '<path d="M146 242c6 30 18 62 33 90 16-28 28-60 34-90l10 6 2 164h-92l2-164z" fill="#fcf9f3"/><path d="M179 332l1 78" stroke="#d8ccbb" stroke-width="1.600"/><g fill="#d8ccbb"><circle cx="184" cy="396" r="1.800"/></g><path d="M140 392c10 6 18 8 26 8M220 390c-8 6-14 8-20 9" stroke="#d8ccbb" stroke-width="1.600" stroke-linecap="round" fill="none"/>' +
+      '<path d="M152 228c-8 6-14 14-16 24l24 34c2-8 3-14 2-20-6-12-9-24-10-38zM206 230c8 6 14 13 16 22l-24 34c-2-8-3-14-2-20 6-11 9-23 10-36z" fill="#fff"/><path d="M160 286c2-8 3-14 2-20M198 286c-2-8-3-14-2-20" stroke="#d8ccbb" stroke-width="1.400" fill="none"/>' +
+      /* belt */
+      '<path d="M133 405h92l1 12h-94z" fill="#6f4931"/><rect x="172" y="403" width="17" height="16" rx="3" fill="none" stroke="url(#pGold)" stroke-width="2.800"/>' +
+      /* blazer: wide shoulder, narrow waist */
+      '<path d="M146 238c-26 6-48 10-58 30 2 40 18 74 31 106 4 14-3 36-8 60 14 7 28 8 38 5-3-62-6-120-3-201z" fill="url(#pSuit)"/><path d="M212 238c26 6 48 10 58 30-2 40-16 74-29 106-4 14 3 36 8 60-14 7-28 8-38 5 3-62 4-120 1-201z" fill="url(#pSuit)"/>' +
+      '<path d="M146 238l-24 30 14 12-10 9 24 74c1-42 0-84-4-125zM212 238l22 30-13 12 10 9-22 74c-1-42 0-84 3-125z" fill="#3a4c69"/><path d="M146 238l-24 30 14 12M212 238l22 30-13 12" stroke="#7f93b0" stroke-width="1.600" fill="none"/><path d="M119 398l26 3M217 401l24-3" stroke="#1b2436" stroke-width="2.600" stroke-linecap="round"/><circle cx="144" cy="386" r="3" fill="url(#pGold)"/>';
+    var dLeft = '<path d="M114 246c-26 4-38 26-45 54-7 26-12 46-11 62 2 18 16 25 38 21l49-9-5-31-36 4c3-20 12-38 22-56z" fill="url(#pSleeve)"/><path d="M62 352c2-30 14-72 34-92" stroke="#7f93b0" stroke-width="2" stroke-linecap="round" fill="none" opacity=".65"/><path d="M76 336q12 8 26 8" stroke="#1b2436" stroke-width="2" stroke-linecap="round" fill="none" opacity=".35"/>' + leftArm.slice(leftArm.indexOf('<path d="M143 345'), leftArm.indexOf('<path d="M72 330'));
+    var dUpper = '<path d="M236 246c26 4 36 24 43 50 6 20 11 34 11 46 0 18-19 25-31 13-9-20-17-38-29-58z" fill="url(#pSleeve)"/>';
+    return dBody + dLeft + deck + fingers + '<g transform="translate(25 31) scale(.86)"><g class="p-head">' + dHead + "</g></g>" + dUpper + fore;
+  })();
+
   /* the hat tip: one hand on the brim, the other in his pocket */
   var pocketArm = '<path d="M238 254c30 8 46 46 54 96 4 30 4 60-2 92h-40c4-50 2-100-18-134z" fill="url(#pSleeve)"/>' + '<path d="M262 276c14 22 22 52 25 90" stroke="#7f93b0" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/><path d="M250 330q14 8 30 2" stroke="#1b2436" stroke-width="2" stroke-linecap="round" fill="none" opacity=".35"/>';
   var tipArm = '<path d="M144 243C92 249 44 270 22 300c-10 14-8 30 6 34 26 6 66-2 92-18z" fill="url(#pSleeve)"/><path d="M15 318c3-50 20-104 36-150l36 10c-6 42-12 84-20 124-7 30-53 40-52 16z" fill="url(#pSleeve)"/>' +
@@ -72,8 +103,7 @@ var PIP = (function () {
   return {
     defs: defs,
     hatTip: function (x, y, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">' + body.slice(body.indexOf('<path d="M110 424')) + pocketArm + tipArm + '<g class="p-nod">' + head + tipHand + "</g></g>"; },
-    full: '<svg class="pip" id="pip" viewBox="0 0 270 676" role="img" aria-label="Pip, a suave bunny in a felt hat, dark glasses, a navy blazer and a cream cable-knit, dealing cards"><g transform="translate(-40 44)">' +
-      body + leftArm + deck + fingers + '<g class="p-head">' + head + "</g>" + upper + fore + "</g></svg>",
+    full: '<svg class="pip" id="pip" viewBox="0 0 270 676" role="img" aria-label="Pip, a suave bunny in a felt hat, a navy blazer and an open-collared white shirt, dealing cards"><g transform="translate(-40 44)">' + dealer + "</g></svg>",
     head: function (x, y, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + s + ') translate(-180 -222)">' + head + "</g>"; }
   };
 })();

@@ -120,52 +120,71 @@
     $("sub").textContent = plans ? "Pip has a pick for you." : "Pip's dealing. Pick a card.";
     $("again").textContent = plans ? "Change mood" : "Deal again";
     scrollTo(0, 0);
-    if (plans) { chosen = null; suggest(); $("title").focus({ preventScroll: true }); return; }
+    if (plans) { agreed = false; suggest(); $("title").focus({ preventScroll: true }); return; }
     list.classList.remove("away");
     [].forEach.call(list.children, function (c) { c.style.visibility = ""; });
     deal();
   }
   $("again").addEventListener("click", function () { if (!busy) stage("moods"); });
 
-  /* ---------- best pick for this mood, or choose another ---------- */
-  var chosen = null, best = null;
+  /* ---------- the big frame: starts on Pip's pick, swaps to whatever you tap ---------- */
+  var WHY = {
+    movie: "Big screen, bigger popcorn.", standup: "Good jokes, good stories, great seats.", gig: "Loud, live and worth the late night.",
+    games: "Dice, snacks and a little drama.", walk: "Fresh air, nice views, no big plan."
+  };
+  var best = null, shown = null, agreed = false, gone = "";       // Pip's pick / what's in the frame / did they say yes
   function city() { var c = document.querySelector("[name=city]:checked"); return c ? c.value : ""; }
   function has(act) { return (EMPTY[city()] || []).indexOf(act) < 0; }
   function art(act) { return SCENES.S[act].replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"'); }
+  function mix() { return BEST[picked[0]].mix.filter(has).map(function (a) { return ACTS[a].toLowerCase(); }).join(", "); }
 
-  function suggest() {
-    var b = BEST[picked[0]], first = b.act;
-    best = b.mix.filter(has)[0];                                    // never recommend something this city has none of
-    $("best-pic").innerHTML = art(best);
-    $("best-label").textContent = "Best for " + picked[1];
-    $("best-name").textContent = ACTS[best];
-    $("best-why").textContent = best === first ? b.why : "No " + ACTS[first].toLowerCase() + " listed in " + city() + " right now, so this is the next best thing.";
-    $("acts").innerHTML = Object.keys(ACTS).filter(function (a) { return a !== best && has(a); }).map(function (a) {
-      return '<button type="button" class="act" data-act="' + a + '" aria-pressed="false">' + art(a) + "<span>" + ACTS[a] + "</span></button>";
+  function suggest(keep) {
+    best = BEST[picked[0]].mix.filter(has)[0];          // never recommend something this city has none of
+    gone = keep && !has(shown) ? shown : "";             // they wanted this, but the city has none
+    if (!keep || gone) { shown = best; agreed = false; }
+    draw();
+  }
+  function draw() {
+    var b = BEST[picked[0]];
+    $("best-pic").innerHTML = art(shown);
+    $("best-label").textContent = shown === best ? "Best for " + picked[1] : "Your pick";
+    $("best-name").textContent = ACTS[shown];
+    var none = gone || (best !== b.act && b.act);
+    $("best-why").textContent = shown === "surprise" ? "Pip mixes a few that suit your mood: " + mix() + "." :
+      shown !== best ? WHY[shown] : !none ? b.why : "No " + ACTS[none].toLowerCase() + " listed in " + city() + " right now, so Pip suggests this instead.";
+    $("acts").innerHTML = Object.keys(ACTS).filter(function (a) { return a !== shown && has(a); }).map(function (a) {
+      return '<button type="button" class="act" data-act="' + a + '">' + art(a) + "<span>" + ACTS[a] + (a === best ? " <small>Pip's pick</small>" : "") + "</span></button>";
     }).join("");
     show();
   }
-  function choose(act) {
-    chosen = act; show();
-    if (!city()) { $("c1").focus({ preventScroll: true }); document.querySelector(".cities").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
+  /* the tapped picture grows out of its little card into the big frame */
+  function feature(tile) {
+    var from = tile.getBoundingClientRect(), pic = $("best");
+    shown = tile.dataset.act; agreed = false; gone = ""; draw();
+    pic.scrollIntoView({ block: "nearest" });
+    $("go").focus({ preventScroll: true });
+    var to = pic.getBoundingClientRect();
+    pic.getAnimations().forEach(function (a) { a.cancel(); });
+    if (calm) { pic.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 }); return; }
+    pic.animate([
+      { transformOrigin: "0 0", transform: "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + from.width / to.width + "," + from.height / to.height + ")", opacity: .7 },
+      { transformOrigin: "0 0", transform: "none", opacity: 1 }
+    ], { duration: 460, easing: "cubic-bezier(.25,1,.35,1)" });
   }
   function show() {
-    $("go").setAttribute("aria-pressed", chosen === best);
-    [].forEach.call($("acts").children, function (b) { b.setAttribute("aria-pressed", b.dataset.act === chosen); });
-    document.querySelector(".cities").classList.toggle("ask", !!chosen && !city());
-    $("legend").textContent = chosen && !city() ? "Nice. Which city?" : "Where are you?";
-    var what = chosen === "surprise" ? "a " + picked[1] + " mix of " + BEST[picked[0]].mix.filter(has).map(function (a) { return ACTS[a].toLowerCase(); }).join(", ") : chosen && ACTS[chosen].toLowerCase();
-    $("note").textContent = chosen && city() ? "Next up: " + what + " in " + city() + ". (The ideas screen isn't in this sample yet.)" : "";
-    if (chosen && city()) $("note").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+    var need = agreed && !city();
+    $("go").setAttribute("aria-pressed", agreed);
+    document.querySelector(".cities").classList.toggle("ask", need);
+    $("legend").textContent = need ? "Nice. Which city?" : "Where are you?";
+    $("note").textContent = agreed && city() ? "Next up: " + (shown === "surprise" ? "a mix of " + mix() : ACTS[shown].toLowerCase()) + " in " + city() + ". (The ideas screen isn't in this sample yet.)" : "";
   }
-  $("go").addEventListener("click", function () { choose(best); });
-  $("acts").addEventListener("click", function (e) { var b = e.target.closest(".act"); if (b) choose(b.dataset.act); });
-  $("plans").addEventListener("change", function () {
-    var wasBest = chosen === best;
-    suggest();                                                      // a new city can change what's on offer
-    if (chosen && wasBest) chosen = best; else if (chosen && !has(chosen)) chosen = null;
-    show();
+  $("go").addEventListener("click", function () {
+    agreed = true; show();
+    if (!city()) { $("c1").focus({ preventScroll: true }); document.querySelector(".cities").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
+    else $("note").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
   });
+  $("acts").addEventListener("click", function (e) { var t = e.target.closest(".act"); if (t) feature(t); });
+  $("plans").addEventListener("change", function () { suggest(true); });   // a new city can change what's on offer
 
   document.fonts.ready.then(function () { setTimeout(deal, 250); });
 })();

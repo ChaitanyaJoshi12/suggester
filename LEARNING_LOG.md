@@ -236,3 +236,10 @@ What each step taught me: commands, concepts and why they matter.
 - **Borrow the feeling, not the character.** Po belongs to DreamWorks, so he can't go on a public site. We kept what makes him fun (round, confident, silly) and drew our own tiger instead. He also fits Pip's world better than a human did.
 - **Loud is not the same as confident.** The bright tiger looked like a clown. Pip quietly tipping his hat at dusk, in the page's own muted colours, says "main character" better. Reusing him also meant one new arm instead of a whole new character.
 - **Quiet beats busy.** Pip's "old money" outfit came mostly from taking things away: no stripes, gold chain, feather or two-tone shoes. Plain colours (navy, cream, stone, brown) and one nice texture, the cable-knit, do the work. Because he's one shared drawing, every scene changed at once.
+
+## v3 sample, round 4 — Tap it, see it big
+
+- **Show the result of a tap where people are looking.** A tapped activity used to get only a thin border. Now it grows into the big frame, and the old pick moves down to the small cards.
+- **FLIP animation:** note where the small card was, put the big one in its final place, then animate from the old spot to the new one. Only position and scale change, so it stays smooth on phones.
+- **Don't carry a "yes" over to something else.** If someone agreed to live music and then picked a city with none, the page says so and asks again.
+- **One character, two looks.** The dealer Pip has his own body and face, but shares the hat, hands and cards with the others.

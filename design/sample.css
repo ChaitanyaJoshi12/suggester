@@ -80,7 +80,8 @@ legend { font: 800 1.200rem "Bricolage", sans-serif; padding: 0; margin-bottom: 
 .act .scene { aspect-ratio: 320 / 200; flex: none; border-radius: 13px 13px 0 0; }
 .act span { padding: 8px 10px 9px; font: 800 .950rem/1.150 "Bricolage", sans-serif; }
 .act:hover { translate: 0 -3px; }
-.act[aria-pressed="true"] { border-color: var(--ink); }
+.act small { display: table; margin-top: 4px; padding: 1px 7px; border-radius: 99px; background: #efe3d3; font: 700 .72rem/1.4 "Figtree", sans-serif; white-space: nowrap; }
+.best { position: relative; z-index: 2; scroll-margin: 12px; }
 .act:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; } .act:last-child:nth-child(odd) .scene { width: 40%; border-radius: 13px 0 0 13px; }
 @keyframes up { from { transform: translateY(40px); opacity: 0; } }
 input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -122,5 +123,5 @@ body[data-mood]:not([data-mood=""]) { background: linear-gradient(170deg, var(--
   [data-stage="plans"] .pip { width: 19%; max-width: 78px; margin: 0 10px 8px 0; }
   [data-stage="plans"] .kicker { display: none; } [data-stage="plans"] .sub { margin: 4px 0 8px; } [data-stage="plans"] h1 { font-size: 1.900rem; }
   .cities { margin-bottom: 12px; } .cities legend { margin-bottom: 6px; }
-  .pic { aspect-ratio: 320 / 150; } .say { padding: 10px 16px 14px; } .say p { margin-bottom: 10px; }
+  .pic { aspect-ratio: 320 / 178; } .say { padding: 10px 16px 14px; } .say p { margin-bottom: 10px; }
 }
