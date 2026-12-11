@@ -115,7 +115,7 @@ body[data-mood]:not([data-mood=""]) { background: linear-gradient(170deg, var(--
 .stagecard g:nth-of-type(even) > .sway { animation-delay: -1.200s; }
 .stagecard .step { animation: step .700s ease-in-out infinite; } .stagecard .flame { animation: flame 1.200s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 .stagecard .toss, .stagecard .pop1, .stagecard .steam { animation: rise2 1.800s ease-in-out infinite; } .stagecard .wag { animation: wag .500s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 100%; }
-.card .scarf { animation: rise2 2.400s ease-in-out infinite; }
+.card .wag { animation: sway 1.800s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 100%; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } button.face:hover { translate: none; } }
 @media (max-width: 599px) { .card { aspect-ratio: 3 / 3.850; } .host h1 { font-size: 2.150rem; } .txt { padding: 9px 12px 10px; } .feel { font-size: .86rem; } }
 @media (max-width: 859px) {
