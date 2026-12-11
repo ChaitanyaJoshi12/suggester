@@ -5,11 +5,10 @@ from pathlib import Path
 
 import config
 
-INK = "#2b1233"      # main text colour (must match static/style.css)
-MUTED = "#65506b"    # secondary text
-PAPER = "#fff6ee"    # warm off-white background
-CARD = "#ffffff"
-DUSK = ["#b79af0", "#ff9fb8", "#ffbd8a"]   # welcome screen sky
+INK = "#33283d"      # main text colour (must match static/style.css)
+SOFT = "#64566a"     # secondary text
+PAPER = "#fff8ef"    # page
+CARD = "#fffaf3"     # cards; also the light text on dark buttons
 
 
 def luminance(hex_colour):
@@ -25,29 +24,27 @@ def contrast(a, b):
 
 class ContrastTests(unittest.TestCase):
     def test_text_on_backgrounds(self):
-        for bg in [PAPER, CARD]:
+        for bg in [PAPER, CARD, "#f1e7da", "#f6ecdf"]:
             self.assertGreaterEqual(contrast(INK, bg), 4.5)
-            self.assertGreaterEqual(contrast(MUTED, bg), 4.5)
+            self.assertGreaterEqual(contrast(SOFT, bg), 4.5)
 
-    def test_ink_on_welcome_sky(self):
-        for bg in DUSK:
-            self.assertGreaterEqual(contrast(INK, bg), 4.5)
-
-    def test_ink_on_the_desk(self):
-        for bg in ["#e4dfd6", "#c2bbb0", "#b3a596", "#f59a68", "#d5ccab", "#cdbfb9", "#ffe14d", "#ff8fb3"]:
+    def test_office_words_before_and_after_the_burst(self):
+        for bg in ["#e0dcd7", "#cfcac6", "#f6cfc0", "#fbe3c4", "#f5c9a4"]:
             with self.subTest(bg=bg):
                 self.assertGreaterEqual(contrast(INK, bg), 4.5)
+                self.assertGreaterEqual(contrast("#564a5e", bg), 4.5)
 
-    def test_test_colours_match_the_stylesheet(self):
-        css = (Path(__file__).parent.parent / "static" / "style.css").read_text()
-        for colour in [INK, MUTED, PAPER, *DUSK]:
+    def test_test_colours_match_the_stylesheets(self):
+        static = Path(__file__).parent.parent / "static"
+        css = (static / "style.css").read_text() + (static / "office.css").read_text()
+        for colour in [INK, SOFT, PAPER, CARD, "#564a5e", "#e0dcd7", "#f6cfc0"]:
             self.assertIn(colour, css)
 
-    def test_ink_on_every_mood_accent(self):
+    def test_text_at_the_top_of_every_mood_page(self):
         for mood in config.MOODS:
             with self.subTest(mood=mood["id"]):
-                self.assertGreaterEqual(contrast(INK, mood["accent"]), 4.5)
-                self.assertGreaterEqual(contrast(INK, mood["accent2"]), 4.5)
+                self.assertGreaterEqual(contrast(INK, mood["a"]), 4.5)
+                self.assertGreaterEqual(contrast(SOFT, mood["a"]), 4.5)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 /* Pip: an original character. A suave bunny card dealer, drawn in code. */
 var PIP = (function () {
   "use strict";
-  var defs = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+  var defs = '<svg class="defs" width="0" height="0" aria-hidden="true"><defs>' +
     '<linearGradient id="pFur" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fae3cb"/><stop offset=".5" stop-color="#ebc8ab"/><stop offset="1" stop-color="#bd8876"/></linearGradient>' +
     '<linearGradient id="pEar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeb2a3"/><stop offset="1" stop-color="#b96f78"/></linearGradient>' +
     '<linearGradient id="pSuit" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#465a78"/><stop offset=".5" stop-color="#2f3f5a"/><stop offset="1" stop-color="#1f2a3f"/></linearGradient>' +
@@ -12,7 +12,7 @@ var PIP = (function () {
     '<linearGradient id="pDeck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b5c60"/><stop offset="1" stop-color="#733f4b"/></linearGradient>' +
     '<linearGradient id="pHat" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#c8ab87"/><stop offset=".5" stop-color="#a88763"/><stop offset="1" stop-color="#836446"/></linearGradient>' +
     '<pattern id="pCable" width="18" height="16" patternUnits="userSpaceOnUse" x="3"><path d="M4 0c0 6 8 5 8 10 0 3-2 4-4 6M12 0c0 3-2 4-4 5M4 16c0-3 1-4 3-6" stroke="#c2ad88" stroke-width="1.500" fill="none" stroke-linecap="round" opacity=".85"/><path d="M0 0v16" stroke="#c2ad88" stroke-width="1" opacity=".55"/></pattern>' +
-    '<linearGradient id="pGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c49c"/><stop offset="1" stop-color="#a88b5e"/></linearGradient>' +
+    '<linearGradient id="pShirt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfaf4"/><stop offset="1" stop-color="#d8dfe6"/></linearGradient><linearGradient id="pGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c49c"/><stop offset="1" stop-color="#a88b5e"/></linearGradient>' +
     '</defs></svg>';
 
   /* Head, shades and hat, 3/4 view. Used big on the page and small inside the scenes. */
@@ -70,8 +70,8 @@ var PIP = (function () {
       return '<g transform="translate(' + x + " " + y + ") scale(" + k + ' 1)"><path d="M-17 1C-11-9 8-11 17-3 14 8 6 12-2 12-10 12-15 7-17 1z" fill="#fffdf8"/><circle cx="' + look + '" cy="1.500" r="8.200" fill="#6f8f62"/><circle cx="' + look + '" cy="1.500" r="8.200" fill="none" stroke="#3f5a3c" stroke-width="1.500"/><circle cx="' + (look + .5) + '" cy="1.500" r="4" fill="#231a1c"/><circle cx="' + (look + 3) + '" cy="-.500" r="1.800" fill="#fff"/>' +
         '<path d="M-19 1C-13-14 9-16 19-4 9-5-6-5-19 1z" fill="#d9ae92"/><path d="M-21 2C-10-5 7-6 19-3" stroke="#33231f" stroke-width="3.600" stroke-linecap="round" fill="none"/></g>';
     }
-    var dHead = face + eye(154, 148, 1.050, 5) + eye(209, 143, .82, 4) + '<g transform="translate(17 43) scale(.9 .88) rotate(1 170 130)">' + shades + '</g>' +
-      '<path d="M134 133c10-4 22-3 34 3" stroke="#5a3d33" stroke-width="5.500" stroke-linecap="round" fill="none"/><path d="M197 128c7-8 18-9 26-4" stroke="#5a3d33" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+    var dHead = face + '<g class="p-open">' + eye(154, 148, 1.050, 5) + eye(209, 143, .82, 4) + '</g><g class="p-shut" stroke="#33231f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M138 146q15 9 31 1M197 143q12 8 24 0"/></g><g class="p-shades"><g transform="translate(17 43) scale(.9 .88) rotate(1 170 130)">' + shades + '</g></g>' +
+      '<g class="p-brow1"><path d="M134 133c10-4 22-3 34 3" stroke="#5a3d33" stroke-width="5.500" stroke-linecap="round" fill="none"/></g><g class="p-brow2"><path d="M197 128c7-8 18-9 26-4" stroke="#5a3d33" stroke-width="5" stroke-linecap="round" fill="none"/></g>' +
       '<g transform="translate(-1 -8) rotate(-4 180 110)">' + hat + "</g>";
     var f0 = body.indexOf('<path d="M122 594h44'), shoes = body.slice(f0, body.indexOf('<path d="M150 204')), cut = shoes.indexOf('<path d="M202 594');
     var dBody = '<ellipse cx="186" cy="627" rx="112" ry="8" fill="#33283d" opacity=".15"/>' +
@@ -90,7 +90,31 @@ var PIP = (function () {
       '<path d="M146 238l-24 30 14 12-10 9 24 74c1-42 0-84-4-125zM212 238l22 30-13 12 10 9-22 74c-1-42 0-84 3-125z" fill="#3a4c69"/><path d="M146 238l-24 30 14 12M212 238l22 30-13 12" stroke="#7f93b0" stroke-width="1.600" fill="none"/><path d="M119 398l26 3M217 401l24-3" stroke="#1b2436" stroke-width="2.600" stroke-linecap="round"/><circle cx="144" cy="386" r="3" fill="url(#pGold)"/>';
     var dLeft = '<path d="M114 246c-26 4-38 26-45 54-7 26-12 46-11 62 2 18 16 25 38 21l49-9-5-31-36 4c3-20 12-38 22-56z" fill="url(#pSleeve)"/><path d="M62 352c2-30 14-72 34-92" stroke="#7f93b0" stroke-width="2" stroke-linecap="round" fill="none" opacity=".65"/><path d="M76 336q12 8 26 8" stroke="#1b2436" stroke-width="2" stroke-linecap="round" fill="none" opacity=".35"/>' + leftArm.slice(leftArm.indexOf('<path d="M143 345'), leftArm.indexOf('<path d="M72 330'));
     var dUpper = '<path d="M236 246c26 4 36 24 43 50 6 20 11 34 11 46 0 18-19 25-31 13-9-20-17-38-29-58z" fill="url(#pSleeve)"/>';
-    return dBody + dLeft + deck + fingers + '<g transform="translate(25 31) scale(.86)"><g class="p-head">' + dHead + "</g></g>" + dUpper + fore;
+    return dBody + dLeft + deck + fingers + '<g transform="translate(25 31) scale(.86)"><g class="p-head"><g class="p-tilt">' + dHead + "</g></g></g>" + dUpper + fore;
+  })();
+
+  /* ---- Pip at work: no hat, shirt and loose tie. `tired` before the first tap, `awake` after. ---- */
+  var office = (function () {
+    var face = head.slice(0, head.indexOf('<path d="M110 130l18 2')).replace(/<path d="M226 184l3 8[^>]*><path d="M226 185[^>]*>/, "");
+    var SKULL = '<path d="M113 112c-12 34-8 69', GRIN = "M253 166c0 9-5 14-13 18-13 6-28 3-36-6M199 175c4 2 6 6 5 11";
+    /* no hat here, so the head needs a top: close the same outline with a round crown */
+    var OPEN_TOP = "-15-40-8-10-7-22-7-37z", CROWN = "-15-40-8-10-7-22-7-37C239 74 214 52 175 52S113 76 113 112z";
+    var SIDE = "-26-104z", SIDE_UP = "-26-104c-2-20 4-38 14-50-24 8-38 24-41 45z";
+    var dome = '<path d="M166 58c-8-12-4-24 8-28-2 7 1 11 6 12 1-9 9-14 18-13-6 5-7 11-4 18z" fill="#e2b99b"/>';
+    function bare(mouth, earL, earR) {
+      return face.replace('<g class="p-earL">', '<g transform="' + earL + '">').replace('<g class="p-earR">', '<g transform="' + earR + '">').replace(SKULL, dome + SKULL).replace(OPEN_TOP, CROWN).replace(SIDE, SIDE_UP).replace(GRIN, mouth);
+    }
+    var tiredEyes = '<g><path d="M136 146c8-4 22-4 32 1-2 12-9 17-17 17-9 0-14-8-15-18z" fill="#f7f1ea"/><circle cx="155" cy="153" r="7.500" fill="#6f8f62"/><circle cx="156" cy="154" r="3.800" fill="#231a1c"/><path d="M134 147c4-14 30-16 37 0-10 5-27 6-37 0z" fill="#cfa389"/><path d="M134 147c10 6 27 6 37 0" stroke="#33231f" stroke-width="3.400" stroke-linecap="round" fill="none"/><path d="M139 168c7 6 19 6 26 0M143 174c5 3 12 3 17 0" stroke="#a0705f" stroke-width="2.200" stroke-linecap="round" fill="none"/>' +
+      '<path d="M196 142c6-4 18-4 25 0-1 11-7 15-13 15-7 0-11-6-12-15z" fill="#f7f1ea"/><circle cx="211" cy="149" r="6.200" fill="#6f8f62"/><circle cx="212" cy="150" r="3.200" fill="#231a1c"/><path d="M195 143c3-12 23-14 28-1-8 5-20 5-28 1z" fill="#cfa389"/><path d="M195 143c8 4 20 4 28-1" stroke="#33231f" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M134 130c9-7 20-9 30-7M200 124c7-2 15 0 21 5" stroke="#7a5647" stroke-width="4.600" stroke-linecap="round" fill="none"/></g>';
+    var wideEyes = '<ellipse cx="153" cy="146" rx="16" ry="18" fill="#fffdf8"/><ellipse cx="209" cy="142" rx="12.500" ry="16" fill="#fffdf8"/><circle cx="158" cy="147" r="9" fill="#6f8f62"/><circle cx="213" cy="143" r="7.600" fill="#6f8f62"/><circle cx="159" cy="147" r="5" fill="#231a1c"/><circle cx="214" cy="143" r="4.200" fill="#231a1c"/><circle cx="162" cy="143" r="2.400" fill="#fff"/><circle cx="216" cy="140" r="2" fill="#fff"/><path d="M137 141c5-15 25-18 33-2M196 137c4-13 20-15 27-2" stroke="#33231f" stroke-width="3.600" stroke-linecap="round" fill="none"/><path d="M132 118c9-9 23-11 34-5M198 111c8-7 19-6 26 2" stroke="#5a3d33" stroke-width="5" stroke-linecap="round" fill="none"/>';
+    var shirt = '<path d="M150 204l56 8 4 50-66-4z" fill="#c4937f"/><path d="M84 420c-6-76 2-134 60-168l34 22 36-22c52 30 62 92 58 168z" fill="url(#pShirt)"/><path d="M178 290v130M112 300c-4 30-4 60-2 90M246 300c4 30 4 60 3 90" stroke="#c9bda9" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/><path d="M146 234l-14 22 28 30 18-18zM210 236l14 20-28 30-18-18z" fill="#fff"/><path d="M160 286l18-18 18 18" stroke="#cbbfae" stroke-width="1.800" fill="none"/>' +
+      '<g transform="rotate(7 180 290)"><path d="M168 284h22l-5 15h-13z" fill="#3f5a4e"/><path d="M173 299h11l11 70-16 16-14-16z" fill="#48665a"/><path d="M170 316l18 8M168 336l22 9" stroke="#6b8a7c" stroke-width="2.400"/></g>';
+    var tired = '<g class="o-breath">' + shirt + '<path d="M106 262c-24 10-36 34-42 62l26 14c10-20 22-34 34-44z" fill="url(#pShirt)"/></g>' +
+      '<g class="o-droop"><g transform="rotate(-9 178 216) translate(2 12)">' + bare("M250 167c0 6-3 9-8 10-13-4-29-1-39 10", "rotate(-58 150 100)", "translate(6 6) rotate(16 196 92)") + tiredEyes + '</g></g>' +
+      '<path d="M58 372c-2-50 8-110 30-150l34 12c-12 42-22 92-24 138z" fill="url(#pShirt)"/><path d="M70 350c2-40 12-84 26-118" stroke="#c9bda9" stroke-width="2" fill="none" opacity=".8"/><path d="M84 236c-8-18 2-36 20-38 16-2 28 8 28 22 0 12-8 20-20 24z" fill="#edceb3"/><path d="M112 204c8 3 13 9 13 17M104 212c7 2 11 7 12 13" stroke="#b98878" stroke-width="2" stroke-linecap="round" fill="none"/>';
+    var awake = shirt + '<path d="M112 258c-34 10-56 46-58 84 6 26 44 34 68 34l4-34c-14-2-26-8-28-16 4-16 14-28 26-38z" fill="url(#pShirt)"/><path d="M66 340c2-24 14-48 32-62" stroke="#c9bda9" stroke-width="2" fill="none" opacity=".8"/>' +
+      '<g class="o-head">' + bare("M256 164c-2 8-8 12-14 13-14 3-30 1-42-5M194 168c3 1 6 3 6 7", "rotate(-6 150 100)", "rotate(-8 196 92)") + '<path d="M202 175c14 6 32 6 44 0 2 14-8 24-21 24-12 0-22-9-23-24z" fill="#7d2440"/><path d="M211 190c6-5 20-5 26 0-4 6-8 9-14 9-5 0-9-3-12-9z" fill="#d9727f"/><path d="M214 178h18l-1 8h-16z" fill="#fff"/><path d="M223 179v7" stroke="#d9c3b6"/>' + wideEyes + '</g>';
+    return { tired: tired, awake: awake };
   })();
 
   /* the hat tip: one hand on the brim, the other in his pocket */
@@ -102,6 +126,7 @@ var PIP = (function () {
 
   return {
     defs: defs,
+    office: office,
     hatTip: function (x, y, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">' + body.slice(body.indexOf('<path d="M110 424')) + pocketArm + tipArm + '<g class="p-nod">' + head + tipHand + "</g></g>"; },
     full: '<svg class="pip" id="pip" viewBox="0 0 270 676" role="img" aria-label="Pip, a suave bunny in a felt hat, a navy blazer and an open-collared white shirt, dealing cards"><g transform="translate(-40 44)">' + dealer + "</g></svg>",
     head: function (x, y, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + s + ') translate(-180 -222)">' + head + "</g>"; }

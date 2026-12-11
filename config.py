@@ -3,9 +3,20 @@
 Nothing in this file is secret. API keys live only in .env.
 """
 
-# Paste your real Google Form (or other) link here when you have it.
-# While it's empty, the site shows "Feedback form coming soon" instead of a link.
+# Both of these are PUBLIC values: anyone can see them in the page. Empty = feature off, site still works.
+GOATCOUNTER_CODE = ""    # visit counter: the CODE in https://CODE.goatcounter.com
+FEEDBACK_ENDPOINT = ""   # feedback card: your Apps Script web app address, ending in /exec
+# The old Google Form. Used as a plain link until FEEDBACK_ENDPOINT is filled in.
 FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfrLudZspE5yAcfyvwP4qRg9WOJEkrfI7ElWqDBM3tVmmLiDg/viewform"
+
+# The three taps on the feedback card. apps-script/feedback.gs.txt only accepts these exact
+# answers, and a test checks the two lists match.
+FEEDBACK_QUESTIONS = [
+    {"id": "would_do", "ask": "Would you actually do one of these?", "options": ["Yes", "Maybe", "No"]},
+    {"id": "missing", "ask": "What was missing?", "options": [
+        "Not enough options for my city", "Not my kind of plans", "Felt outdated or wrong", "Too generic", "Other"]},
+    {"id": "again", "ask": "Open it again next weekend?", "options": ["Definitely", "Probably", "Not sure", "No"]},
+]
 
 SITE_TITLE = "Suggester"
 TIMEZONE_OFFSET = "+05:30"  # IST
@@ -16,7 +27,6 @@ EVENT_MAX_AGE_DAYS = 10
 CITIES = {
     "gurugram": {
         "name": "Gurugram",
-        "emoji": "🏙️",
         # Only URLs we've confirmed load. District's city-specific pages 404,
         # and BookMyShow blocks automated checks, so we use District's movies page.
         "showtimes_url": "https://www.district.in/movies/",
@@ -24,13 +34,11 @@ CITIES = {
     },
     "bengaluru": {
         "name": "Bengaluru",
-        "emoji": "🌳",
         "showtimes_url": "https://www.district.in/movies/",
         "showtimes_label": "Check showtimes on District",
     },
     "mumbai": {
         "name": "Mumbai",
-        "emoji": "🌊",
         "showtimes_url": "https://www.district.in/movies/",
         "showtimes_label": "Check showtimes on District",
     },
@@ -46,35 +54,57 @@ CATEGORIES = {
     "boardgame_cafe": "Board-game café",
     "anytime": "Anytime idea",
 }
-CATEGORY_EMOJI = {"movie": "🎬", "comedy": "🎤", "play": "🎭", "music": "🎶", "sports": "🏏", "boardgame_cafe": "🎲", "anytime": "🌤️"}
 EVENT_CATEGORIES = {"comedy", "play", "music", "sports"}
 
-# The "something in mind?" step. Each choice maps to categories.
+# What each activity on screen 3 searches for. "outdoors" is our list of places to wander.
 INTENTS = [
-    {"id": "movie", "emoji": "🎬", "label": "A movie", "categories": ["movie"]},
-    {"id": "stage", "emoji": "🎤", "label": "Comedy or a play", "categories": ["comedy", "play"]},
-    {"id": "music", "emoji": "🎶", "label": "Live music", "categories": ["music"]},
-    {"id": "sports", "emoji": "🏏", "label": "Sports", "categories": ["sports"]},
-    {"id": "boardgame_cafe", "emoji": "🎲", "label": "Board-game café", "categories": ["boardgame_cafe"]},
-    {"id": "surprise", "emoji": "🎁", "label": "Surprise me",
-     "categories": ["movie", "comedy", "play", "music", "sports", "boardgame_cafe", "anytime"]},
+    {"id": "movie", "categories": ["movie"]},
+    {"id": "stage", "categories": ["comedy", "play"]},
+    {"id": "music", "categories": ["music"]},
+    {"id": "boardgame_cafe", "categories": ["boardgame_cafe"]},
+    {"id": "outdoors", "categories": ["anytime"]},
+    {"id": "sports", "categories": ["sports"]},   # not offered yet: no sports listings
+    {"id": "surprise", "categories": ["movie", "comedy", "play", "music", "sports", "boardgame_cafe", "anytime"]},
+]
+# The cards people choose from. "art" is a scene in static/scenes.js.
+ACTIVITIES = [
+    {"id": "movie", "art": "movie", "name": "Movie", "why": "Big screen, bigger popcorn."},
+    {"id": "stage", "art": "standup", "name": "Stand-up or a play", "why": "Good jokes, good stories, great seats."},
+    {"id": "music", "art": "gig", "name": "Live music", "why": "Loud, live and worth the late night."},
+    {"id": "boardgame_cafe", "art": "games", "name": "Board games", "why": "Dice, snacks and a little drama."},
+    {"id": "outdoors", "art": "walk", "name": "Out and about", "why": "Fresh air, nice views, no big plan."},
+    {"id": "surprise", "art": "surprise", "name": "Surprise me", "why": ""},
 ]
 
-# Accent colours are used as backgrounds behind dark ink text (--ink in static/style.css).
-# tests/test_contrast.py checks they pass WCAG AA (4.5:1).
+# Each mood: "line" is on the card front, "good_for" on the back, "best" is the activity Pip
+# recommends and "why" his pitch. "mix" is what Surprise me draws from; its order is also
+# Pip's next-best choice when a city has none of the best one.
+# a/b/c are the gradient (light to dark). tests/test_contrast.py checks text on them is readable.
 MOODS = [
-    {"id": "touch_grass", "emoji": "🌿", "name": "Touch grass",
-     "line": "Get out, move a bit.", "weekend": "touch-grass", "accent": "#8fd694", "accent2": "#e6ee7a"},
-    {"id": "main_character", "emoji": "✨", "name": "Main character energy",
-     "line": "Go big. Brag later.", "weekend": "main-character", "accent": "#ffb05c", "accent2": "#ff93a8"},
-    {"id": "lowkey_lazy", "emoji": "🛋️", "name": "Lowkey lazy",
-     "line": "Zero effort. Comfy.", "weekend": "lowkey lazy", "accent": "#b3bdff", "accent2": "#e5bdff"},
-    {"id": "squad", "emoji": "🍕", "name": "Squad assembled",
-     "line": "Fun for the gang.", "weekend": "squad", "accent": "#ffdb5c", "accent2": "#ffa866"},
-    {"id": "date_mode", "emoji": "💘", "name": "Date mode",
-     "line": "Plans made for two.", "weekend": "date-mode", "accent": "#ff9ac4", "accent2": "#ffb9a3"},
-    {"id": "empty_head", "emoji": "🫠", "name": "No thoughts head empty",
-     "line": "Switch off. Enjoy.", "weekend": "no-thoughts", "accent": "#8fd9ee", "accent2": "#a9f0cf"},
+    {"id": "empty_head", "art": "fried", "back": "movie", "name": "Brain: fried", "line": "Zero effort, please.",
+     "good_for": "A light film, a few easy laughs", "weekend": "brain-off", "best": "movie",
+     "why": "Sit back, switch off, let the screen do the work.", "mix": ["movie", "stage", "outdoors"],
+     "a": "#eaf1f4", "b": "#b9cfdb", "c": "#8ea9c3"},
+    {"id": "lowkey_lazy", "art": "cozy", "back": "home", "name": "Cozy mode", "line": "Blanket. Snacks. Bliss.",
+     "good_for": "Slow cafés, a good film, staying warm", "weekend": "cozy", "best": "movie",
+     "why": "Good film, comfy seat, phone on silent.", "mix": ["movie", "boardgame_cafe", "outdoors"],
+     "a": "#f3e9f5", "b": "#cfbfe0", "c": "#a594c5"},
+    {"id": "touch_grass", "art": "grass", "back": "walk", "name": "Touch grass", "line": "Need air. And a tree.",
+     "good_for": "Parks, long walks, open skies", "weekend": "fresh-air", "best": "outdoors",
+     "why": "Trees, fresh air and zero notifications.", "mix": ["outdoors", "boardgame_cafe", "music"],
+     "a": "#f3f1d8", "b": "#bdd2ab", "c": "#83ab93"},
+    {"id": "squad", "art": "squad", "back": "games", "name": "Squad up", "line": "People over plans.",
+     "good_for": "Board games, comedy nights", "weekend": "squad", "best": "boardgame_cafe",
+     "why": "One table, big laughs, mild betrayal.", "mix": ["boardgame_cafe", "stage", "music"],
+     "a": "#fdefd2", "b": "#f2cb93", "c": "#d99d68"},
+    {"id": "main_character", "art": "main", "back": "gig", "name": "Main character", "line": "The city's your film set.",
+     "good_for": "Live gigs, big nights out", "weekend": "main-character", "best": "music",
+     "why": "Lights, music, and you in the middle of it.", "mix": ["music", "stage", "outdoors"],
+     "a": "#fbe3d0", "b": "#e8a58d", "c": "#b96f8b"},
+    {"id": "date_mode", "art": "date", "back": "dinner", "name": "Date mode", "line": "Just us two. No chaos.",
+     "good_for": "A play, a gig, a long dinner", "weekend": "date", "best": "stage",
+     "why": "Laugh together first. Dinner after.", "mix": ["stage", "outdoors", "music"],
+     "a": "#f9dcd6", "b": "#cf8fa3", "c": "#70517b"},
 ]
 MOOD_IDS = [m["id"] for m in MOODS]
 WHO_TAGS = ["solo", "two", "group"]
@@ -105,11 +135,11 @@ SCORING = {
 # Shown when the site can't load its data (offline) or nothing is verified.
 # Deliberately generic: no venues, prices or times, so nothing can be wrong.
 EVERGREEN_IDEAS = [
-    {"emoji": "🍳", "title": "Cook something new", "line": "Pick a recipe with what's already in the kitchen."},
-    {"emoji": "🚶", "title": "Walk with no destination", "line": "Head to the nearest park or market and wander."},
-    {"emoji": "📞", "title": "Call someone you miss", "line": "The friend you keep meaning to catch up with."},
-    {"emoji": "🃏", "title": "Cards or board games at home", "line": "Invite two people over; snacks optional, chaos guaranteed."},
-    {"emoji": "🎞️", "title": "Rewatch a comfort film", "line": "No decisions required."},
+    {"title": "Cook something new", "line": "Pick a recipe with what's already in the kitchen."},
+    {"title": "Walk with no destination", "line": "Head to the nearest park or market and wander."},
+    {"title": "Call someone you miss", "line": "The friend you keep meaning to catch up with."},
+    {"title": "Cards or board games at home", "line": "Invite two people over; snacks optional, chaos guaranteed."},
+    {"title": "Rewatch a comfort film", "line": "No decisions required."},
 ]
 
 # Movie genre (TMDB name) -> moods it suits.

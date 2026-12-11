@@ -1,175 +1,122 @@
 {% extends "base.html" %}
 
-{% block theme_color %}#b79af0{% endblock %}
-{% block body_attr %} data-scene="welcome"{% endblock %}
+{% block theme_color %}#d8d5d2{% endblock %}
+{% block body_attr %} data-stage="office" data-mood=""{% endblock %}
 
 {% block header_extra %}
 <div class="top-tools">
-<button type="button" class="skip-intro" id="skip-intro">Skip intro</button>
-<button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
-  <svg class="sound-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path class="if-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="if-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr-only">Sound</span><span class="if-off" aria-hidden="true">Off</span><span class="if-on" aria-hidden="true">On</span>
-</button>
+  <button type="button" class="skip-intro" id="skip-intro">Skip intro</button>
+  <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="if-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="if-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr-only">Sound</span><span class="if-off" aria-hidden="true">Off</span><span class="if-on" aria-hidden="true">On</span>
+  </button>
 </div>
 {% endblock %}
 
 {% block main %}
 <noscript>
   <div class="panel">
-    <h1>Suggester needs JavaScript</h1>
+    <h1>{{ title }} needs JavaScript</h1>
     <p>This little site picks plans for you in your browser, which needs JavaScript switched on. Turn it on and reload, or try one of these:</p>
-    <ul class="evergreen">
-      {% for idea in evergreen %}<li><span aria-hidden="true">{{ idea.emoji }}</span> <strong>{{ idea.title }}</strong> {{ idea.line }}</li>{% endfor %}
-    </ul>
+    {{ ideas_at_home() }}
   </div>
 </noscript>
+<div id="defs"></div>
 
-<!-- Scene 1: welcome -->
-<section class="welcome" id="welcome" aria-labelledby="welcome-title">
-  <div class="welcome-words">
-    <p class="welcome-sub" id="welcome-sub"></p>
-    <h1 id="welcome-title">Long week? Same. <span>Let's find you something worth leaving the house for.</span></h1>
-    <button type="button" class="btn big" id="lets-go">Let's go</button>
+<!-- Stages 0 to 2: the office, the hammer, the burst (office.js, office.css) -->
+<section class="office" id="office" data-taps="0" aria-labelledby="office-line">
+  <div class="office-words">
+    <h1 id="office-line">You look like you need a weekend.</h1>
+    <p id="office-note">Can't break the real one. This one's free.</p>
   </div>
-  <svg class="skyline" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <circle class="sun" cx="600" cy="140" r="84"/>
-    <path class="sky-back" d="M40 240v-142q0-8 8-8h74q8 0 8 8v142zM140 240v-152q0-8 8-8h64q8 0 8 8v152zM236 240v-126q0-8 8-8h54q8 0 8 8v126zM320 240v-164q0-8 8-8h54q8 0 8 8v164zM404 240v-112q0-8 8-8h44q8 0 8 8v112zM478 240v-158q0-8 8-8h44q8 0 8 8v158zM676 240v-152q0-8 8-8h44q8 0 8 8v152zM752 240v-114q0-8 8-8h48q8 0 8 8v114zM836 240v-162q0-8 8-8h68q8 0 8 8v162zM940 240v-128q0-8 8-8h44q8 0 8 8v128zM1030 240v-160q0-8 8-8h54q8 0 8 8v160zM1110 240v-134q0-8 8-8h74q8 0 8 8v134z"/>
-    <path class="sky-front" d="M0 240v-88q0-8 8-8h62q8 0 8 8v88zM78 240v-124q0-8 8-8h76q8 0 8 8v124zM170 240v-96q0-8 8-8h88q8 0 8 8v96zM274 240v-142q0-8 8-8h58q8 0 8 8v142zM348 240v-104q0-8 8-8h70q8 0 8 8v104zM434 240v-134q0-8 8-8h54q8 0 8 8v134zM504 240v-76q0-8 8-8h48q8 0 8 8v76zM568 240v-56q0-8 8-8h66q8 0 8 8v56zM650 240v-84q0-8 8-8h46q8 0 8 8v84zM712 240v-128q0-8 8-8h62q8 0 8 8v128zM790 240v-96q0-8 8-8h80q8 0 8 8v96zM886 240v-140q0-8 8-8h64q8 0 8 8v140zM966 240v-100q0-8 8-8h84q8 0 8 8v100zM1066 240v-126q0-8 8-8h50q8 0 8 8v126zM1132 240v-90q0-8 8-8h52q8 0 8 8v90zM296 90v-8h-4v-18h34v18h-4v8zM744 104V82h4v22zM466 98V74h4v24zM916 92v-8h-4v-18h32v18h-4v8zM1096 106V84h4v22z"/>
-    <path class="sky-windows" d="M20 160h7v9h-7zM36 160h7v9h-7zM20 180h7v9h-7zM36 180h7v9h-7zM52 180h7v9h-7zM20 200h7v9h-7zM36 200h7v9h-7zM52 200h7v9h-7zM96 124h7v9h-7zM112 124h7v9h-7zM128 124h7v9h-7zM144 124h7v9h-7zM112 144h7v9h-7zM128 144h7v9h-7zM112 164h7v9h-7zM128 164h7v9h-7zM96 184h7v9h-7zM128 184h7v9h-7zM144 184h7v9h-7zM96 204h7v9h-7zM112 204h7v9h-7zM144 204h7v9h-7zM218 152h7v9h-7zM234 152h7v9h-7zM250 152h7v9h-7zM186 172h7v9h-7zM202 172h7v9h-7zM234 172h7v9h-7zM250 172h7v9h-7zM202 192h7v9h-7zM218 192h7v9h-7zM292 106h7v9h-7zM308 106h7v9h-7zM324 106h7v9h-7zM324 126h7v9h-7zM308 146h7v9h-7zM324 146h7v9h-7zM308 166h7v9h-7zM324 166h7v9h-7zM292 186h7v9h-7zM292 206h7v9h-7zM324 206h7v9h-7zM396 144h7v9h-7zM412 144h7v9h-7zM396 164h7v9h-7zM364 184h7v9h-7zM380 204h7v9h-7zM396 204h7v9h-7zM450 114h7v9h-7zM466 114h7v9h-7zM482 114h7v9h-7zM450 134h7v9h-7zM466 134h7v9h-7zM450 154h7v9h-7zM466 154h7v9h-7zM482 154h7v9h-7zM466 174h7v9h-7zM482 174h7v9h-7zM450 194h7v9h-7zM540 172h7v9h-7zM524 192h7v9h-7zM540 192h7v9h-7zM622 192h7v9h-7zM670 164h7v9h-7zM686 164h7v9h-7zM670 184h7v9h-7zM686 184h7v9h-7zM686 204h7v9h-7zM732 120h7v9h-7zM748 120h7v9h-7zM764 120h7v9h-7zM732 140h7v9h-7zM732 160h7v9h-7zM732 180h7v9h-7zM764 200h7v9h-7zM810 152h7v9h-7zM826 152h7v9h-7zM858 152h7v9h-7zM810 172h7v9h-7zM826 172h7v9h-7zM842 172h7v9h-7zM858 172h7v9h-7zM810 192h7v9h-7zM826 192h7v9h-7zM842 192h7v9h-7zM858 192h7v9h-7zM906 108h7v9h-7zM922 108h7v9h-7zM922 128h7v9h-7zM938 128h7v9h-7zM906 148h7v9h-7zM922 148h7v9h-7zM938 148h7v9h-7zM938 168h7v9h-7zM906 188h7v9h-7zM922 188h7v9h-7zM938 188h7v9h-7zM906 208h7v9h-7zM922 208h7v9h-7zM988 148h7v9h-7zM1004 148h7v9h-7zM1036 148h7v9h-7zM988 168h7v9h-7zM1004 168h7v9h-7zM1020 168h7v9h-7zM1036 168h7v9h-7zM1036 188h7v9h-7zM988 208h7v9h-7zM1004 208h7v9h-7zM1036 208h7v9h-7zM1104 122h7v9h-7zM1088 142h7v9h-7zM1104 202h7v9h-7zM1154 158h7v9h-7zM1170 158h7v9h-7zM1154 178h7v9h-7zM1170 178h7v9h-7zM1154 198h7v9h-7zM1170 198h7v9h-7z"/>
-    <path class="sky-wire" d="M468 76Q607 180 746 84M311 66Q390 127 468 76M746 84Q837 136 928 68"/>
-    <circle class="bulb-1" cx="491" cy="97" r="4.5"/><circle class="bulb-2" cx="514" cy="110" r="4.5"/><circle class="bulb-0" cx="538" cy="120" r="4.5"/><circle class="bulb-1" cx="561" cy="128" r="4.5"/><circle class="bulb-2" cx="584" cy="133" r="4.5"/><circle class="bulb-0" cx="607" cy="135" r="4.5"/><circle class="bulb-1" cx="630" cy="134" r="4.5"/><circle class="bulb-2" cx="653" cy="131" r="4.5"/><circle class="bulb-0" cx="676" cy="124" r="4.5"/><circle class="bulb-1" cx="700" cy="115" r="4.5"/><circle class="bulb-2" cx="723" cy="104" r="4.5"/><circle class="bulb-2" cx="333" cy="86" r="4.5"/><circle class="bulb-0" cx="356" cy="97" r="4.5"/><circle class="bulb-1" cx="378" cy="103" r="4.5"/><circle class="bulb-2" cx="401" cy="104" r="4.5"/><circle class="bulb-0" cx="423" cy="101" r="4.5"/><circle class="bulb-1" cx="446" cy="93" r="4.5"/><circle class="bulb-0" cx="769" cy="100" r="4.5"/><circle class="bulb-1" cx="792" cy="108" r="4.5"/><circle class="bulb-2" cx="814" cy="111" r="4.5"/><circle class="bulb-0" cx="837" cy="111" r="4.5"/><circle class="bulb-1" cx="860" cy="107" r="4.5"/><circle class="bulb-2" cx="882" cy="100" r="4.5"/><circle class="bulb-0" cx="905" cy="88" r="4.5"/>
-  </svg>
+  <div class="room">
+    <div class="o-stage">
+      <div class="o-layer" id="office-back"></div>
+      <button type="button" class="laptop" id="laptop" aria-label="Break the laptop" aria-describedby="office-note">
+        <span class="screen" id="screen">
+          <span class="screen-light"></span>
+          <svg class="inbox" viewBox="0 0 368 228" aria-hidden="true" focusable="false">
+            <path d="M0 0h368v228H0z" fill="#f6f2ea"/><path d="M0 0h368v34H0z" fill="#5f7392"/><path d="M0 34h84v194H0z" fill="#dfe4ea"/>
+            <circle cx="18" cy="17" r="5" fill="#f3b3a6"/><circle cx="34" cy="17" r="5" fill="#ffe08a"/><circle cx="50" cy="17" r="5" fill="#a9cbb0"/>
+            <text x="100" y="23">Inbox</text><path d="M318 9h38q8 0 8 8t-8 8h-38q-8 0-8-8t8-8z" fill="#c4606a"/><text class="count" x="337" y="22">999+</text>
+            <path d="M14 54h54M14 74h44M14 94h50M14 114h36M14 134h48" stroke="#a3b0c2" stroke-width="7" stroke-linecap="round"/>
+            <path d="M84 68h284M84 102h284M84 136h284M84 170h284M84 204h284" stroke="#e2dace" stroke-width="1.500"/>
+            <path d="M120 51h92M120 85h74M120 119h104M120 153h64M120 187h88M120 221h70" stroke="#5c5564" stroke-width="7" stroke-linecap="round"/>
+            <path d="M228 51h108M212 85h130M242 119h84M202 153h142M226 187h100M208 221h128" stroke="#c9c1ba" stroke-width="7" stroke-linecap="round"/>
+            <g fill="#c4606a"><circle cx="102" cy="51" r="5"/><circle cx="102" cy="85" r="5"/><circle cx="102" cy="153" r="5"/><circle cx="102" cy="187" r="5"/></g>
+          </svg>
+          <span class="leak"></span>
+          <svg class="cracks" viewBox="0 0 368 228" aria-hidden="true" focusable="false"><g class="crack-1"><path pathLength="1" d="M192 118L163 95L151 85"/><path pathLength="1" d="M192 118L214 95L228 83"/><path pathLength="1" d="M192 118L225 111L245 105"/><path pathLength="1" d="M192 118L200 138L208 149"/><path pathLength="1" d="M192 118L155 124L135 133"/></g><g class="crack-2"><path pathLength="1" d="M192 118L163 95L122 61L86 27L48 0"/><path pathLength="1" d="M192 118L191 94L177 52L181 32L172 0"/><path pathLength="1" d="M192 118L214 95L246 53L269 25L300 0"/><path pathLength="1" d="M192 118L225 111L276 96L330 90L368 82"/><path pathLength="1" d="M192 118L228 132L273 147L331 163L368 178"/><path pathLength="1" d="M192 118L200 138L220 178L232 203L250 228"/><path pathLength="1" d="M192 118L173 142L152 175L134 199L112 228"/><path pathLength="1" d="M192 118L155 124L96 145L42 154L0 168"/><path pathLength="1" d="M192 118L157 110L95 86L51 77L0 60"/><path pathLength="1" d="M122 61L177 52"/><path pathLength="1" d="M177 52L246 53"/><path pathLength="1" d="M276 96L273 147"/><path pathLength="1" d="M273 147L220 178"/><path pathLength="1" d="M152 175L96 145"/><path pathLength="1" d="M95 86L122 61"/></g></svg>
+          <span class="shards">{% for i in range(12) %}<span class="shard"></span>{% endfor %}</span>
+        </span>
+        <span class="tap-here"><span class="if-tap">Tap here to break it</span></span>
+      </button>
+      <div class="rays"></div>
+      <div class="o-layer front" id="office-front"></div>
+    </div>
+  </div>
+  <p class="sr-only" id="office-status" role="status"></p>
+</section>
+<div class="glow" id="glow" aria-hidden="true" hidden></div>
+
+<!-- Stages 3 and 4 share Pip and the heading on the left -->
+<section class="host" id="host" hidden>
+  <div class="words">
+    <h1 id="title" tabindex="-1">What's the mood?</h1>
+    <p class="sub" id="sub">Pip's dealing. Pick a card.</p>
+    <button type="button" class="btn ghost" id="again">Deal again</button>
+  </div>
+  <div id="host-pip"></div>
 </section>
 
-{% include "_desk.html" %}
+<ul class="cards" id="cards" aria-label="Moods" hidden></ul>
 
-<div id="app" hidden>
-  <!-- Scene 3: city and mood, all on one screen -->
-  <form class="vibe" id="step-vibe" autocomplete="off" novalidate hidden aria-labelledby="vibe-title">
-    <h1 id="vibe-title" tabindex="-1"><span id="vibe-opener">Stress: released.</span> Now, what's the vibe?</h1>
-
-    <fieldset class="cities" id="pick-city">
-      <legend>Where are you?</legend>
-      <div class="city-row">
-        {% for id, city in cities.items() %}
-        <input type="radio" name="city" id="city-{{ id }}" value="{{ id }}" class="sr-only">
-        <label for="city-{{ id }}">{{ city.name }}</label>
-        {% endfor %}
-      </div>
-    </fieldset>
-
-    <fieldset id="pick-mood">
-      <legend class="mood-legend">Pick a mood</legend>
-      <div class="moods">
-        {% for mood in moods %}
-        <div class="mood-cell">
-          <input type="radio" name="mood" id="mood-{{ mood.id }}" value="{{ mood.id }}" class="sr-only">
-          <label for="mood-{{ mood.id }}" class="mood" data-mood="{{ mood.id }}">
-            <span class="emoji" aria-hidden="true">{{ mood.emoji }}</span>
-            <span class="mood-name">{{ mood.name }}</span>
-            <span class="mood-line">{{ mood.line }}</span>
-          </label>
-        </div>
-        {% endfor %}
-      </div>
-    </fieldset>
-
-    <details class="specific" id="specific">
-      <summary>Got something specific in mind?</summary>
-      <fieldset>
-        <legend class="sr-only">What kind of plan?</legend>
-        <div class="specific-row">
-          {% for intent in intents %}
-          <input type="radio" name="intent" id="intent-{{ intent.id }}" value="{{ intent.id }}" class="sr-only"{% if intent.id == "surprise" %} checked{% endif %}>
-          <label for="intent-{{ intent.id }}"><span aria-hidden="true">{{ intent.emoji }}</span>&nbsp;{{ intent.label }}</label>
-          {% endfor %}
-        </div>
-      </fieldset>
-    </details>
-
-    <div class="vibe-go">
-      <button type="submit" class="btn big" id="find" aria-disabled="true">Find my weekend <small id="find-hint">Pick a city and a mood first</small></button>
+<section class="plans" id="plans" aria-label="Pick a plan" hidden>
+  <fieldset class="cities" id="pick-city"><legend id="legend">Where are you?</legend>
+    <div class="chips">
+      {% for id, city in cities.items() %}<input type="radio" name="city" id="city-{{ id }}" value="{{ id }}"><label for="city-{{ id }}">{{ city.name }}</label>
+      {% endfor %}
     </div>
-  </form>
-
-  <!-- Results -->
-  <section class="step" id="step-results" data-step="results" hidden aria-labelledby="results-title">
-    <h1 id="results-title" class="results-title" tabindex="-1">Your weekend</h1>
-    <p class="context" id="results-context"></p>
-
-    <div class="refine">
-      <fieldset class="seg">
-        <legend>Different mood?</legend>
-        <div class="seg-row">
-          {% for mood in moods %}
-          <input type="radio" name="remood" id="remood-{{ mood.id }}" value="{{ mood.id }}" class="sr-only">
-          <label for="remood-{{ mood.id }}"><span aria-hidden="true">{{ mood.emoji }}</span>&nbsp;{{ mood.name }}</label>
-          {% endfor %}
-        </div>
-      </fieldset>
-      <details class="specific tune" id="tune">
-      <summary>Fine-tune <span class="tune-now" id="tune-now"></span></summary>
-      <fieldset class="seg">
-        <legend>What kind of plan?</legend>
-        <div class="seg-row">
-          {% for intent in intents|reverse %}
-          <input type="radio" name="reintent" id="reintent-{{ intent.id }}" value="{{ intent.id }}" class="sr-only">
-          <label for="reintent-{{ intent.id }}"><span aria-hidden="true">{{ intent.emoji }}</span>&nbsp;{{ intent.label }}</label>
-          {% endfor %}
-        </div>
-      </fieldset>
-      <fieldset class="seg">
-        <legend>Who's coming?</legend>
-        <div class="seg-row">
-          {% for v, label in [("any", "Anyone"), ("solo", "Just me"), ("two", "Two of us"), ("group", "A group")] %}
-          <input type="radio" name="who" id="who-{{ v }}" value="{{ v }}" class="sr-only"{% if v == "any" %} checked{% endif %}>
-          <label for="who-{{ v }}">{{ label }}</label>
-          {% endfor %}
-        </div>
-      </fieldset>
-      <fieldset class="seg">
-        <legend>Which day?</legend>
-        <div class="seg-row">
-          {% for v, label in [("any", "Whole weekend"), ("sat", "Saturday"), ("sun", "Sunday")] %}
-          <input type="radio" name="day" id="day-{{ v }}" value="{{ v }}" class="sr-only"{% if v == "any" %} checked{% endif %}>
-          <label for="day-{{ v }}">{{ label }}</label>
-          {% endfor %}
-        </div>
-      </fieldset>
-      </details>
+  </fieldset>
+  <section class="best" id="best" aria-labelledby="best-name">
+    <div class="pic" id="best-pic"></div>
+    <div class="say">
+      <span class="label" id="best-label"></span>
+      <h2 id="best-name"></h2>
+      <p id="best-why"></p>
+      <button type="button" class="btn" id="go" aria-describedby="best-name best-why">Yes, let's do this</button>
     </div>
-
-    <p class="status" id="results-status" role="status" aria-live="polite"></p>
-    <ol class="cards" id="cards" aria-label="Suggestions"></ol>
-    <ul class="evergreen" id="results-evergreen" hidden>
-      {% for idea in evergreen %}<li><span aria-hidden="true">{{ idea.emoji }}</span> <strong>{{ idea.title }}</strong> {{ idea.line }}</li>{% endfor %}
-    </ul>
-
-    <div class="actions">
-      <button type="button" class="btn primary" id="reshuffle"><span aria-hidden="true">🔀</span> Reshuffle</button>
-      <button type="button" class="btn" id="change-mood">Change mood</button>
-    </div>
-    <p class="after"><button type="button" class="btn link" id="change-city">Change city</button></p>
-    <p class="feedback">
-      {% if feedback_url %}<a class="btn link" href="{{ feedback_url }}" target="_blank" rel="noopener">Tell us what you think <span aria-hidden="true">↗</span></a>
-      {% else %}<span class="muted">Feedback form coming soon. Tell Chaitanya directly for now!</span>{% endif %}
-    </p>
   </section>
-</div>
+  <h2 class="or" id="or">Not feeling it? Pick another</h2>
+  <div class="acts" id="acts" role="group" aria-labelledby="or"></div>
+</section>
 
-<div class="sparkles" id="sparkles" aria-hidden="true"></div>
-
-<!-- Loading / error states -->
-<div class="panel" id="loading" role="status" aria-live="polite" hidden>
-  <p><span class="spinner" aria-hidden="true"></span> Rounding up your weekend…</p>
-</div>
-<div class="panel" id="error" role="alert" hidden>
-  <h1 id="error-title">Well, that didn't load.</h1>
-  <p id="error-text">It's us, not you. Try again, or go with one of these. No internet needed.</p>
-  <button type="button" class="btn primary" id="retry">Try again</button>
-  <ul class="evergreen">
-    {% for idea in evergreen %}<li><span aria-hidden="true">{{ idea.emoji }}</span> <strong>{{ idea.title }}</strong> {{ idea.line }}</li>{% endfor %}
-  </ul>
-</div>
+<!-- Stage 4: the ideas -->
+<section class="ideas" id="ideas" aria-labelledby="ideas-title" hidden>
+  <div class="ideas-top">
+    <div>
+      <h1 id="ideas-title" tabindex="-1">Your weekend</h1>
+      <p class="sub" id="ideas-context"></p>
+    </div>
+    <div class="ideas-tools">
+      <button type="button" class="btn" id="reshuffle">Shuffle again</button>
+      <button type="button" class="btn ghost" id="change-plan">Change plan</button>
+      <button type="button" class="btn ghost" id="change-mood">Change mood</button>
+    </div>
+  </div>
+  <p class="status" id="ideas-status" role="status"></p>
+  <ol class="results" id="results" aria-label="Ideas"></ol>
+  <div class="state" id="state" hidden>
+    <div class="state-art" id="state-art"></div>
+    <div class="state-words">
+      <h2 id="state-title"></h2>
+      <p id="state-text"></p>
+      <button type="button" class="btn" id="retry" hidden>Try again</button>
+      <div id="state-ideas" hidden>{{ ideas_at_home() }}</div>
+    </div>
+  </div>
+</section>
 {% endblock %}
+
+{% block after %}<div class="stagecard" id="hero" role="group" tabindex="-1" hidden></div>{% endblock %}
 
 {% block scripts %}<script src="app.js" defer></script>{% endblock %}

@@ -1,12 +1,14 @@
 /* Sounds, made in code with the Web Audio API. No audio files.
-   The idea: a friendly old computer. Soft phone-dialling beeps and key clicks while you
-   tap, glassy chimes when it breaks, then a gentle power-down and a warm start-up chord.
-   Every tune here is original. Off until the visitor turns it on. */
+   Soft and low on purpose: thuds for the hammer, kalimba plucks for everything else.
+   Every note is from one five-note (pentatonic) scale, so any two sound fine together.
+   Off until the visitor turns it on; that choice is remembered on their own device. */
 var Sound = (function () {
   "use strict";
-  var ctx = null, on = false, out = null;
+  var LOUDEST = 0.15;                                   // overall volume: 1 would be full blast
+  var ctx = null, out = null, on = false, touched = false;
+  var D3 = 146.8, G3 = 196, A3 = 220, C4 = 261.6, D4 = 293.7, E4 = 329.6, G4 = 392, A4 = 440, C5 = 523.3, D5 = 587.3, E5 = 659.3;
 
-  /* volume shape: swell up over `rise` seconds, then fade away */
+  /* volume shape: swell up over `rise` seconds, then fade away, so nothing ever clicks */
   function shape(c, to, t, peak, rise, length) {
     var g = c.createGain();
     g.gain.setValueAtTime(0.0001, t);
@@ -21,49 +23,49 @@ var Sound = (function () {
     osc.type = o.type || "sine";
     osc.frequency.setValueAtTime(hz, t);
     if (o.slideTo) osc.frequency.exponentialRampToValueAtTime(o.slideTo, t + length);
-    osc.connect(shape(c, to, t, peak, o.rise || 0.008, length));
+    osc.connect(shape(c, to, t, peak, o.rise || 0.006, length));
     osc.start(t); osc.stop(t + length + 0.02);
   }
-  function hush(c, to, t, from, end, length, peak) {          // soft filtered noise
+  function hush(c, to, t, from, end, length, peak, rise) {          // soft filtered noise
     var buffer = c.createBuffer(1, Math.ceil(c.sampleRate * length), c.sampleRate), d = buffer.getChannelData(0);
     for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     var s = c.createBufferSource(), f = c.createBiquadFilter();
-    s.buffer = buffer; f.type = "bandpass"; f.Q.value = 0.9;
+    s.buffer = buffer; f.type = "lowpass"; f.Q.value = 0.4;
     f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(end, t + length);
-    s.connect(f); f.connect(shape(c, to, t, peak, Math.min(0.004 + length * 0.2, 0.12), length));
+    s.connect(f); f.connect(shape(c, to, t, peak, rise || 0.004, length));
     s.start(t);
   }
-  function key(c, to, t) { hush(c, to, t, 2600, 1800, 0.035, 0.5); tone(c, to, t, 320, 0.05, 0.12); }      // keyboard click
-  function dial(c, to, t, low, high) { tone(c, to, t, low, 0.13, 0.11, { rise: 0.015 }); tone(c, to, t, high, 0.13, 0.08, { rise: 0.015 }); }
-  function bell(c, to, t, hz, length, peak) { tone(c, to, t, hz, length, peak); tone(c, to, t, hz * 2, length * 0.6, peak * 0.3); }
-  function glass(c, to, t, count, spread) {
-    for (var i = 0; i < count; i++) bell(c, to, t + Math.random() * spread, [1568, 1760, 2093, 2349, 2637, 3136][i % 6], 0.25 + Math.random() * 0.25, 0.045);
+  function thud(c, to, t, peak) {
+    tone(c, to, t, 170, 0.2, peak, { slideTo: 62 });
+    tone(c, to, t, 250, 0.07, peak * 0.5, { slideTo: 130, type: "triangle" });
+    hush(c, to, t, 900, 220, 0.13, peak * 0.7);
+  }
+  function pluck(c, to, t, hz, peak) {                                // a wooden kalimba key
+    tone(c, to, t, hz, 0.55, peak);
+    tone(c, to, t, hz * 3, 0.07, peak * 0.1);
   }
 
   var sounds = {
-    blip: function (c, to, t) { key(c, to, t); bell(c, to, t + 0.01, 784, 0.16, 0.16); },
-    crack1: function (c, to, t) { key(c, to, t); glass(c, to, t, 3, 0.05); dial(c, to, t + 0.07, 697, 1209); },
-    crack2: function (c, to, t) {
-      key(c, to, t); key(c, to, t + 0.05); glass(c, to, t, 6, 0.16);
-      dial(c, to, t + 0.08, 770, 1336); dial(c, to, t + 0.22, 697, 1477); dial(c, to, t + 0.36, 852, 1336);
-    },
-    crack3: function (c, to, t) {
-      hush(c, to, t, 4200, 2400, 0.28, 0.4);
-      glass(c, to, t, 16, 0.5);
-      tone(c, to, t + 0.05, 880, 0.55, 0.14, { slideTo: 262, rise: 0.02 });               // powering down
-      [262, 392, 587, 659, 988].forEach(function (hz, i) {                                // and the good part starts up
-        tone(c, to, t + 0.55 + i * 0.07, hz, 1.5, 0.12, { rise: 0.06 });
-        tone(c, to, t + 0.55 + i * 0.07, hz * 1.003, 1.5, 0.05, { rise: 0.06, type: "triangle" });
-      });
-    },
-    whoosh: function (c, to, t) { hush(c, to, t, 500, 2200, 0.5, 0.35); },
-    win: function (c, to, t) { [587, 784, 988, 1175].forEach(function (hz, i) { bell(c, to, t + i * 0.1, hz, 0.6, 0.14); }); }
+    hit1: function (c, to, t) { thud(c, to, t, 0.75); hush(c, to, t + 0.03, 1500, 500, 0.09, 0.25); },
+    hit2: function (c, to, t) { thud(c, to, t, 0.9); [0.03, 0.09, 0.15].forEach(function (d) { hush(c, to, t + d, 1600, 500, 0.08, 0.3); }); },
+    hit3: function (c, to, t) { thud(c, to, t, 1); for (var i = 0; i < 7; i++) hush(c, to, t + 0.04 + i * 0.055, 1500 - i * 120, 350, 0.12, 0.4 - i * 0.045); },
+    burst: function (c, to, t) { [D4, G4, A4, C5, D5].forEach(function (hz, i) { pluck(c, to, t + 0.18 + i * 0.085, hz, 0.45); }); [D3, A3].forEach(function (hz) { tone(c, to, t + 0.18, hz, 1.2, 0.22, { rise: 0.2 }); }); },
+    whoosh: function (c, to, t) { hush(c, to, t, 350, 1300, 0.45, 0.35, 0.2); },
+    deal: function (c, to, t) { [G3, A3, C4, D4, E4, G4].forEach(function (hz, i) { hush(c, to, t + 0.2 + i * 0.26, 1300, 500, 0.09, 0.3, 0.02); pluck(c, to, t + 0.75 + i * 0.26, hz, 0.28); }); },
+    flip: function (c, to, t) { hush(c, to, t, 500, 1400, 0.22, 0.25, 0.1); pluck(c, to, t + 0.2, D4, 0.4); pluck(c, to, t + 0.3, A4, 0.32); },
+    pick: function (c, to, t) { pluck(c, to, t, G4, 0.4); },
+    shuffle: function (c, to, t) { [E4, D4, G4].forEach(function (hz, i) { hush(c, to, t + i * 0.08, 1300, 500, 0.08, 0.25, 0.02); pluck(c, to, t + 0.04 + i * 0.08, hz, 0.28); }); },
+    yes: function (c, to, t) { [C4, E4, G4, C5].forEach(function (hz, i) { pluck(c, to, t + i * 0.09, hz, 0.42); }); },
+    thanks: function (c, to, t) { [G4, C5, E5].forEach(function (hz, i) { pluck(c, to, t + i * 0.11, hz, 0.36); }); }
   };
 
-  /* Safari can leave sound "suspended" or "interrupted" (after switching tabs, a call, or
+  /* Browsers only allow sound after a tap or key press, so nothing is created before that.
+     Safari can also leave sound "suspended" or "interrupted" (after switching tabs, a call, or
      another app playing). Wake it first; if it won't wake, start a fresh one. */
   function play(name) {
-    if (!on || !ctx) return;
+    if (!on || !touched) return;
+    if (!ctx) open();
+    if (!ctx) return;
     if (ctx.state === "running") { start(name); return; }
     var asked = Date.now(), done = false;
     function ready() {
@@ -91,17 +93,27 @@ var Sound = (function () {
   /* a low-pass filter keeps everything round and gentle; the compressor stops loud overlaps */
   function chain(c) {
     var soft = c.createBiquadFilter(), limit = c.createDynamicsCompressor(), volume = c.createGain();
-    soft.type = "lowpass"; soft.frequency.value = 5200; volume.gain.value = 0.9;
+    soft.type = "lowpass"; soft.frequency.value = 2600; volume.gain.value = LOUDEST;
     soft.connect(limit); limit.connect(volume); volume.connect(c.destination);
     return soft;
   }
-  function toggle() {
-    on = !on;
-    if (on && !ctx) open();
-    play("win");
-    return on;
+
+  function touch() { touched = true; }
+  if (typeof document !== "undefined") ["pointerdown", "keydown", "click"].forEach(function (e) { document.addEventListener(e, touch, true); });
+
+  /* the on/off button. Private browsing can refuse storage, hence the try/catch */
+  function button(b) {
+    function show() { b.setAttribute("aria-pressed", String(on)); }
+    if (!(window.AudioContext || window.webkitAudioContext)) return;
+    try { on = localStorage.getItem("suggester-sound") === "on"; } catch (e) { on = false; }
+    show(); b.hidden = false;
+    b.addEventListener("click", function () {
+      on = !on; show();
+      try { localStorage.setItem("suggester-sound", on ? "on" : "off"); } catch (e) { /* fine, just not remembered */ }
+      play("yes");
+    });
   }
-  return { play: play, toggle: toggle, sounds: sounds, chain: chain };
+  return { play: play, button: button, sounds: sounds, chain: chain };
 })();
 
 /* A tiny buzz under the thumb, on phones that can (Android; iPhones don't offer it to websites). */
