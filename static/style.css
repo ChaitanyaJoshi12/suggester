@@ -166,6 +166,11 @@ input:checked + .tile { border-color: var(--ink); box-shadow: 0 0 0 2px var(--in
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
   border: 2px solid var(--line); border-radius: 99px; background: var(--card); cursor: pointer; font-weight: 600; font-size: .95rem;
 }
+/* moods: one swipeable row, so the suggestions stay near the top */
+.moods .seg-row { flex-wrap: nowrap; overflow-x: auto; position: relative; margin: 0 -16px; padding: 6px 16px 10px; scrollbar-width: none; }
+.moods .seg-row::-webkit-scrollbar { display: none; }
+.moods label { flex: none; }
+@media (min-width: 720px) { .moods .seg-row { flex-wrap: wrap; } }
 .seg-row input:checked + label { background: var(--accent); border-color: var(--ink); }
 
 .status { font-weight: 600; margin: 8px 0 12px; }

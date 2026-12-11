@@ -162,3 +162,12 @@ What each step taught me: commands, concepts and why they matter.
 - **A real button.** The laptop is a `<button>`, so Enter, Space and screen readers work without extra code.
 - **Reduced motion is its own design.** No shaking, shards or flying paper. The cracks just appear and the light fades in.
 - **Freeze the action.** I paused the smash partway and took a screenshot. That showed light washing over the words, which is too quick to notice at full speed.
+
+### Redesign 2b — Changes after my first look
+
+- **Less text, more picture.** I asked for fewer words, so the jokes on the notes and emails became scribbles and bars. The scene says "too much work" without anyone reading it.
+- **Light and shadow make things look real.** Each object now has a light side and a dark side (an SVG gradient) and a soft shadow underneath. The keys get wider towards you, which gives depth.
+- **Pacing.** The wait after the smash went from 1.3 seconds to about half a second. A pause that feels nice once gets slow the second time.
+- **Change your mind in place.** The results page has a mood switcher, so nobody has to start again to try another mood.
+- **Sound from maths.** The Web Audio API makes sounds from waves: a square wave is the classic old video-game bleep, and filtered random noise sounds like glass. The old sound files are gone.
+- **Measure what you can't hear.** A check of each sound's loudness showed two were nearly silent.

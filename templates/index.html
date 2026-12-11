@@ -101,6 +101,15 @@
     <p class="context" id="results-context"></p>
 
     <div class="refine">
+      <fieldset class="seg moods">
+        <legend>Change the mood</legend>
+        <div class="seg-row">
+          {% for mood in moods %}
+          <input type="radio" name="remood" id="remood-{{ mood.id }}" value="{{ mood.id }}" class="sr-only">
+          <label for="remood-{{ mood.id }}"><span aria-hidden="true">{{ mood.emoji }}</span>&nbsp;{{ mood.name }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
       <fieldset class="seg">
         <legend>Who's coming?</legend>
         <div class="seg-row">

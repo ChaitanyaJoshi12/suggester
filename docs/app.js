@@ -126,11 +126,100 @@ var Picker = (function () {
   return { pick: pick, rngFromSeed: rngFromSeed, weekendWindow: weekendWindow, dayWindow: dayWindow };
 })();
 
-/* Scene 2: break the laptop in three taps. Looks live in desk.css; this only counts taps
-   and moves the story along. Desk(onTap, onDone) returns { start, stop }. */
-function Desk(onTap, onDone) {
+/* Sounds, made in code with the Web Audio API. No audio files.
+   The idea: crunchy glass mixed with cheerful old-school video-game bleeps.
+   Every tune here is original. Off until the visitor turns it on. */
+var Sound = (function () {
   "use strict";
-  var LINES = ["Ugh. This again.", "Ooh, that felt good.", "Again. You've earned it.", "YES. Look at that."];
+  var ctx = null, on = false, out = null;
+
+  function envelope(c, to, t, peak, length) {
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    g.connect(to);
+    return g;
+  }
+  function tone(c, to, t, type, from, end, length, peak) {
+    var o = c.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(from, t);
+    if (end !== from) o.frequency.exponentialRampToValueAtTime(end, t + length);
+    o.connect(envelope(c, to, t, peak, length));
+    o.start(t); o.stop(t + length + 0.02);
+  }
+  function noise(c, to, t, filter, from, end, length, peak) {
+    var buffer = c.createBuffer(1, Math.ceil(c.sampleRate * length), c.sampleRate), d = buffer.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    var s = c.createBufferSource(), f = c.createBiquadFilter();
+    s.buffer = buffer;
+    f.type = filter; f.Q.value = 0.8;
+    f.frequency.setValueAtTime(from, t);
+    f.frequency.exponentialRampToValueAtTime(end, t + length);
+    s.connect(f); f.connect(envelope(c, to, t, peak, length));
+    s.start(t);
+  }
+  /* a run of retro bleeps: notes in Hz, one every `gap` seconds */
+  function bleeps(c, to, t, notes, gap, peak) {
+    notes.forEach(function (hz, i) {
+      var last = i === notes.length - 1;
+      tone(c, to, t + i * gap, "square", hz, hz, last ? 0.34 : gap * 1.3, peak);
+      if (last) tone(c, to, t + i * gap, "triangle", hz / 2, hz / 2, 0.4, peak * 1.6);
+    });
+  }
+  function crack(c, to, t, size) {
+    for (var i = 0; i < 2 + size * 2; i++) noise(c, to, t + i * 0.028 + Math.random() * 0.015, "highpass", 2400, 1500, 0.05 + size * 0.02, 0.35);
+    tone(c, to, t, "sine", 170, 60, 0.12, 0.6);
+  }
+
+  var sounds = {
+    blip: function (c, to, t) { tone(c, to, t, "square", 520, 780, 0.1, 0.3); },
+    crack1: function (c, to, t) { crack(c, to, t, 1); tone(c, to, t + 0.08, "square", 392, 392, 0.09, 0.1); },
+    crack2: function (c, to, t) { crack(c, to, t, 2); bleeps(c, to, t + 0.1, [392, 523], 0.08, 0.1); },
+    crack3: function (c, to, t) {
+      tone(c, to, t, "sine", 190, 42, 0.3, 0.8);
+      noise(c, to, t, "highpass", 1400, 3200, 0.4, 0.5);
+      for (var i = 0; i < 14; i++) {              // glass tinkling down
+        var hz = 2200 + Math.random() * 3800;
+        tone(c, to, t + 0.05 + Math.random() * 0.45, "sine", hz, hz * 0.97, 0.12 + Math.random() * 0.2, 0.07);
+      }
+      bleeps(c, to, t + 0.16, [523, 659, 784, 1047, 1319], 0.07, 0.11);     // level up!
+    },
+    whoosh: function (c, to, t) { noise(c, to, t, "bandpass", 300, 2600, 0.5, 1.6); },
+    win: function (c, to, t) { bleeps(c, to, t, [784, 659, 784, 1047], 0.09, 0.1); }
+  };
+
+  function play(name) {
+    if (!on || !ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    sounds[name](ctx, out, ctx.currentTime + 0.01);
+  }
+  /* a soft low-pass takes the harsh edge off the bleeps; the compressor stops loud overlaps */
+  function chain(c) {
+    var soft = c.createBiquadFilter(), limit = c.createDynamicsCompressor(), volume = c.createGain();
+    soft.type = "lowpass"; soft.frequency.value = 7000; volume.gain.value = 0.95;
+    soft.connect(limit); limit.connect(volume); volume.connect(c.destination);
+    return soft;
+  }
+  function toggle() {
+    on = !on;
+    if (on && !ctx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) { ctx = new Ctx(); out = chain(ctx); }
+    }
+    play("win");
+    return on;
+  }
+  return { play: play, toggle: toggle, sounds: sounds, chain: chain };
+})();
+
+/* Scene 2: break the laptop in three taps. Looks live in desk.css; this only counts taps
+   and moves the story along. Desk(play, onDone) returns { start, stop }. */
+function Desk(play, onDone) {
+  "use strict";
+  var LINES = ["Tap to break it", "Ooh, that felt good.", "Again. You've earned it.", "YES. Look at that."];
+  var HOLD = 550;                        // ms between the smash and moving on
   var $ = function (id) { return document.getElementById(id); };
   var desk = $("desk"), laptop = $("laptop"), line = $("desk-line"), status = $("desk-status"), glow = $("glow");
   var taps = 0, timer = null, growing = null;
@@ -151,8 +240,8 @@ function Desk(onTap, onDone) {
     void line.offsetWidth;               // restarts the little text bump
     line.classList.add("swap");
     status.textContent = LINES[taps] + " " + (taps < 3 ? taps + " of 3 taps." : "The laptop is in pieces.");
-    onTap(taps);
-    if (taps === 3) timer = setTimeout(grow, 1300);   // a moment to enjoy the mess
+    play("crack" + taps);
+    if (taps === 3) timer = setTimeout(grow, HOLD);
   }
 
   /* The glowing screen expands until it is the whole page. */
@@ -161,12 +250,13 @@ function Desk(onTap, onDone) {
     var from = "inset(" + [r.top, innerWidth - r.right, innerHeight - r.bottom, r.left]
       .map(function (n) { return Math.max(0, Math.round(n)) + "px"; }).join(" ") + " round 8px)";
     glow.hidden = false;
+    play("whoosh");
     growing = calm()
       ? glow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150 })
-      : glow.animate([{ clipPath: from }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 550, easing: "cubic-bezier(.6, 0, .3, 1)" });
+      : glow.animate([{ clipPath: from }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 450, easing: "cubic-bezier(.6, 0, .3, 1)" });
     growing.onfinish = function () {
       onDone();
-      growing = glow.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm() ? 150 : 350 });
+      growing = glow.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm() ? 150 : 250 });
       growing.onfinish = function () { glow.hidden = true; };
     };
   }
@@ -199,25 +289,12 @@ function Desk(onTap, onDone) {
     return a[0] || 1;
   }
 
-  /* ---------- sound: off by default, only after a tap ---------- */
-  var sound = { on: false, clips: null };
+  /* ---------- sound: off by default (see sound.js) ---------- */
+  var play = Sound.play;
   function initSound() {
     var btn = $("#sound-toggle");
     btn.hidden = false;
-    btn.addEventListener("click", function () {
-      sound.on = !sound.on;
-      if (sound.on && !sound.clips) {
-        sound.clips = { pop: new Audio("sounds/pop.wav"), tada: new Audio("sounds/tada.wav") };
-        sound.clips.pop.volume = 0.5; sound.clips.tada.volume = 0.5;
-      }
-      btn.setAttribute("aria-pressed", String(sound.on));
-      play("pop");
-    });
-  }
-  function play(name) {
-    if (!sound.on || !sound.clips) return;
-    var clip = sound.clips[name];
-    try { clip.currentTime = 0; var p = clip.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ }
+    btn.addEventListener("click", function () { btn.setAttribute("aria-pressed", String(Sound.toggle())); });
   }
 
   /* ---------- loading data ---------- */
@@ -242,7 +319,7 @@ function Desk(onTap, onDone) {
     $("#welcome").hidden = true;
     window.scrollTo(0, 0);
   }
-  var desk = Desk(function () { play("pop"); }, leaveDesk);
+  var desk = Desk(play, leaveDesk);
 
   function toDesk() { setScene("desk", "#d8d3ca"); desk.start(); }
 
@@ -258,7 +335,7 @@ function Desk(onTap, onDone) {
     var day = new Date(Date.now() + 5.5 * 3600 * 1000).getUTCDay();   // day of the week in India
     var weekend = day === 5 || day === 6 || day === 0;
     $("#welcome-sub").textContent = weekend ? "It's the weekend. Let's not waste it." : "Planning ahead? Respect.";
-    $("#lets-go").addEventListener("click", function () { play("pop"); toDesk(); });
+    $("#lets-go").addEventListener("click", function () { play("blip"); toDesk(); });
     $("#skip-intro").addEventListener("click", skipIntro);
   }
 
@@ -288,19 +365,24 @@ function Desk(onTap, onDone) {
     target.focus();
   }
 
+  function setMood(id) {
+    state.mood = id;
+    document.documentElement.style.setProperty("--accent", DATA.moods[id].accent);
+    $("#mood-" + id).checked = true;        // keep the mood screen and
+    $("#remood-" + id).checked = true;      // the results switcher in step
+  }
+
   function nextFrom(step) {
     var form = $("#step-" + step);
     var chosen = form.querySelector("input:checked");
     if (!chosen) { form.querySelector("input").focus(); return; }
     state[step] = chosen.value;
-    if (step === "mood") {
-      document.documentElement.style.setProperty("--accent", DATA.moods[state.mood].accent);
-    }
+    if (step === "mood") setMood(state.mood);
     if (step === "intent") {
       state.seed = newSeed(); state.shown = [];
       showStep("results");
       render(false);
-      play("tada");
+      play("win");
     } else {
       showStep(steps[steps.indexOf(step) + 1]);
     }
@@ -315,7 +397,7 @@ function Desk(onTap, onDone) {
       form.querySelectorAll(".tile").forEach(function (tile) {
         tile.addEventListener("click", function (e) {
           if (e.detail === 0) return;          // keyboard-triggered, don't auto-advance
-          play("pop");
+          play("blip");
           if (!reduceMotion) {
             tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop");
           }
@@ -331,7 +413,13 @@ function Desk(onTap, onDone) {
         r.addEventListener("change", function () { state[name] = r.value; state.shown = []; render(false); });
       });
     });
-    $("#reshuffle").addEventListener("click", function () { state.seed = newSeed(); render(true); play("pop"); });
+    document.querySelectorAll('input[name="remood"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        setMood(r.value); state.shown = []; render(false); play("blip");
+        r.nextElementSibling.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    });
+    $("#reshuffle").addEventListener("click", function () { state.seed = newSeed(); render(true); play("blip"); });
     $("#restart").addEventListener("click", function () {
       document.querySelectorAll("#app form").forEach(function (f) { f.reset(); });
       state.city = state.mood = state.intent = null;

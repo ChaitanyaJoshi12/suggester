@@ -17,25 +17,12 @@
     return a[0] || 1;
   }
 
-  /* ---------- sound: off by default, only after a tap ---------- */
-  var sound = { on: false, clips: null };
+  /* ---------- sound: off by default (see sound.js) ---------- */
+  var play = Sound.play;
   function initSound() {
     var btn = $("#sound-toggle");
     btn.hidden = false;
-    btn.addEventListener("click", function () {
-      sound.on = !sound.on;
-      if (sound.on && !sound.clips) {
-        sound.clips = { pop: new Audio("sounds/pop.wav"), tada: new Audio("sounds/tada.wav") };
-        sound.clips.pop.volume = 0.5; sound.clips.tada.volume = 0.5;
-      }
-      btn.setAttribute("aria-pressed", String(sound.on));
-      play("pop");
-    });
-  }
-  function play(name) {
-    if (!sound.on || !sound.clips) return;
-    var clip = sound.clips[name];
-    try { clip.currentTime = 0; var p = clip.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* ignore */ }
+    btn.addEventListener("click", function () { btn.setAttribute("aria-pressed", String(Sound.toggle())); });
   }
 
   /* ---------- loading data ---------- */
@@ -60,7 +47,7 @@
     $("#welcome").hidden = true;
     window.scrollTo(0, 0);
   }
-  var desk = Desk(function () { play("pop"); }, leaveDesk);
+  var desk = Desk(play, leaveDesk);
 
   function toDesk() { setScene("desk", "#d8d3ca"); desk.start(); }
 
@@ -76,7 +63,7 @@
     var day = new Date(Date.now() + 5.5 * 3600 * 1000).getUTCDay();   // day of the week in India
     var weekend = day === 5 || day === 6 || day === 0;
     $("#welcome-sub").textContent = weekend ? "It's the weekend. Let's not waste it." : "Planning ahead? Respect.";
-    $("#lets-go").addEventListener("click", function () { play("pop"); toDesk(); });
+    $("#lets-go").addEventListener("click", function () { play("blip"); toDesk(); });
     $("#skip-intro").addEventListener("click", skipIntro);
   }
 
@@ -106,19 +93,24 @@
     target.focus();
   }
 
+  function setMood(id) {
+    state.mood = id;
+    document.documentElement.style.setProperty("--accent", DATA.moods[id].accent);
+    $("#mood-" + id).checked = true;        // keep the mood screen and
+    $("#remood-" + id).checked = true;      // the results switcher in step
+  }
+
   function nextFrom(step) {
     var form = $("#step-" + step);
     var chosen = form.querySelector("input:checked");
     if (!chosen) { form.querySelector("input").focus(); return; }
     state[step] = chosen.value;
-    if (step === "mood") {
-      document.documentElement.style.setProperty("--accent", DATA.moods[state.mood].accent);
-    }
+    if (step === "mood") setMood(state.mood);
     if (step === "intent") {
       state.seed = newSeed(); state.shown = [];
       showStep("results");
       render(false);
-      play("tada");
+      play("win");
     } else {
       showStep(steps[steps.indexOf(step) + 1]);
     }
@@ -133,7 +125,7 @@
       form.querySelectorAll(".tile").forEach(function (tile) {
         tile.addEventListener("click", function (e) {
           if (e.detail === 0) return;          // keyboard-triggered, don't auto-advance
-          play("pop");
+          play("blip");
           if (!reduceMotion) {
             tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop");
           }
@@ -149,7 +141,13 @@
         r.addEventListener("change", function () { state[name] = r.value; state.shown = []; render(false); });
       });
     });
-    $("#reshuffle").addEventListener("click", function () { state.seed = newSeed(); render(true); play("pop"); });
+    document.querySelectorAll('input[name="remood"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        setMood(r.value); state.shown = []; render(false); play("blip");
+        r.nextElementSibling.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    });
+    $("#reshuffle").addEventListener("click", function () { state.seed = newSeed(); render(true); play("blip"); });
     $("#restart").addEventListener("click", function () {
       document.querySelectorAll("#app form").forEach(function (f) { f.reset(); });
       state.city = state.mood = state.intent = null;

@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' https://image.tmdb.org; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+        content="default-src 'self'; img-src 'self' https://image.tmdb.org; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Can't decide what to do this weekend? Pick a city and a mood.">
   <meta name="theme-color" content="#b79af0">
   <title>Suggester</title>
@@ -61,59 +61,74 @@
 
 <!-- Scene 2: the desk. Colours are CSS variables, so the whole scene can flood with colour. -->
 <section class="desk" id="desk" data-taps="0" aria-labelledby="desk-line" hidden>
-  <div class="desk-words"><h1 id="desk-line">Ugh. This again.</h1></div>
+  <div class="desk-words"><h1 id="desk-line">Tap to break it</h1></div>
   <div class="stage-wrap">
     <div class="surface"></div>
     <div class="stage">
       <span class="rays" aria-hidden="true"></span>
-      <svg class="desk-art" viewBox="0 0 900 520" aria-hidden="true" focusable="false">
-        <!-- wall: calendar where every day is Monday, and a clock -->
-        <g><rect class="c-paper" x="700" y="70" width="120" height="132" rx="10"/><path class="c-note2" d="M710 70h100q10 0 10 10v24H700V80q0-10 10-10z"/>
-          <text class="cal" x="760" y="94">THIS WEEK</text><text class="cal big" x="760" y="148">MON</text><text class="cal" x="760" y="174">MON MON</text><text class="cal" x="760" y="190">MON MON</text></g>
-        <!-- sticky notes -->
-        <g class="note n1"><path class="c-note1" d="M276 28h84v72h-84z"/><text x="318" y="60">assignment</text><text x="318" y="77">due!!</text></g>
-        <g class="note n2"><path class="c-note2" d="M404 18h84v72h-84z"/><text x="446" y="50">reply to</text><text x="446" y="67">EVERYONE</text></g>
-        <g class="note n3"><path class="c-note3" d="M534 30h84v72h-84z"/><text x="576" y="62">gym?</text><text x="576" y="79">(lol no)</text></g>
+      <svg class="desk-art" viewBox="0 0 900 600" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop class="s-sky1" offset="0"/><stop class="s-sky2" offset="1"/></linearGradient>
+          <linearGradient id="g-lamp" x1="0" y1="0" x2="1" y2="1"><stop class="s-lamp1" offset="0"/><stop class="s-lamp2" offset="1"/></linearGradient>
+          <radialGradient id="g-shadow"><stop offset="0" stop-color="#2b1233" stop-opacity=".42"/><stop offset="1" stop-color="#2b1233" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- window -->
+        <rect class="c-frame" x="704" y="44" width="168" height="206" rx="8"/><rect fill="url(#g-sky)" x="714" y="54" width="148" height="186"/>
+        <circle class="c-sun" cx="820" cy="104" r="24"/><path class="c-city" d="M714 240v-58h26v-24h30v40h22v-56h28v34h20v-18h22v82z"/>
+        <path class="c-frame" d="M784 54h8v186h-8zM714 142h148v8H714zM694 246h188v12H694z"/>
+        <!-- two notes, scribbles only -->
+        <g class="note n1"><path class="c-note1" d="M292 26h66v60h-66z"/><path class="c-ink-line" d="M303 44l42-2M303 56l36 1M303 68l24-1"/></g>
+        <g class="note n2"><path class="c-note2" d="M548 22h66v60h-66z"/><path class="c-ink-line" d="M559 40l44 1M559 52l30-1M559 64l38 1"/></g>
+        <!-- desk grain and the shadow under the laptop -->
+        <path class="c-grain" d="M-700 412H0q220-9 450 2t450-4h700M-700 452H0q260 10 480-2t420 4h700M-700 506H0q190-10 430 3t470-5h700M-700 562H0q280 9 520-3t380 3h700"/>
+        <ellipse fill="url(#g-shadow)" cx="450" cy="452" rx="290" ry="34"/>
         <!-- lamp -->
-        <path class="c-lampline" d="M150 372L112 250L190 160"/><ellipse class="c-dark" cx="150" cy="374" rx="46" ry="9"/>
-        <path class="c-lamp" d="M176 138l58 44-48 34q-34-34-10-78z"/><circle class="c-bulb" cx="214" cy="204" r="13"/>
-        <!-- files on the right -->
-        <g><rect class="c-note1" x="692" y="356" width="132" height="20" rx="4"/><rect class="c-paper" x="702" y="336" width="118" height="20" rx="4"/><rect class="c-note3" x="688" y="316" width="128" height="20" rx="4"/><rect class="c-note2" x="704" y="296" width="106" height="20" rx="4"/></g>
+        <ellipse fill="url(#g-shadow)" cx="112" cy="452" rx="84" ry="15"/><path class="c-lampline" d="M112 442L74 290L150 176"/><circle class="c-joint" cx="74" cy="290" r="9"/>
+        <path class="c-lampbase" d="M64 440q48-18 96 0v8q-48 16-96 0z"/><path fill="url(#g-lamp)" d="M140 150q22-24 48-10l38 62q-34 4-66 26-24-34-20-78z"/><ellipse class="c-bulb" cx="196" cy="216" rx="35" ry="9" transform="rotate(-24 196 216)"/>
       </svg>
 
       <button type="button" class="laptop" id="laptop" aria-label="Break the laptop, tap 3 times" aria-describedby="desk-caption">
-        <svg class="laptop-art" viewBox="0 0 380 260" aria-hidden="true" focusable="false">
-          <rect class="c-laptop" x="20" y="0" width="340" height="234" rx="16"/><rect class="c-dark" x="28" y="8" width="324" height="210" rx="9"/>
-          <path class="c-laptop" d="M0 234h380v8q0 16-16 16H16q-16 0-16-16z"/><path class="c-dark" d="M150 234h80q0 9-9 9h-62q-9 0-9-9z"/>
+        <svg class="laptop-art" viewBox="0 0 440 350" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="g-lid" x1="0" y1="0" x2="1" y2="1"><stop class="s-lap1" offset="0"/><stop class="s-lap2" offset="1"/></linearGradient>
+            <linearGradient id="g-deck" x1="0" y1="0" x2="0" y2="1"><stop class="s-lap2" offset="0"/><stop class="s-lap1" offset="1"/></linearGradient></defs>
+          <rect fill="url(#g-lid)" x="20" y="0" width="400" height="262" rx="15"/><rect class="c-dark" x="26" y="6" width="388" height="250" rx="10"/><circle class="c-cam" cx="220" cy="11" r="2"/>
+          <path class="c-hinge" d="M58 258h324v7H58z"/>
+          <path fill="url(#g-deck)" d="M26 262h388l26 72H0z"/><path class="c-key" d="M53.5 271h21.0v9h-21.0zM77.5 271h21.0v9h-21.0zM101.5 271h21.0v9h-21.0zM125.5 271h21.0v9h-21.0zM149.5 271h21.0v9h-21.0zM173.5 271h21.0v9h-21.0zM197.5 271h21.0v9h-21.0zM221.5 271h21.0v9h-21.0zM245.5 271h21.0v9h-21.0zM269.5 271h21.0v9h-21.0zM293.5 271h21.0v9h-21.0zM317.5 271h21.0v9h-21.0zM341.5 271h21.0v9h-21.0zM365.5 271h21.0v9h-21.0zM48.5 283h23.6v10h-23.6zM75.1 283h23.6v10h-23.6zM101.7 283h23.6v10h-23.6zM128.3 283h23.6v10h-23.6zM155.0 283h23.6v10h-23.6zM181.6 283h23.6v10h-23.6zM208.2 283h23.6v10h-23.6zM234.8 283h23.6v10h-23.6zM261.4 283h23.6v10h-23.6zM288.0 283h23.6v10h-23.6zM314.7 283h23.6v10h-23.6zM341.3 283h23.6v10h-23.6zM367.9 283h23.6v10h-23.6zM43.5 296h26.7v11h-26.7zM73.2 296h26.7v11h-26.7zM102.8 296h26.7v11h-26.7zM132.5 296h26.7v11h-26.7zM162.2 296h26.7v11h-26.7zM191.8 296h26.7v11h-26.7zM221.5 296h26.7v11h-26.7zM251.2 296h26.7v11h-26.7zM280.8 296h26.7v11h-26.7zM310.5 296h26.7v11h-26.7zM340.2 296h26.7v11h-26.7zM369.8 296h26.7v11h-26.7z"/><path class="c-pad" d="M168 312h104l4 17H164z"/>
+          <path class="c-lip" d="M0 334h440v4q0 10-12 10H12q-12 0-12-10z"/>
         </svg>
         <span class="screen" id="screen">
           <span class="screen-light"></span>
-          <svg class="inbox" viewBox="0 0 316 202" aria-hidden="true" focusable="false">
-            <rect class="c-screen" width="316" height="202" rx="6"/><path class="c-bar" d="M6 0h304q6 0 6 6v28H0V6q0-6 6-6z"/>
-            <text class="mail head" x="12" y="23">Inbox (4,327)</text><rect class="c-urgent" x="236" y="8" width="70" height="19" rx="9.500"/><text class="mail pill-text" x="271" y="22">URGENT</text>
-            <circle class="c-dot" cx="18" cy="52" r="7"/><text class="mail" x="34" y="57">Quick call?</text><text class="mail time" x="304" y="57">8:02</text><path class="c-rule" d="M0 66h316v1h-316z"/><circle class="c-dot" cx="18" cy="80" r="7"/><text class="mail" x="34" y="85">Re: Re: Re: final_v7</text><text class="mail time" x="304" y="85">8:04</text><path class="c-rule" d="M0 94h316v1h-316z"/><circle class="c-dot" cx="18" cy="108" r="7"/><text class="mail" x="34" y="113">Gentle reminder!!</text><text class="mail time" x="304" y="113">8:05</text><path class="c-rule" d="M0 122h316v1h-316z"/><circle class="c-dot" cx="18" cy="136" r="7"/><text class="mail" x="34" y="141">Assignment due TODAY</text><text class="mail time" x="304" y="141">8:05</text><path class="c-rule" d="M0 150h316v1h-316z"/><circle class="c-dot" cx="18" cy="164" r="7"/><text class="mail" x="34" y="169">Per my last email…</text><text class="mail time" x="304" y="169">8:06</text><path class="c-rule" d="M0 178h316v1h-316z"/><circle class="c-dot" cx="18" cy="192" r="7"/><text class="mail" x="34" y="197">Sunday work??</text><text class="mail time" x="304" y="197">8:07</text><path class="c-rule" d="M0 206h316v1h-316z"/>
+          <svg class="inbox" viewBox="0 0 368 228" aria-hidden="true" focusable="false">
+            <rect class="c-screen" width="368" height="228" rx="4"/><path class="c-bar" d="M4 0h360q4 0 4 4v34H0V4q0-4 4-4z"/>
+            <text x="16" y="26">Inbox</text><rect class="c-urgent" x="286" y="8" width="68" height="22" rx="11"/><text class="count" x="320" y="24">4,327</text>
+            <circle class="c-dot" cx="24" cy="61" r="10"/><rect class="c-bold" x="44" y="50" width="96" height="8" rx="4"/><rect class="c-soft" x="44" y="65" width="170" height="7" rx="3.500"/><circle class="c-unread" cx="346" cy="61" r="5"/><path class="c-rule" d="M0 79h368v1H0z"/><circle class="c-dot" cx="24" cy="98" r="10"/><rect class="c-bold" x="44" y="87" width="70" height="8" rx="4"/><rect class="c-soft" x="44" y="102" width="205" height="7" rx="3.500"/><circle class="c-unread" cx="346" cy="98" r="5"/><path class="c-rule" d="M0 116h368v1H0z"/><circle class="c-dot" cx="24" cy="135" r="10"/><rect class="c-bold" x="44" y="124" width="112" height="8" rx="4"/><rect class="c-soft" x="44" y="139" width="140" height="7" rx="3.500"/><circle class="c-unread" cx="346" cy="135" r="5"/><path class="c-rule" d="M0 153h368v1H0z"/><circle class="c-dot" cx="24" cy="172" r="10"/><rect class="c-bold" x="44" y="161" width="84" height="8" rx="4"/><rect class="c-soft" x="44" y="176" width="190" height="7" rx="3.500"/><circle class="c-unread" cx="346" cy="172" r="5"/><path class="c-rule" d="M0 190h368v1H0z"/><circle class="c-dot" cx="24" cy="209" r="10"/><rect class="c-bold" x="44" y="198" width="60" height="8" rx="4"/><rect class="c-soft" x="44" y="213" width="150" height="7" rx="3.500"/><circle class="c-unread" cx="346" cy="209" r="5"/><path class="c-rule" d="M0 227h368v1H0z"/><path class="c-glare" d="M210 0h88L150 228H62z"/>
           </svg>
-          <svg class="cracks" viewBox="0 0 316 202" aria-hidden="true" focusable="false"><g class="crack-1"><path pathLength="1" d="M165 104L140 84L130 76"/><path pathLength="1" d="M165 104L184 84L198 73"/><path pathLength="1" d="M165 104L193 98L210 93"/><path pathLength="1" d="M165 104L172 122L179 131"/><path pathLength="1" d="M165 104L134 109L116 117"/></g><g class="crack-2"><path pathLength="1" d="M165 104L140 84L105 54L73 24L40 0"/><path pathLength="1" d="M165 104L165 83L153 45L158 28L150 0"/><path pathLength="1" d="M165 104L184 84L214 46L234 22L262 0"/><path pathLength="1" d="M165 104L193 98L236 85L284 81L316 74"/><path pathLength="1" d="M165 104L196 118L234 131L285 146L316 160"/><path pathLength="1" d="M165 104L172 122L189 158L198 180L214 202"/><path pathLength="1" d="M165 104L148 126L131 155L115 176L96 202"/><path pathLength="1" d="M165 104L134 109L82 128L35 136L0 148"/><path pathLength="1" d="M165 104L136 97L82 75L44 67L0 52"/><path pathLength="1" d="M105 54L153 45"/><path pathLength="1" d="M153 45L214 46"/><path pathLength="1" d="M236 85L234 131"/><path pathLength="1" d="M234 131L189 158"/><path pathLength="1" d="M131 155L82 128"/><path pathLength="1" d="M82 75L105 54"/></g></svg>
+          <span class="leak"></span>
+          <svg class="cracks" viewBox="0 0 368 228" aria-hidden="true" focusable="false"><g class="crack-1"><path pathLength="1" d="M192 118L163 95L151 85"/><path pathLength="1" d="M192 118L214 95L228 83"/><path pathLength="1" d="M192 118L225 111L245 105"/><path pathLength="1" d="M192 118L200 138L208 149"/><path pathLength="1" d="M192 118L155 124L135 133"/></g><g class="crack-2"><path pathLength="1" d="M192 118L163 95L122 61L86 27L48 0"/><path pathLength="1" d="M192 118L191 94L177 52L181 32L172 0"/><path pathLength="1" d="M192 118L214 95L246 53L269 25L300 0"/><path pathLength="1" d="M192 118L225 111L276 96L330 90L368 82"/><path pathLength="1" d="M192 118L228 132L273 147L331 163L368 178"/><path pathLength="1" d="M192 118L200 138L220 178L232 203L250 228"/><path pathLength="1" d="M192 118L173 142L152 175L134 199L112 228"/><path pathLength="1" d="M192 118L155 124L96 145L42 154L0 168"/><path pathLength="1" d="M192 118L157 110L95 86L51 77L0 60"/><path pathLength="1" d="M122 61L177 52"/><path pathLength="1" d="M177 52L246 53"/><path pathLength="1" d="M276 96L273 147"/><path pathLength="1" d="M273 147L220 178"/><path pathLength="1" d="M152 175L96 145"/><path pathLength="1" d="M95 86L122 61"/></g></svg>
           <span class="shards"><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span><span class="shard"></span></span>
-          <span class="ring"></span><span class="tap-label">Tap to break it</span>
+          <span class="ring"></span>
         </span>
       </button>
 
-      <svg class="desk-art front" viewBox="0 0 900 520" aria-hidden="true" focusable="false">
+      <svg class="desk-art front" viewBox="0 0 900 600" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="g-mug"><stop class="s-mug1" offset="0"/><stop class="s-mug2" offset="1"/></linearGradient><linearGradient id="g-pot"><stop class="s-pot1" offset="0"/><stop class="s-pot2" offset="1"/></linearGradient></defs>
+        <!-- papers and a pen -->
+        <g class="paper p1"><path class="c-paper" d="M344 486l104-6 14 72-124 6z"/><path class="c-ink-line" d="M358 502l76-4M356 517l82-4M354 532l56-3"/></g>
+        <g class="paper p2"><path class="c-paper" d="M436 480l100 8 4 72-116-8z"/><path class="c-ink-line" d="M450 498l70 6M449 513l73 6M448 528l46 4"/></g>
+        <g class="paper p3"><path class="c-paper" d="M120 498l86-6 4 58-102 6z"/><path class="c-ink-line" d="M134 512l58-4M132 526l62-4"/></g>
+        <g class="paper p4"><path class="c-paper" d="M716 486l92 8 12 60-104-6z"/><path class="c-ink-line" d="M730 502l62 6M730 517l66 6"/></g>
+        <path class="c-pen" d="M506 566l58-30"/>
         <!-- droopy plant -->
-        <g class="plant"><path class="leaf l1 c-leaf" d="M296 424q-4-50-34-58q-14 34 34 58z"/><path class="leaf l2 c-leaf2" d="M296 424q-16-64 4-84q24 30-4 84z"/><path class="leaf l3 c-leaf" d="M296 424q4-50 34-58q14 34-34 58z"/>
-          <path class="c-pot" d="M270 420h52l-7 46q-1 6-7 6h-24q-6 0-7-6z"/></g>
-        <!-- papers -->
-        <g class="paper p1"><path class="c-paper" d="M352 440l96-10 8 52-100 10z"/><path class="c-ink-line" d="M366 450l68-7M368 461l70-7M370 472l48-5"/></g>
-        <g class="paper p2"><path class="c-paper" d="M430 428l92 8-6 54-94-8z"/><path class="c-ink-line" d="M442 443l64 5M441 454l66 6M440 465l40 4"/></g>
-        <g class="paper p3"><path class="c-paper" d="M176 412l74-6 6 44-78 6z"/><path class="c-ink-line" d="M188 422l50-4M189 432l50-4"/></g>
-        <g class="paper p4"><path class="c-paper" d="M672 418l80 6-4 44-82-6z"/><path class="c-ink-line" d="M684 431l52 4M683 441l54 4"/></g>
+        <ellipse fill="url(#g-shadow)" cx="272" cy="568" rx="52" ry="11"/>
+        <g class="plant"><path class="leaf l1 c-leaf" d="M272 506q-4-60-42-70q-18 42 42 70z"/><path class="leaf l2 c-leaf2" d="M272 506q-20-78 4-102q30 36-4 102z"/><path class="leaf l3 c-leaf" d="M272 506q4-60 42-70q18 42-42 70z"/><path class="leaf l4 c-leaf2" d="M272 506q-34-40-62-36q4 32 62 36z"/>
+          <path fill="url(#g-pot)" d="M242 506h60l-7 54q-1 8-9 8h-28q-8 0-9-8z"/><path class="c-potrim" d="M238 498h68v13h-68z"/></g>
         <!-- mug -->
-        <g class="mug"><path class="c-mugline" d="M606 426h8q16 0 16 15t-16 15h-8"/><path class="c-mug" d="M556 412h52v48q0 12-12 12h-28q-12 0-12-12z"/><ellipse class="c-dark" cx="582" cy="413" rx="26" ry="5"/><text class="mug-text" x="582" y="447">ugh</text></g>
+        <ellipse fill="url(#g-shadow)" cx="622" cy="562" rx="58" ry="12"/>
+        <g class="mug"><path class="c-mugline" d="M646 502h8q19 0 19 19t-19 19h-8"/><path fill="url(#g-mug)" d="M586 490h64v60q0 13-13 13h-38q-13 0-13-13z"/><ellipse class="c-mugrim" cx="618" cy="490" rx="32" ry="8"/><ellipse class="c-coffee" cx="618" cy="491" rx="26" ry="5.500"/></g>
       </svg>
     </div>
   </div>
-  <div class="desk-foot"><p id="desk-caption">Don't worry, it's a fake one. The real one costs way more. This one's free.</p></div>
+  <div class="desk-foot"><p id="desk-caption">Don't worry, it's a fake one. This one's free.</p></div>
   <p class="sr-only" id="desk-status" role="status"></p>
 </section>
 <div class="glow" id="glow" aria-hidden="true" hidden></div>
@@ -233,6 +248,30 @@
     <p class="context" id="results-context"></p>
 
     <div class="refine">
+      <fieldset class="seg moods">
+        <legend>Change the mood</legend>
+        <div class="seg-row">
+          
+          <input type="radio" name="remood" id="remood-touch_grass" value="touch_grass" class="sr-only">
+          <label for="remood-touch_grass"><span aria-hidden="true">🌿</span>&nbsp;Touch grass</label>
+          
+          <input type="radio" name="remood" id="remood-main_character" value="main_character" class="sr-only">
+          <label for="remood-main_character"><span aria-hidden="true">✨</span>&nbsp;Main character energy</label>
+          
+          <input type="radio" name="remood" id="remood-lowkey_lazy" value="lowkey_lazy" class="sr-only">
+          <label for="remood-lowkey_lazy"><span aria-hidden="true">🛋️</span>&nbsp;Lowkey lazy</label>
+          
+          <input type="radio" name="remood" id="remood-squad" value="squad" class="sr-only">
+          <label for="remood-squad"><span aria-hidden="true">🍕</span>&nbsp;Squad assembled</label>
+          
+          <input type="radio" name="remood" id="remood-date_mode" value="date_mode" class="sr-only">
+          <label for="remood-date_mode"><span aria-hidden="true">💘</span>&nbsp;Date mode</label>
+          
+          <input type="radio" name="remood" id="remood-empty_head" value="empty_head" class="sr-only">
+          <label for="remood-empty_head"><span aria-hidden="true">🫠</span>&nbsp;No thoughts head empty</label>
+          
+        </div>
+      </fieldset>
       <fieldset class="seg">
         <legend>Who's coming?</legend>
         <div class="seg-row">

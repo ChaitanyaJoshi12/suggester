@@ -72,7 +72,6 @@ def build(out_dir, preview):
     if out_dir.exists():
         shutil.rmtree(out_dir)
     (out_dir / "data").mkdir(parents=True)
-    (out_dir / "sounds").mkdir()
 
     site_data = {
         "built_on": today.isoformat(),
@@ -97,14 +96,12 @@ def build(out_dir, preview):
     for page in ["index.html", "about.html"]:
         (out_dir / page).write_text(env.get_template(page).render(page=page, **context), encoding="utf-8")
 
-    js = "\n".join((STATIC / f).read_text() for f in ["picker.js", "desk.js", "ui.js"])
+    js = "\n".join((STATIC / f).read_text() for f in ["picker.js", "sound.js", "desk.js", "ui.js"])
     (out_dir / "app.js").write_text(js, encoding="utf-8")
     # Mood colours come from config.py, so the CSS rules for them are generated here.
     mood_css = "\n/* Generated from config.MOODS by build.py */\n" + "\n".join(
         f'[data-mood="{m["id"]}"] {{ --tile: {m["accent"]}; }}' for m in config.MOODS) + "\n"
     (out_dir / "style.css").write_text((STATIC / "style.css").read_text() + (STATIC / "desk.css").read_text() + mood_css, encoding="utf-8")
-    for f in (STATIC / "sounds").glob("*.wav"):
-        shutil.copy(f, out_dir / "sounds" / f.name)
     if (STATIC / "tmdb-logo.svg").exists():
         shutil.copy(STATIC / "tmdb-logo.svg", out_dir / "tmdb-logo.svg")
     for name in ["favicon.svg", "noscript.css"]:
