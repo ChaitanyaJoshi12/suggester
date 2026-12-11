@@ -23,8 +23,8 @@
         "group"
       ],
       "reason": "Big shady park in the middle of town; walk, read or people-watch.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -49,8 +49,8 @@
         "group"
       ],
       "reason": "Old trees, a lake and the glass house; easy to fill a morning.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -76,8 +76,8 @@
         "group"
       ],
       "reason": "Bookshops, cafés and food all within a short stroll.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     }
   ]

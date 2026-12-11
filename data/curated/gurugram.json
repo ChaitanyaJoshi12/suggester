@@ -23,8 +23,8 @@
         "group"
       ],
       "reason": "Trails, trees and quiet, right inside the city.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -48,8 +48,8 @@
         "group"
       ],
       "reason": "Lots of places in one walkable strip, so everyone finds something.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -75,8 +75,8 @@
         "group"
       ],
       "reason": "Bring a mat and snacks; no plan needed.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     }
   ]

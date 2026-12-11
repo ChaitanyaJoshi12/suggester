@@ -24,8 +24,8 @@
         "group"
       ],
       "reason": "The classic: sea breeze, sunset, then chai.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -50,8 +50,8 @@
         "group"
       ],
       "reason": "Proper green space inside the city; go early before it gets hot.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -75,8 +75,8 @@
         "group"
       ],
       "reason": "Sea-facing walk with plenty of food spots nearby.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     }
   ]
