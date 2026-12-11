@@ -258,6 +258,10 @@
   function openIdeas() { render(false); $("ideas-title").focus({ preventScroll: true }); }
 
   function fmtDate(ms) { var d = new Date(ms + 5.5 * 3600 * 1000); return DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()]; }
+  function span(from, to) {                                  // "Fri 11 – Sun 13 Dec"
+    var a = fmtDate(from), b = fmtDate(to);
+    return (a.slice(-3) === b.slice(-3) ? a.slice(0, -4) : a) + " – " + b;
+  }
   function state(scene, title, text, retry) {
     $("state").hidden = !scene; $("results").hidden = scene === "surprise" || scene === "oops";
     if (!scene) return;
@@ -269,7 +273,7 @@
   function render(shuffled) {
     var w = Picker.dayWindow(Date.now(), "any");
     $("ideas-title").textContent = "Your " + mood.weekend + " weekend";
-    $("ideas-context").textContent = ACTS[act].name + " · " + cityName() + " · " + fmtDate(w[0]) + " to " + fmtDate(w[1]);
+    $("ideas-context").textContent = ACTS[act].name + " · " + cityName() + " · " + span(w[0], w[1]);
     $("results").textContent = ""; $("ideas-status").textContent = "";
     $("reshuffle").hidden = !DATA;
     if (!DATA) {
@@ -308,7 +312,11 @@
       var img = el("img"); img.alt = ""; img.width = 141; img.height = 212; img.loading = "lazy"; img.src = c.poster;
       img.addEventListener("error", function () { img.remove(); pic.insertAdjacentHTML("afterbegin", art("movie")); });
       pic.appendChild(img);
-    } else pic.innerHTML = art(SCENE_FOR[c.category]);
+    } else {
+      var scene = SCENE_FOR[c.category];
+      pic.innerHTML = art(scene);
+      if (scene !== "standup" && i % 2) pic.classList.add("mirror");      // same scene twice? at least face the other way
+    }
     pic.appendChild(el("span", "idea-tag", label === "match" ? c.type_label : label === "closest" ? "Closest match" : "Anytime idea"));
     if (c.rating) pic.appendChild(el("span", "idea-tag right", "IMDb " + c.rating.toFixed(1)));
     li.appendChild(pic);
