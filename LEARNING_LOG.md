@@ -235,3 +235,4 @@ What each step taught me: commands, concepts and why they matter.
 - **Patterns add detail cheaply.** Pip's pinstripes are one tiny repeating pattern laid over every piece of the suit.
 - **Borrow the feeling, not the character.** Po belongs to DreamWorks, so he can't go on a public site. We kept what makes him fun (round, confident, silly) and drew our own tiger instead. He also fits Pip's world better than a human did.
 - **Loud is not the same as confident.** The bright tiger looked like a clown. Pip quietly tipping his hat at dusk, in the page's own muted colours, says "main character" better. Reusing him also meant one new arm instead of a whole new character.
+- **Quiet beats busy.** Pip's "old money" outfit came mostly from taking things away: no stripes, gold chain, feather or two-tone shoes. Plain colours (navy, cream, stone, brown) and one nice texture, the cable-knit, do the work. Because he's one shared drawing, every scene changed at once.
