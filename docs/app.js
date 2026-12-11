@@ -570,10 +570,10 @@ function Desk(play, onDone) {
       box.appendChild(bit);
       var x = Math.cos(angle) * far * 1.3, y = Math.sin(angle) * far;
       bit.animate([
-        { transform: "translate(0, 0) scale(.3)", opacity: 1 },
+        { transform: "translate(0, 0) scale(.3)", opacity: 1, easing: "cubic-bezier(.2, .8, .4, 1)" },
         { transform: "translate(" + x + "px, " + y + "px) rotate(200deg) scale(1)", opacity: 1, offset: 0.6 },
         { transform: "translate(" + x * 1.1 + "px, " + (y + 50) + "px) rotate(320deg) scale(.5)", opacity: 0 }
-      ], { duration: 600, easing: "cubic-bezier(.2, .8, .4, 1)", fill: "forwards" });
+      ], { duration: 600, fill: "forwards" });
     }
     setTimeout(function () { box.textContent = ""; }, 700);
   }
