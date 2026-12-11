@@ -135,6 +135,33 @@
       <div id="state-ideas" hidden><ul class="evergreen"><li><strong>Cook something new</strong> Pick a recipe with what&#39;s already in the kitchen.</li><li><strong>Walk with no destination</strong> Head to the nearest park or market and wander.</li><li><strong>Call someone you miss</strong> The friend you keep meaning to catch up with.</li><li><strong>Cards or board games at home</strong> Invite two people over; snacks optional, chaos guaranteed.</li><li><strong>Rewatch a comfort film</strong> No decisions required.</li></ul></div>
     </div>
   </div>
+
+  <section class="feedback" id="feedback" aria-labelledby="feedback-title">
+    <form id="feedback-form" novalidate>
+      <h2 id="feedback-title">Quick one before you go</h2>
+      
+      <fieldset class="taps"><legend>Would you actually do one of these?</legend>
+        <div><input type="radio" name="would_do" id="would_do-1" value="Yes"><label for="would_do-1">Yes</label><input type="radio" name="would_do" id="would_do-2" value="Maybe"><label for="would_do-2">Maybe</label><input type="radio" name="would_do" id="would_do-3" value="No"><label for="would_do-3">No</label></div>
+      </fieldset>
+      <div id="feedback-rest" hidden>
+      <fieldset class="taps"><legend>What was missing?</legend>
+        <div><input type="radio" name="missing" id="missing-1" value="Not enough options for my city"><label for="missing-1">Not enough options for my city</label><input type="radio" name="missing" id="missing-2" value="Not my kind of plans"><label for="missing-2">Not my kind of plans</label><input type="radio" name="missing" id="missing-3" value="Felt outdated or wrong"><label for="missing-3">Felt outdated or wrong</label><input type="radio" name="missing" id="missing-4" value="Too generic"><label for="missing-4">Too generic</label><input type="radio" name="missing" id="missing-5" value="Other"><label for="missing-5">Other</label></div>
+      </fieldset>
+      
+      <fieldset class="taps"><legend>Open it again next weekend?</legend>
+        <div><input type="radio" name="again" id="again-1" value="Definitely"><label for="again-1">Definitely</label><input type="radio" name="again" id="again-2" value="Probably"><label for="again-2">Probably</label><input type="radio" name="again" id="again-3" value="Not sure"><label for="again-3">Not sure</label><input type="radio" name="again" id="again-4" value="No"><label for="again-4">No</label></div>
+      </fieldset>
+      
+      <label class="box">Anything else? <small>Optional</small><textarea id="feedback-text" maxlength="200" rows="2"></textarea></label>
+      <label class="box">Your name <small>Optional</small><input type="text" id="feedback-name" maxlength="200" autocomplete="off"></label>
+      <div class="sr-only" aria-hidden="true"><label>Leave this empty <input type="text" id="feedback-website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn" id="feedback-send">Send feedback</button>
+      </div>
+      <p class="feedback-status" id="feedback-status" role="status"></p>
+    </form>
+    <p class="feedback-link" id="feedback-link" hidden><strong>Was this any use?</strong> <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfrLudZspE5yAcfyvwP4qRg9WOJEkrfI7ElWqDBM3tVmmLiDg/viewform" target="_blank" rel="noopener">Tell us<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <div id="feedback-thanks" tabindex="-1" hidden><h2>Thank you!</h2><p>That really helps. Now go enjoy your weekend.</p></div>
+  </section>
 </section>
 
   </main>

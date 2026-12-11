@@ -13,7 +13,7 @@
   var LOOK = 1900;                       // ms to enjoy the back of a card before moving on
   var DATA = null, loading = true;
   var mood = null, act = null, seed = newSeed(), shownIds = [];
-  var play = Sound.play, feedback = Feedback();
+  var play = Sound.play, feedback = Feedback(play);
   var list = $("cards"), hero = $("hero");
 
   function newSeed() { var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0] || 1; }
@@ -275,7 +275,7 @@
     $("ideas-title").textContent = "Your " + mood.weekend + " weekend";
     $("ideas-context").textContent = ACTS[act].name + " · " + cityName() + " · " + span(w[0], w[1]);
     $("results").textContent = ""; $("ideas-status").textContent = "";
-    $("reshuffle").hidden = !DATA;
+    $("reshuffle").hidden = !DATA; $("feedback").hidden = !DATA;
     if (!DATA) {
       if (loading) state("surprise", "Pip's on it.", "Pulling ideas out of the hat…");
       else if (navigator.onLine === false) state("oops", "You're offline.", "Not a bad start to a weekend, honestly. Try again when you're back, or go with one of these:", true);
@@ -293,7 +293,8 @@
       state("");
       var say = result.status === "ok" ? n + " ideas. Pick one and go." :
         "Only " + hits + " proper " + (hits === 1 ? "match" : "matches") + " this weekend, so Pip added " + (n - hits) + " more that " + (n - hits === 1 ? "works" : "work") + " any time.";
-      $("ideas-status").textContent = (shuffled ? "Shuffled! " : "") + say;
+      /* an invisible space makes two equal messages differ, so screen readers announce both */
+      $("ideas-status").textContent = (shuffled ? "Shuffled! " : "") + say + (seed % 2 ? "\u00a0" : "");
     }
     feedback.context({ city: cityName(), mood: mood.name, category: ACTS[act].name });
   }

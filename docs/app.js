@@ -228,7 +228,7 @@ var Sound = (function () {
   /* a low-pass filter keeps everything round and gentle; the compressor stops loud overlaps */
   function chain(c) {
     var soft = c.createBiquadFilter(), limit = c.createDynamicsCompressor(), volume = c.createGain();
-    soft.type = "lowpass"; soft.frequency.value = 2600; volume.gain.value = LOUDEST;
+    soft.type = "lowpass"; soft.frequency.value = 2600; limit.threshold.value = -6; limit.ratio.value = 12; volume.gain.value = LOUDEST;
     soft.connect(limit); limit.connect(volume); volume.connect(c.destination);
     return soft;
   }
@@ -675,8 +675,64 @@ function Office(play, onDone) {
   };
 }
 
-/* Feedback card: filled in at a later step. */
-function Feedback() { "use strict"; return { context: function () {} }; }
+/* The feedback card and the anonymous visit counter. Both stay off until their public
+   values are filled in (GOATCOUNTER_CODE and FEEDBACK_ENDPOINT in config.py).
+   Nothing here identifies a visitor: no IDs, no cookies, no IP addresses. */
+function Feedback(play) {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var LOCAL = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
+  var WAIT = 30000, GIVE_UP = 15000;        // ms between tries / before we say it failed
+  var form = $("feedback-form"), send = $("feedback-send"), say = $("feedback-status");
+  var about = {}, busy = false;
+
+  if (CONFIG.counter && !LOCAL) {
+    var s = document.createElement("script");
+    s.async = true; s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + CONFIG.counter + ".goatcounter.com/count");
+    document.head.appendChild(s);
+  }
+  if (!CONFIG.endpoint && !LOCAL) { form.hidden = true; $("feedback-link").hidden = false; return api(); }
+
+  function sentBefore() { try { return sessionStorage.getItem("suggester-feedback") === "sent"; } catch (e) { return false; } }
+  function answer(name) { var c = form.querySelector('[name="' + name + '"]:checked'); return c ? c.value : ""; }
+  function thanks() {
+    try { sessionStorage.setItem("suggester-feedback", "sent"); } catch (e) { /* fine: it's only to avoid doubles */ }
+    form.hidden = true; $("feedback-thanks").hidden = false;
+  }
+  if (sentBefore()) thanks();
+
+  form.addEventListener("change", function () { $("feedback-rest").hidden = false; say.textContent = ""; });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var data = { city: about.city || "", mood: about.mood || "", activity: about.category || "",
+      would_do: answer("would_do"), missing: answer("missing"), again: answer("again"),
+      text: $("feedback-text").value.trim().slice(0, 200), name: $("feedback-name").value.trim().slice(0, 200),
+      at: new Date().toISOString(), website: $("feedback-website").value };
+    if (!data.would_do && !data.missing && !data.again && !data.text) { say.textContent = "Tap an answer first, then send."; return; }
+    if (!CONFIG.endpoint) { say.textContent = "Test mode: this would send now, but feedback isn't connected yet."; return; }
+
+    busy = true; send.disabled = true; say.textContent = "Sending…";
+    var stop = window.AbortController ? new AbortController() : null;
+    var late = setTimeout(function () { if (stop) stop.abort(); }, GIVE_UP);
+    /* Google won't let another website read its reply ("no-cors"), so we can't see a "got it".
+       What we can see: fetch fails if the message couldn't be delivered. No failure = sent. */
+    fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data), signal: stop ? stop.signal : undefined })
+      .then(function () {
+        thanks(); play("thanks");
+        $("feedback-thanks").focus({ preventScroll: true });
+      }, function () {
+        say.textContent = "That didn't send, sorry. Your answers are still here. Try again in 30 seconds.";
+        send.textContent = "Try again";
+        setTimeout(function () { busy = false; send.disabled = false; say.textContent = "Ready when you are."; }, WAIT);
+      })
+      .then(function () { clearTimeout(late); });
+  });
+
+  function api() { return { context: function (c) { about = c; } }; }
+  return api();
+}
 
 /* Suggester UI: one page, four stages. The picking rules live in picker.js.
    Stages follow the address bar (#moods, #plans, #ideas), so the Back button works. */
@@ -693,7 +749,7 @@ function Feedback() { "use strict"; return { context: function () {} }; }
   var LOOK = 1900;                       // ms to enjoy the back of a card before moving on
   var DATA = null, loading = true;
   var mood = null, act = null, seed = newSeed(), shownIds = [];
-  var play = Sound.play, feedback = Feedback();
+  var play = Sound.play, feedback = Feedback(play);
   var list = $("cards"), hero = $("hero");
 
   function newSeed() { var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0] || 1; }
@@ -955,7 +1011,7 @@ function Feedback() { "use strict"; return { context: function () {} }; }
     $("ideas-title").textContent = "Your " + mood.weekend + " weekend";
     $("ideas-context").textContent = ACTS[act].name + " · " + cityName() + " · " + span(w[0], w[1]);
     $("results").textContent = ""; $("ideas-status").textContent = "";
-    $("reshuffle").hidden = !DATA;
+    $("reshuffle").hidden = !DATA; $("feedback").hidden = !DATA;
     if (!DATA) {
       if (loading) state("surprise", "Pip's on it.", "Pulling ideas out of the hat…");
       else if (navigator.onLine === false) state("oops", "You're offline.", "Not a bad start to a weekend, honestly. Try again when you're back, or go with one of these:", true);
@@ -973,7 +1029,8 @@ function Feedback() { "use strict"; return { context: function () {} }; }
       state("");
       var say = result.status === "ok" ? n + " ideas. Pick one and go." :
         "Only " + hits + " proper " + (hits === 1 ? "match" : "matches") + " this weekend, so Pip added " + (n - hits) + " more that " + (n - hits === 1 ? "works" : "work") + " any time.";
-      $("ideas-status").textContent = (shuffled ? "Shuffled! " : "") + say;
+      /* an invisible space makes two equal messages differ, so screen readers announce both */
+      $("ideas-status").textContent = (shuffled ? "Shuffled! " : "") + say + (seed % 2 ? "\u00a0" : "");
     }
     feedback.context({ city: cityName(), mood: mood.name, category: ACTS[act].name });
   }

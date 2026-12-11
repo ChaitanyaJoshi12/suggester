@@ -164,6 +164,13 @@ body:not([data-mood=""]):is([data-stage="plans"], [data-stage="ideas"]) { backgr
 @media (min-width: 700px) { .results { grid-template-columns: 1fr 1fr; gap: 20px; } .ideas-top { grid-template-columns: 1fr auto; align-items: end; } .state { grid-template-columns: 1.100fr 1fr; } .state-art { aspect-ratio: auto; min-height: 260px; } }
 @media (min-width: 1000px) { .results { grid-template-columns: repeat(3, 1fr); } }
 .spark { position: fixed; z-index: 45; width: 11px; height: 11px; border-radius: 3px; background: #e8a58d; pointer-events: none; } .spark-1 { background: #f6cd7d; border-radius: 50%; } .spark-2 { background: #83ab93; } .spark-3 { background: #a594c5; border-radius: 50%; }
+
+/* ---------- Stage 5: feedback ---------- */
+.feedback { max-width: 640px; margin: 34px auto 8px; padding: 20px; border-radius: 24px; background: var(--card); box-shadow: 0 16px 34px -18px rgb(51 40 61 / .4); }
+.feedback h2 { font-size: 1.400rem; margin-bottom: 12px; } .taps { margin: 0 0 18px; } .taps legend { font: 600 1.050rem "Figtree", sans-serif; margin-bottom: 8px; } .taps > div { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+.taps label { display: grid; place-items: center; min-height: 46px; padding: 4px 18px; border-radius: 99px; background: #f1e7da; font-weight: 600; cursor: pointer; } .taps label:hover { background: #e9dccb; } .taps input:checked + label { background: var(--ink); color: #fff8ef; } .taps input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+.box { display: block; margin-bottom: 14px; font-weight: 600; } .box small { color: var(--soft); font-weight: 400; } .box textarea, .box input { display: block; width: 100%; margin-top: 6px; padding: 10px 14px; border: 2px solid #8d7f92; border-radius: 14px; background: #fff; color: var(--ink); font: 400 1rem "Figtree", sans-serif; resize: vertical; } .box :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.btn:disabled { opacity: .55; cursor: default; } .feedback-status { margin: 10px 0 0; } .feedback-status:empty { display: none; } .feedback-link { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } #feedback-thanks:focus { outline: none; } #feedback-thanks p { margin: 0; }
 /* ---------- Stages 0 to 2: the office ----------
    Everything is drawn in full colour. The grey filter comes off when the laptop breaks. */
 [data-stage="office"] { background: linear-gradient(#e0dcd7, #cfcac6 70%); }

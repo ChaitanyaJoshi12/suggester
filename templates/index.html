@@ -114,6 +114,25 @@
       <div id="state-ideas" hidden>{{ ideas_at_home() }}</div>
     </div>
   </div>
+
+  <section class="feedback" id="feedback" aria-labelledby="feedback-title">
+    <form id="feedback-form" novalidate>
+      <h2 id="feedback-title">Quick one before you go</h2>
+      {% for q in questions %}{% if loop.index == 2 %}<div id="feedback-rest" hidden>{% endif %}
+      <fieldset class="taps"><legend>{{ q.ask }}</legend>
+        <div>{% for o in q.options %}<input type="radio" name="{{ q.id }}" id="{{ q.id }}-{{ loop.index }}" value="{{ o }}"><label for="{{ q.id }}-{{ loop.index }}">{{ o }}</label>{% endfor %}</div>
+      </fieldset>
+      {% endfor %}
+      <label class="box">Anything else? <small>Optional</small><textarea id="feedback-text" maxlength="200" rows="2"></textarea></label>
+      <label class="box">Your name <small>Optional</small><input type="text" id="feedback-name" maxlength="200" autocomplete="off"></label>
+      <div class="sr-only" aria-hidden="true"><label>Leave this empty <input type="text" id="feedback-website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn" id="feedback-send">Send feedback</button>
+      </div>
+      <p class="feedback-status" id="feedback-status" role="status"></p>
+    </form>
+    <p class="feedback-link" id="feedback-link" hidden><strong>Was this any use?</strong> <a class="btn" href="{{ feedback_url }}" target="_blank" rel="noopener">Tell us<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <div id="feedback-thanks" tabindex="-1" hidden><h2>Thank you!</h2><p>That really helps. Now go enjoy your weekend.</p></div>
+  </section>
 </section>
 {% endblock %}
 

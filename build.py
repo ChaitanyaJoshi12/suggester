@@ -8,6 +8,7 @@ No API keys are used here. Only fetch_movies.py touches keys.
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -27,25 +28,40 @@ ROOT = Path(__file__).parent
 STATIC = ROOT / "static"
 SCRIPTS = ["picker.js", "sound.js", "pip.js", "scenes.js", "office.js", "feedback.js", "ui.js"]   # joined into app.js
 STYLES = ["style.css", "office.css"]                                                          # joined into style.css
+COUNTER_SHAPE = r"[a-z0-9-]+"
+ENDPOINT_SHAPE = r"https://script\.google\.com/macros/s/[\w-]+/exec"
+
+
+def public_value(value, shape, name):
+    """A missing or mistyped value never breaks the build: that feature just stays off."""
+    value = value.strip()
+    if value and not re.fullmatch(shape, value):
+        print(f"    Note: {name} in config.py doesn't look right, so that feature is off.")
+        return ""
+    return value
+
+
+COUNTER = public_value(config.GOATCOUNTER_CODE, COUNTER_SHAPE, "GOATCOUNTER_CODE")
+ENDPOINT = public_value(config.FEEDBACK_ENDPOINT, ENDPOINT_SHAPE, "FEEDBACK_ENDPOINT")
 PRIVACY_LINE = ("No accounts, no cookies. "
-                + ("We count visits anonymously, and feedback is up to you." if config.GOATCOUNTER_CODE else "Feedback is up to you."))
+                + ("We count visits anonymously, and feedback is up to you." if COUNTER else "Feedback is up to you."))
 
 
 def security_policy():
     """Extra addresses the page may talk to. Only the features switched on in config.py are allowed."""
     csp = {"img": "", "script": "", "connect": ""}
-    if config.GOATCOUNTER_CODE:
-        counter = f" https://{config.GOATCOUNTER_CODE}.goatcounter.com"
+    if COUNTER:
+        counter = f" https://{COUNTER}.goatcounter.com"
         csp = {"img": counter, "script": " https://gc.zgo.at", "connect": counter}
-    if config.FEEDBACK_ENDPOINT:
+    if ENDPOINT:
         csp["connect"] += " https://script.google.com https://script.googleusercontent.com"
     return csp
 
 
 def browser_config():
     """What the page needs to know. Everything here is public."""
-    return {"moods": config.MOODS, "activities": config.ACTIVITIES, "counter": config.GOATCOUNTER_CODE,
-            "endpoint": config.FEEDBACK_ENDPOINT}
+    return {"moods": config.MOODS, "activities": config.ACTIVITIES, "counter": COUNTER,
+            "endpoint": ENDPOINT}
 
 
 def run_tests():
@@ -110,7 +126,7 @@ def build(out_dir, preview):
     env.globals["ideas_at_home"] = lambda: Markup(ideas.render())
     context = {
         "title": config.SITE_TITLE, "cities": config.CITIES, "feedback_url": config.FEEDBACK_FORM_URL,
-        "questions": config.FEEDBACK_QUESTIONS, "feedback_on": bool(config.FEEDBACK_ENDPOINT), "counter_on": bool(config.GOATCOUNTER_CODE),
+        "questions": config.FEEDBACK_QUESTIONS, "feedback_on": bool(ENDPOINT), "counter_on": bool(COUNTER),
         "privacy_line": PRIVACY_LINE, "csp": security_policy(), "preview": preview,
         "built_on": nice_date(today),
         "movies_on": nice_date(date.fromisoformat(movies_fetched_on)) if movies_fetched_on else None,

@@ -93,7 +93,7 @@ var Sound = (function () {
   /* a low-pass filter keeps everything round and gentle; the compressor stops loud overlaps */
   function chain(c) {
     var soft = c.createBiquadFilter(), limit = c.createDynamicsCompressor(), volume = c.createGain();
-    soft.type = "lowpass"; soft.frequency.value = 2600; volume.gain.value = LOUDEST;
+    soft.type = "lowpass"; soft.frequency.value = 2600; limit.threshold.value = -6; limit.ratio.value = 12; volume.gain.value = LOUDEST;
     soft.connect(limit); limit.connect(volume); volume.connect(c.destination);
     return soft;
   }
