@@ -236,6 +236,632 @@
       "verified": true,
       "verified_on": "2026-12-11",
       "expires_on": null
+    },
+    {
+      "id": "bom-chai-and-games",
+      "city": "mumbai",
+      "category": "boardgame_cafe",
+      "title": "Chai & Games",
+      "venue": "Chai & Games",
+      "area": "Vile Parle West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Chai+%26+Games%2C+Vile+Parle+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Hundreds of games, chai, and people who love both.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-doolally-khar",
+      "city": "mumbai",
+      "category": "boardgame_cafe",
+      "title": "Board games at Doolally, Khar",
+      "venue": "Doolally Taproom",
+      "area": "Khar West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Doolally+Taproom%2C+Khar+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "main_character",
+        "empty_head"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "A taproom with a big shelf of games. It is a bar, so carry ID.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-doolally-andheri",
+      "city": "mumbai",
+      "category": "boardgame_cafe",
+      "title": "Board games at Doolally, Andheri",
+      "venue": "Doolally Taproom Andheri",
+      "area": "Veera Desai, Andheri West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Doolally+Taproom+Andheri%2C+Veera+Desai%2C+Andheri+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Easy games and a relaxed crowd. It is a bar, so carry ID.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-board-n-bistro",
+      "city": "mumbai",
+      "category": "boardgame_cafe",
+      "title": "Board n Bistro",
+      "venue": "Board n Bistro",
+      "area": "Vikhroli West, near Powai",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Board+n+Bistro%2C+Vikhroli+West%2C+near+Powai%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "date_mode"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Pay-per-play games with a full food menu.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-playteria",
+      "city": "mumbai",
+      "category": "boardgame_cafe",
+      "title": "Playteria",
+      "venue": "Playteria",
+      "area": "Mulund West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Playteria%2C+Mulund+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "empty_head"
+      ],
+      "who_tags": [
+        "two",
+        "group"
+      ],
+      "reason": "Board games, shakes and karaoke if you are brave.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-prithvi-cafe",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Prithvi Cafe",
+      "venue": "Prithvi Cafe",
+      "area": "Juhu",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Prithvi+Cafe%2C+Juhu%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "lowkey_lazy",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Under the trees beside the theatre. Come early, evenings fill up.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-kala-ghoda-cafe",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Kala Ghoda Cafe",
+      "venue": "Kala Ghoda Cafe",
+      "area": "Kala Ghoda, Fort",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Kala+Ghoda+Cafe%2C+Kala+Ghoda%2C+Fort%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Coffee in front, wine bar at the back. An easy long date.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-earth-cafe-bandra",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Earth Cafe",
+      "venue": "Earth Cafe",
+      "area": "Waterfield Road, Bandra West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Earth+Cafe%2C+Waterfield+Road%2C+Bandra+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "touch_grass"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "All vegan, soft colours and big windows. Look up, it is on the first floor.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-boojee-cafe",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Boojee Cafe",
+      "venue": "Boojee Cafe",
+      "area": "Off Perry Cross Road, Bandra West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Boojee+Cafe%2C+Off+Perry+Cross+Road%2C+Bandra+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "main_character",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two"
+      ],
+      "reason": "A tiny coffee shop that grew up. Come for the brews.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-subko-bandra",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Subko",
+      "venue": "Subko",
+      "area": "Chapel Road, Bandra West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Subko%2C+Chapel+Road%2C+Bandra+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "main_character",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Coffee and bakes in a restored 1925 bungalow.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-le-cafe-chembur",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Le Cafe",
+      "venue": "Le Cafe",
+      "area": "Chembur East",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Le+Cafe%2C+Chembur+East%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "An all-day Chembur favourite since 2004.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-nutcracker-kala-ghoda",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "The Nutcracker",
+      "venue": "The Nutcracker",
+      "area": "Kala Ghoda, Fort",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=The+Nutcracker%2C+Kala+Ghoda%2C+Fort%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "empty_head",
+        "lowkey_lazy"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Cheerful all-day breakfast. Pancakes count as a plan.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-bombay-to-barcelona",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Bombay to Barcelona Library Cafe",
+      "venue": "Bombay to Barcelona Library Cafe",
+      "area": "Marol, Andheri East",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Bombay+to+Barcelona+Library+Cafe%2C+Marol%2C+Andheri+East%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Books, coffee and a good cause: it supports street children.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-mokai-bandra",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Mokai",
+      "venue": "Mokai",
+      "area": "Pali Hill, Bandra West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Mokai%2C+Pali+Hill%2C+Bandra+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "main_character",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Asian-inspired café with a proper matcha bar.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-mag-st-cafe",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Mag St Cafe",
+      "venue": "Mag St Cafe",
+      "area": "Colaba",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Mag+St+Cafe%2C+Colaba%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "squad"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Café, bakehouse and casual dinner spot in one.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-village-shop",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "The Village Shop",
+      "venue": "The Village Shop",
+      "area": "Pali Hill, Bandra West",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=The+Village+Shop%2C+Pali+Hill%2C+Bandra+West%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "touch_grass",
+        "date_mode"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Calm organic café in an old Bandra bungalow.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-cafe-arpan",
+      "city": "mumbai",
+      "category": "cafe",
+      "title": "Cafe Arpan",
+      "venue": "Cafe Arpan",
+      "area": "Vile Parle East",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Cafe+Arpan%2C+Vile+Parle+East%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "lowkey_lazy",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Friendly café run by neurodivergent adults.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-malabar-nature-trail",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Malabar Hill Elevated Nature Trail",
+      "venue": "Malabar Hill Elevated Nature Trail",
+      "area": "Malabar Hill",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Malabar+Hill+Elevated+Nature+Trail%2C+Malabar+Hill%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "date_mode",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A walkway through the treetops with a sea view. Book a slot first.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-jijamata-udyaan",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Stroll in Jijamata Udyaan",
+      "venue": "Jijamata Udyaan",
+      "area": "Byculla East",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Jijamata+Udyaan%2C+Byculla+East%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "lowkey_lazy",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Old botanical garden with shade, benches and a zoo.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-maharashtra-nature-park",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Maharashtra Nature Park",
+      "venue": "Maharashtra Nature Park",
+      "area": "Sion–Bandra Link Road",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Maharashtra+Nature+Park%2C+Sion%E2%80%93Bandra+Link+Road%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "A quiet city forest with lots of butterflies. Shuts mid-afternoon.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-bhakti-park",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Picnic at Bhakti Park",
+      "venue": "Bhakti Park Udyan",
+      "area": "Wadala East",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Bhakti+Park+Udyan%2C+Wadala+East%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "squad",
+        "touch_grass",
+        "empty_head"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Big lawns and long paths. Bring friends and a mat.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-priyadarshini-park",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Sunset at Priyadarshini Park",
+      "venue": "Priyadarshini Park",
+      "area": "Nepean Sea Road",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Priyadarshini+Park%2C+Nepean+Sea+Road%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "lowkey_lazy",
+        "touch_grass"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Sea-facing track with great sunsets. Shut around midday.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-cec-goregaon",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Nature walk at CEC, Goregaon",
+      "venue": "Conservation Education Centre",
+      "area": "Film City, Goregaon East",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Conservation+Education+Centre%2C+Film+City%2C+Goregaon+East%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "touch_grass",
+        "main_character"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Forest trails and butterflies by BNHS. Best to book ahead.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
+    },
+    {
+      "id": "bom-juhu-beachfront-park",
+      "city": "mumbai",
+      "category": "anytime",
+      "title": "Evening at Juhu Beachfront Park",
+      "venue": "Juhu Beachfront Park",
+      "area": "Juhu Tara",
+      "start": null,
+      "end": null,
+      "price_text": null,
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Juhu+Beachfront+Park%2C+Juhu+Tara%2C+Mumbai",
+      "link_label": "Open in Google Maps",
+      "mood_tags": [
+        "date_mode",
+        "empty_head",
+        "squad"
+      ],
+      "who_tags": [
+        "solo",
+        "two",
+        "group"
+      ],
+      "reason": "Green space right above the beach. Open mornings and evenings.",
+      "verified": false,
+      "verified_on": null,
+      "expires_on": null
     }
   ]
 }

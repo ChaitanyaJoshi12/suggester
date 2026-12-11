@@ -12,7 +12,7 @@
   var MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
   var LOOK = 1900;                       // ms to enjoy the back of a card before moving on
   var DATA = null, loading = true;
-  var mood = null, act = null, seed = newSeed(), shownIds = [];
+  var mood = null, act = null, seed = newSeed(), seenIds = [];
   var play = Sound.play, feedback = Feedback(play);
   var list = $("cards"), hero = $("hero");
 
@@ -220,7 +220,7 @@
       $("pick-city").scrollIntoView({ block: "center", behavior: smooth() });
       return;
     }
-    act = shown; seed = newSeed(); shownIds = [];
+    act = shown; seed = newSeed(); seenIds = [];
     play("yes"); buzz(15);
     go("ideas");
   }
@@ -282,17 +282,24 @@
       else state("oops", "Well, that didn't load.", "It's us, not you. Try again, or go with one of these. No internet needed:", true);
       return;
     }
-    var result = search(act, shuffled ? shownIds : []), byId = {};
+    var result = search(act, shuffled ? seenIds : []), byId = {};
     DATA.cards.forEach(function (c) { byId[c.id] = c; });
     result.picks.forEach(function (p, i) { $("results").appendChild(idea(byId[p.id], p.label, i)); });
-    shownIds = result.picks.map(function (p) { return p.id; });
+    var now = result.picks.map(function (p) { return p.id; });
+    var round = now.some(function (id) { return seenIds.indexOf(id) >= 0; });   // seen everything: start over
+    seenIds = round || !shuffled ? now : seenIds.concat(now);
+    if (shuffled && !result.picks.some(function (p) { return p.label === "match"; })) {   // none left of what they asked for:
+      var cats = DATA.settings.intents[intent(act)];                                      // bring those back next time
+      seenIds = seenIds.filter(function (id) { return cats.indexOf(byId[id].category) < 0; });
+    }
     var n = result.picks.length, hits = result.picks.filter(function (p) { return p.label === "match"; }).length;
     if (result.status === "none") {
-      state("home", "Nothing listed for that", "We have no " + lower(act) + " in " + cityName() + " this weekend. " + (n ? "These work any time, though:" : "These never sell out, though:"));
+      state("home", "Nothing listed for that", "We have no " + lower(act) + " in " + cityName() + " this weekend. " + (n ? "These come close, though:" : "These never sell out, though:"));
     } else {
       state("");
       var say = result.status === "ok" ? n + " ideas. Pick one and go." :
-        "Only " + hits + " proper " + (hits === 1 ? "match" : "matches") + " this weekend, so Pip added " + (n - hits) + " more that " + (n - hits === 1 ? "works" : "work") + " any time.";
+        hits ? hits + " spot on, and " + (n - hits) + " more that " + (n - hits === 1 ? "comes" : "come") + " close." :
+        "That's all the " + lower(act) + " we know in " + cityName() + ". These come close.";
       /* an invisible space makes two equal messages differ, so screen readers announce both */
       $("ideas-status").textContent = (shuffled ? "Shuffled! " : "") + say + (seed % 2 ? "\u00a0" : "");
     }
@@ -305,7 +312,7 @@
     a.appendChild(el("span", "sr-only", " (opens in a new tab)"));
     return a;
   }
-  var SCENE_FOR = { comedy: "standup", play: "standup", music: "gig", boardgame_cafe: "games", anytime: "walk", sports: "walk", movie: "movie" };
+  var SCENE_FOR = { comedy: ["standup"], play: ["standup"], music: ["gig"], boardgame_cafe: ["games"], cafe: ["cafe", "counter"], anytime: ["walk"], sports: ["walk"], movie: ["movie"] };
   function idea(c, label, i) {
     var li = el("li", "idea"), pic = el("div", "idea-pic"), body = el("div", "idea-body"), film = c.category === "movie", place = DATA.cities[city()];
     li.style.setProperty("--i", i);
@@ -314,11 +321,12 @@
       img.addEventListener("error", function () { img.remove(); pic.insertAdjacentHTML("afterbegin", art("movie")); });
       pic.appendChild(img);
     } else {
-      var scene = SCENE_FOR[c.category];
+      var water = c.category === "anytime" && /\b(lake|tank|drive|beach|beachfront|carter road|priyadarshini)\b/i.test(c.title + " " + c.venue);
+      var scenes = water ? ["lake"] : SCENE_FOR[c.category], scene = scenes[i % scenes.length];
       pic.innerHTML = art(scene);
-      if (scene !== "standup" && i % 2) pic.classList.add("mirror");      // same scene twice? at least face the other way
+      if (scene !== "standup" && Math.floor(i / scenes.length) % 2) pic.classList.add("mirror");      // same scene twice? at least face the other way
     }
-    pic.appendChild(el("span", "idea-tag", label === "match" ? c.type_label : label === "closest" ? "Closest match" : "Anytime idea"));
+    pic.appendChild(el("span", "idea-tag", label === "match" ? c.type_label : label === "closest" ? "Closest match" : "Also fits: " + c.type_label));
     if (c.rating) pic.appendChild(el("span", "idea-tag right", "IMDb " + c.rating.toFixed(1)));
     li.appendChild(pic);
 

@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import config
 from suggester.cards import curated_card, movie_card, movie_reason, picker_settings
 from suggester.picker import day_window_ms, pick, rng_from_seed, weekend_window_ms
 from suggester.weekend import IST, day_window, weekend_window
@@ -26,6 +27,10 @@ def anytime(id, **kw):
     return curated_card(make_item(id=id, category="anytime", start=None, end=None, venue=None, **kw))
 
 
+def cafe(id, **kw):
+    return curated_card(make_item(id=id, category="cafe", start=None, end=None, venue=f"V {id}", **kw))
+
+
 def film(tmdb_id, genres=("Comedy",), rating=7.0, release="2026-11-14"):
     return movie_card({"tmdb_id": tmdb_id, "title": f"Film {tmdb_id}", "genres": list(genres),
                        "runtime": 120, "imdb_rating": rating, "release_date": release},
@@ -43,11 +48,11 @@ def ids(result):
 
 
 class PickerTests(unittest.TestCase):
-    def test_ok_returns_three_to_five(self):
+    def test_ok_returns_five(self):
         cards = [event(f"e{i}", cat) for i, cat in enumerate(["comedy", "music", "play", "sports", "comedy", "music"])]
         r = pick(cards, prefs(), SETTINGS, NOW_MS)
         self.assertEqual(r["status"], "ok")
-        self.assertTrue(3 <= len(r["picks"]) <= 5)
+        self.assertEqual(len(r["picks"]), 5)
         self.assertTrue(all(p["label"] == "match" for p in r["picks"]))
 
     def test_other_cities_excluded(self):
@@ -60,7 +65,7 @@ class PickerTests(unittest.TestCase):
         self.assertIn("c1", got)
         self.assertIn("p1", got)
         self.assertEqual([p["label"] for p in pick(cards, prefs(intent="stage"), SETTINGS, NOW_MS)["picks"]
-                          if p["id"] == "m1"], ["closest"])
+                          if p["id"] == "m1"], ["related"])
 
     def test_who_filter(self):
         cards = [event("group-only", who_tags=["group"]), event("for-two", who_tags=["two"])]
@@ -87,7 +92,7 @@ class PickerTests(unittest.TestCase):
             self.assertEqual(r["picks"][0]["id"], "match")
 
     def test_variety_max_two_per_category_and_one_per_venue(self):
-        cards = [event(f"c{i}", "comedy") for i in range(5)] + [event("m1", "music"), event("s1", "sports")]
+        cards = [event(f"c{i}", "comedy") for i in range(5)] + [event("m1", "music"), event("m2", "music"), event("s1", "sports")]
         cards += [event("same-venue", "play", venue="Venue c0")]
         for seed in range(20):
             r = pick(cards, prefs(seed=seed), SETTINGS, NOW_MS)
@@ -110,17 +115,42 @@ class PickerTests(unittest.TestCase):
     def test_same_venue_allowed_when_results_are_thin(self):
         cards = [event("sat", "music", day=21, venue="Hall"), event("sun", "music", day=22, venue="Hall"), anytime("walk")]
         r = pick(cards, prefs(intent="music"), SETTINGS, NOW_MS)
-        self.assertEqual([p["label"] for p in r["picks"]], ["match", "match", "anytime"])
+        self.assertEqual([p["label"] for p in r["picks"]], ["match", "match", "closest"])
 
     def test_single_category_intent_not_capped(self):
         cards = [film(i) for i in range(1, 7)]
         self.assertEqual(len(pick(cards, prefs(intent="movie"), SETTINGS, NOW_MS)["picks"]), 5)
 
-    def test_thin_results_fall_back_to_anytime_ideas(self):
+    def test_always_five_exact_first_then_related_in_order(self):
+        cards = [cafe(f"c{i}") for i in range(4)] + [film(i) for i in range(9)] + [anytime("walk")]
+        cards += [curated_card(make_item(id=f"b{i}", category="boardgame_cafe", venue=f"B{i}", start=None, end=None)) for i in range(2)]
+        for seed in range(20):
+            r = pick(cards, prefs(intent="boardgame_cafe", seed=seed), SETTINGS, NOW_MS)
+            self.assertEqual(r["status"], "thin")
+            self.assertEqual({p["id"][0] for p in r["picks"][:2]}, {"b"})
+            self.assertEqual({p["id"][0] for p in r["picks"][2:]}, {"c"})
+            self.assertEqual([p["label"] for p in r["picks"]], ["match"] * 2 + ["related"] * 3)
+
+    def test_shuffle_shows_new_ideas_until_they_run_out(self):
+        cards = [cafe(f"c{i}") for i in range(7)] + [anytime(f"w{i}") for i in range(3)]
+        seen = []
+        first = ids(pick(cards, prefs(intent="cafe", seed=1), SETTINGS, NOW_MS))
+        second = pick(cards, prefs(intent="cafe", seed=2, exclude=first), SETTINGS, NOW_MS)
+        self.assertEqual([p["label"] for p in second["picks"]], ["match"] * 2 + ["related"] * 3)
+        seen = first + ids(second)
+        self.assertEqual(len(set(seen)), 10)
+        third = pick(cards, prefs(intent="cafe", seed=3, exclude=seen), SETTINGS, NOW_MS)
+        self.assertEqual([p["label"] for p in third["picks"]], ["match"] * 5)
+
+    def test_every_activity_and_mood_has_related_categories(self):
+        self.assertEqual(set(SETTINGS["related"]), set(SETTINGS["intents"]))
+        self.assertEqual(len({m["best"] for m in config.MOODS}), len(config.MOODS), "two moods share a best pick")
+
+    def test_thin_results_fall_back_to_other_ideas(self):
         cards = [event("only-one"), anytime("walk"), anytime("picnic")]
         r = pick(cards, prefs(intent="stage"), SETTINGS, NOW_MS)
         self.assertEqual(r["status"], "thin")
-        self.assertEqual([p["label"] for p in r["picks"]], ["match", "anytime", "anytime"])
+        self.assertEqual([p["label"] for p in r["picks"]], ["match", "closest", "closest"])
 
     def test_no_matches_shows_closest_vibes(self):
         cards = [event("comedy-show", "comedy")]
@@ -187,7 +217,7 @@ class JavaScriptParityTests(unittest.TestCase):
 
     def test_js_matches_python(self):
         rnd = random.Random(42)
-        cats = ["comedy", "play", "music", "sports", "boardgame_cafe"]
+        cats = ["comedy", "play", "music", "sports", "boardgame_cafe", "cafe"]
         moods = ["touch_grass", "main_character", "lowkey_lazy", "squad", "date_mode", "empty_head"]
         cards = []
         for i in range(40):
@@ -195,7 +225,7 @@ class JavaScriptParityTests(unittest.TestCase):
             kw = dict(city=rnd.choice(["gurugram", "mumbai"]), mood_tags=rnd.sample(moods, 2),
                       who_tags=rnd.sample(["solo", "two", "group"], rnd.randint(1, 3)),
                       verified_on=rnd.choice(["2026-11-05", "2026-11-12", "2026-11-18"]))
-            if cat == "boardgame_cafe":
+            if cat in ("boardgame_cafe", "cafe"):
                 cards.append(curated_card(make_item(id=f"x{i}", category=cat, start=None, end=None, **kw)))
             else:
                 cards.append(event(f"x{i}", cat, venue=f"Hall {i % 4}", day=rnd.choice([20, 21, 22, 23]), **kw))
@@ -207,7 +237,8 @@ class JavaScriptParityTests(unittest.TestCase):
         for n in range(60):
             p = {"city": rnd.choice(["gurugram", "mumbai", "bengaluru"]), "mood": rnd.choice(moods),
                  "intent": rnd.choice(list(SETTINGS["intents"])), "who": rnd.choice(["any", "solo", "two", "group"]),
-                 "day": rnd.choice(["any", "sat", "sun"]), "seed": rnd.randint(1, 2**31), "exclude": []}
+                 "day": rnd.choice(["any", "sat", "sun"]), "seed": rnd.randint(1, 2**31),
+                 "exclude": [c["id"] for c in rnd.sample(cards, rnd.choice([0, 0, 15, 30]))]}
             now = NOW_MS + rnd.randint(0, 5 * 24) * 3600 * 1000
             cases.append({"prefs": p, "now": now})
 

@@ -1,16 +1,18 @@
-"""Chooses 3-5 suggestions. Plain rules, no AI.
+"""Chooses 5 suggestions. Plain rules, no AI.
 
-The browser runs the same rules (static/app.js -> Picker). tests/test_picker.py
+The browser runs the same rules (static/picker.js). tests/test_picker.py
 checks both give identical answers, so if you change one, change the other.
 
 Steps:
-  1. keep cards for this city that are still showable right now
-  2. keep cards that happen on the chosen day and match category + who's coming
-  3. score: mood tag, who tag, how well the category fits the mood, good rating,
-     plus a small random "jitter" so Reshuffle gives a different mix
-  4. pick top scores with variety (max 2 per category, 1 per venue unless results are thin);
-     in a mix, at most 1 film, shown after the other ideas
-  5. too few? add anytime ideas, then "closest vibes" from other categories
+  1. keep cards for this city that are still showable and on this weekend
+  2. score each: mood tag, who tag, how well the category fits the mood, good rating,
+     plus a small random "jitter" so Shuffle gives a different mix
+  3. fill 5 places, best first, stopping as soon as they are full:
+       a. exactly what was asked for, not seen yet        label "match"
+       b. the related categories, in order, not seen yet  label "related"
+       c. a and b again, now allowing ones already seen
+       d. anything else in the city                       label "closest"
+     When several categories are asked for: max 2 of each, at most 1 film, film last.
 """
 
 from datetime import datetime, timedelta, timezone
@@ -105,10 +107,7 @@ def score(card, prefs, settings, rng):
     s += w["fit"] * settings["fit"].get(prefs["mood"], {}).get(card["category"], 0)
     if (card.get("rating") or 0) >= 7.5:
         s += w["good_rating"]
-    s += w["jitter"] * rng()
-    if card["id"] in prefs.get("exclude", []):
-        s -= 100   # already shown: prefer something new, but allow if nothing else
-    return s
+    return s + w["jitter"] * rng()
 
 
 def ranked(cards, prefs, settings, rng):
@@ -119,63 +118,56 @@ def ranked(cards, prefs, settings, rng):
 
 def pick(cards, prefs, settings, now_ms):
     """prefs: city, mood, intent, who ('any'|'solo'|'two'|'group'), day ('any'|'sat'|'sun'),
-    seed (int), exclude (ids already shown). Returns {status, picks:[{id, label}]}."""
+    seed (int), exclude (ids already shown). Returns {status, picks:[{id, label}]}.
+    status: ok = all 5 are exact, thin = some are, none = the city has none of that."""
     w = settings["scoring"]
     rng = rng_from_seed(prefs.get("seed", 1))
     categories = settings["intents"][prefs["intent"]]
+    mixed = len(categories) > 1
+    seen = set(prefs.get("exclude", []))
     window = day_window_ms(now_ms, prefs["day"])
 
     pool = [c for c in cards
             if c["city"] in (prefs["city"], "*")
             and visible_now(c, now_ms, settings["event_max_age_days"])
             and available(c, window, now_ms)]
-    strict = [c for c in pool
-              if c["category"] in categories
-              and (prefs["who"] == "any" or prefs["who"] in c["who_tags"])]
+    fits = [c for c in pool if prefs["who"] == "any" or prefs["who"] in c["who_tags"]]
 
     picks, used_ids, used_venues, per_cat = [], set(), set(), {}
 
-    def add(card, label, cap_categories, one_per_venue=True):
-        if card["id"] in used_ids:
-            return False
-        if one_per_venue and card.get("venue") and card["venue"] in used_venues:
-            return False
-        cap = w["max_movies_in_mix"] if card["category"] == "movie" else w["max_per_category"]
-        if cap_categories and per_cat.get(card["category"], 0) >= cap:
-            return False
-        picks.append({"id": card["id"], "label": label})
-        used_ids.add(card["id"])
-        if card.get("venue"):
-            used_venues.add(card["venue"])
-        per_cat[card["category"]] = per_cat.get(card["category"], 0) + 1
-        return True
+    def add_all(cards, label, capped, one_per_venue=True):
+        for c in cards:
+            if len(picks) >= w["results"]:
+                return
+            if c["id"] in used_ids or (one_per_venue and c.get("venue") and c["venue"] in used_venues):
+                continue
+            cap = w["max_movies_in_mix"] if c["category"] == "movie" else w["max_per_category"]
+            if capped and per_cat.get(c["category"], 0) >= cap:
+                continue
+            picks.append({"id": c["id"], "label": label})
+            used_ids.add(c["id"])
+            if c.get("venue"):
+                used_venues.add(c["venue"])
+            per_cat[c["category"]] = per_cat.get(c["category"], 0) + 1
 
-    best = ranked(strict, prefs, settings, rng)
-    for c in best:
-        if len(picks) >= w["max_results"]:
-            break
-        add(c, "match", cap_categories=len(categories) > 1)
-    for c in best:   # still thin: a second event at the same venue beats a filler
-        if len(picks) >= w["min_results"]:
-            break
-        add(c, "match", cap_categories=len(categories) > 1, one_per_venue=False)
-    matches = len(picks)
-    if len(categories) > 1:
-        films = {c["id"] for c in best if c["category"] == "movie"}
+    exact = ranked([c for c in fits if c["category"] in categories], prefs, settings, rng)
+    related = []
+    for cat in settings["related"][prefs["intent"]]:
+        if cat not in categories:
+            related += ranked([c for c in fits if c["category"] == cat], prefs, settings, rng)
+
+    for repeats in (False, True):
+        mine = [c for c in exact if (c["id"] in seen) == repeats]
+        add_all(mine, "match", mixed)
+        add_all(mine, "match", mixed, one_per_venue=False)   # a second show at one venue beats a filler
+        add_all([c for c in related if (c["id"] in seen) == repeats], "related", False)
+    rest = ranked(pool, prefs, settings, rng)
+    add_all([c for c in rest if c["id"] not in seen], "closest", True)
+    add_all(rest, "closest", True)
+
+    if mixed:
+        films = {c["id"] for c in pool if c["category"] == "movie"}
         picks.sort(key=lambda p: p["id"] in films)   # keeps the order, films last
-
-    if matches < w["min_results"]:
-        anytime = [c for c in pool if c["category"] == "anytime"]
-        for c in ranked(anytime, prefs, settings, rng):
-            if len(picks) >= w["min_results"]:
-                break
-            add(c, "anytime", cap_categories=False)
-    if len(picks) < w["min_results"]:
-        others = [c for c in pool if c["category"] != "anytime"]
-        for c in ranked(others, prefs, settings, rng):
-            if len(picks) >= w["min_results"]:
-                break
-            add(c, "closest", cap_categories=True)
-
-    status = "ok" if matches >= w["min_results"] else ("thin" if matches else "none")
+    matches = sum(p["label"] == "match" for p in picks)
+    status = "none" if not exact else ("ok" if matches >= w["results"] else "thin")
     return {"status": status, "picks": picks}

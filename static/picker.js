@@ -66,9 +66,7 @@ var Picker = (function () {
     if (prefs.who !== "any" && c.who_tags.indexOf(prefs.who) >= 0) s += w.who_tag;
     s += w.fit * (((settings.fit[prefs.mood]) || {})[c.category] || 0);
     if ((c.rating || 0) >= 7.5) s += w.good_rating;
-    s += w.jitter * rng();
-    if ((prefs.exclude || []).indexOf(c.id) >= 0) s -= 100;
-    return s;
+    return s + w.jitter * rng();
   }
   function ranked(cards, prefs, settings, rng) {
     var scored = cards.map(function (c) { return [score(c, prefs, settings, rng), c]; });
@@ -82,51 +80,53 @@ var Picker = (function () {
   function pick(cards, prefs, settings, now) {
     var w = settings.scoring;
     var rng = rngFromSeed(prefs.seed || 1);
-    var cats = settings.intents[prefs.intent];
+    var cats = settings.intents[prefs.intent], mixed = cats.length > 1, seen = prefs.exclude || [];
     var win = dayWindow(now, prefs.day);
 
     var pool = cards.filter(function (c) {
       return (c.city === prefs.city || c.city === "*") &&
         visibleNow(c, now, settings.event_max_age_days) && available(c, win, now);
     });
-    var strict = pool.filter(function (c) {
-      return cats.indexOf(c.category) >= 0 &&
-        (prefs.who === "any" || c.who_tags.indexOf(prefs.who) >= 0);
-    });
+    var fits = pool.filter(function (c) { return prefs.who === "any" || c.who_tags.indexOf(prefs.who) >= 0; });
+    function rank(list) { return ranked(list, prefs, settings, rng); }
+    function isSeen(c) { return seen.indexOf(c.id) >= 0; }
 
     var picks = [], usedIds = {}, usedVenues = {}, perCat = {};
-    function add(c, label, cap, sameVenueOk) {
-      if (usedIds[c.id]) return false;
-      if (!sameVenueOk && c.venue && usedVenues[c.venue]) return false;
-      var most = c.category === "movie" ? w.max_movies_in_mix : w.max_per_category;
-      if (cap && (perCat[c.category] || 0) >= most) return false;
-      picks.push({ id: c.id, label: label });
-      usedIds[c.id] = true;
-      if (c.venue) usedVenues[c.venue] = true;
-      perCat[c.category] = (perCat[c.category] || 0) + 1;
-      return true;
+    function addAll(list, label, capped, sameVenueOk) {
+      list.forEach(function (c) {
+        if (picks.length >= w.results || usedIds[c.id]) return;
+        if (!sameVenueOk && c.venue && usedVenues[c.venue]) return;
+        var most = c.category === "movie" ? w.max_movies_in_mix : w.max_per_category;
+        if (capped && (perCat[c.category] || 0) >= most) return;
+        picks.push({ id: c.id, label: label });
+        usedIds[c.id] = true;
+        if (c.venue) usedVenues[c.venue] = true;
+        perCat[c.category] = (perCat[c.category] || 0) + 1;
+      });
     }
 
-    var list = ranked(strict, prefs, settings, rng), i;
-    for (i = 0; i < list.length && picks.length < w.max_results; i++) add(list[i], "match", cats.length > 1);
-    for (i = 0; i < list.length && picks.length < w.min_results; i++) add(list[i], "match", cats.length > 1, true);
-    var matches = picks.length;
-    if (cats.length > 1) {                // films go last in a mix
+    var exact = rank(fits.filter(function (c) { return cats.indexOf(c.category) >= 0; })), related = [];
+    settings.related[prefs.intent].forEach(function (cat) {
+      if (cats.indexOf(cat) < 0) related = related.concat(rank(fits.filter(function (c) { return c.category === cat; })));
+    });
+
+    [false, true].forEach(function (repeats) {
+      var mine = exact.filter(function (c) { return isSeen(c) === repeats; });
+      addAll(mine, "match", mixed);
+      addAll(mine, "match", mixed, true);      // a second show at one venue beats a filler
+      addAll(related.filter(function (c) { return isSeen(c) === repeats; }), "related", false);
+    });
+    var rest = rank(pool);
+    addAll(rest.filter(function (c) { return !isSeen(c); }), "closest", true);
+    addAll(rest, "closest", true);
+
+    if (mixed) {                               // films go last in a mix
       var isFilm = {};
-      list.forEach(function (c) { if (c.category === "movie") isFilm[c.id] = true; });
+      pool.forEach(function (c) { if (c.category === "movie") isFilm[c.id] = true; });
       picks = picks.filter(function (p) { return !isFilm[p.id]; }).concat(picks.filter(function (p) { return isFilm[p.id]; }));
     }
-
-    if (matches < w.min_results) {
-      list = ranked(pool.filter(function (c) { return c.category === "anytime"; }), prefs, settings, rng);
-      for (i = 0; i < list.length && picks.length < w.min_results; i++) add(list[i], "anytime", false);
-    }
-    if (picks.length < w.min_results) {
-      list = ranked(pool.filter(function (c) { return c.category !== "anytime"; }), prefs, settings, rng);
-      for (i = 0; i < list.length && picks.length < w.min_results; i++) add(list[i], "closest", true);
-    }
-    var status = matches >= w.min_results ? "ok" : (matches ? "thin" : "none");
-    return { status: status, picks: picks };
+    var matches = picks.filter(function (p) { return p.label === "match"; }).length;
+    return { status: !exact.length ? "none" : matches >= w.results ? "ok" : "thin", picks: picks };
   }
 
   return { pick: pick, rngFromSeed: rngFromSeed, weekendWindow: weekendWindow, dayWindow: dayWindow };

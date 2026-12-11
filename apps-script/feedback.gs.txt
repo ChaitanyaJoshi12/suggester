@@ -15,7 +15,7 @@
 var ALLOWED = {
   "city": ["Gurugram", "Bengaluru", "Mumbai"],
   "mood": ["Brain: fried", "Cozy mode", "Touch grass", "Squad up", "Main character", "Date mode"],
-  "activity": ["Movie", "Stand-up or a play", "Live music", "Board games", "Out and about", "Surprise me"],
+  "activity": ["Movie", "Stand-up or a play", "Live music", "Board games", "Cafés", "Out and about", "Surprise me"],
   "would_do": ["Yes", "Maybe", "No"],
   "missing": ["Not enough options for my city", "Not my kind of plans", "Felt outdated or wrong", "Too generic", "Other"],
   "again": ["Definitely", "Probably", "Not sure", "No"]

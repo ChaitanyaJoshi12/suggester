@@ -53,10 +53,10 @@ def curated_card(item):
     city_name = config.CITIES[item["city"]]["name"]
     if is_event:
         when = when_text(item["start"], item["end"])
-    elif cat == "boardgame_cafe":
+    elif cat in ("boardgame_cafe", "cafe"):
         when = "Check opening hours on site"
     else:
-        when = "Any time this weekend"
+        when = "This weekend. Check opening hours first"   # many parks have gates and closing times
     place = ", ".join(p for p in [item["venue"], item["area"]] if p)
     return {
         "id": item["id"], "city": item["city"], "category": cat,
@@ -110,11 +110,20 @@ def intent_categories():
     return cats
 
 
+def related_categories():
+    """Activity id -> the next-best categories, used to reach 5 ideas."""
+    related = {i["id"]: i["related"] for i in config.INTENTS}
+    for mood in config.MOODS:
+        related[f"surprise_{mood['id']}"] = related["surprise"]
+    return related
+
+
 def picker_settings():
     """The subset of config the picker needs. Sent to the browser too."""
     return {
         "scoring": config.SCORING,
         "fit": config.MOOD_CATEGORY_FIT,
         "intents": intent_categories(),
+        "related": related_categories(),
         "event_max_age_days": config.EVENT_MAX_AGE_DAYS,
     }
