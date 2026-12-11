@@ -207,3 +207,13 @@ What each step taught me: commands, concepts and why they matter.
 - **A number gave away a bug.** The desk page grew 8 pixels after the second tap, because a longer headline wrapped and nudged the laptop. Now space for two lines is always reserved.
 - **Screen readers announce changes.** Two reshuffles in a row gave the same message, which may stay silent. An invisible space now makes each message different.
 - **Read the brief again at the end.** Going through it line by line showed exactly what was left to do: vibration.
+
+# Redesign v3
+
+## v3 sample — Agree the look before building
+
+- **A style sample is cheap to change.** I made one small page (the bunny, six cards and one finished card back) to react to before any real screens. Changing a drawing now takes minutes; changing it after ten steps takes days.
+- **Keep experiments out of `/docs`.** The sample lives in `design/`, so it's never on the live site. I share only that folder over Wi-Fi, because the main folder also holds my secret `.env`.
+- **Soft colours come from close neighbours.** Each card blends three related shades instead of one loud colour.
+- **How a thrown card works.** It starts tiny in the bunny's hand, spins as it rises, then drops upright into its place with a small bounce. The cards leave 0.19 seconds apart, which makes it feel like dealing.
+- **Inspired by, not copied from.** Famous cartoon characters are protected, so Pip has his own colours, clothes and face.
