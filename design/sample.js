@@ -33,7 +33,7 @@
       back.querySelector("svg").setAttribute("preserveAspectRatio", "xMidYMid slice");
       li.firstChild.appendChild(back);
       var front = li.querySelector(".front");
-      var flip = function (open) { li.classList.toggle("flipped", open); back.inert = !open; front.inert = open; (open ? back.querySelector(".btn") : front).focus({ preventScroll: true }); };
+      var flip = function (open) { li.classList.toggle("flipped", open); back.inert = !open; front.inert = open; setTimeout(function () { (open ? back.querySelector(".btn") : front).focus({ preventScroll: true }); }, calm ? 20 : 260);   /* once that side is showing */ };
       front.addEventListener("click", function () { flip(true); });
       back.querySelector(".flipback").addEventListener("click", function () { flip(false); });
     }
