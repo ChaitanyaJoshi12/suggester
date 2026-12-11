@@ -100,3 +100,10 @@ What each step taught me: commands, concepts and why they matter.
 - **GitHub Pages** is free web hosting from a repo. It's set to serve the `docs/` folder of `main`, so every push that changes `docs/` updates the live site within a minute or two.
 - **Public means public.** Anyone can read the code, so I checked the list of files before uploading. `.env` isn't in it, and asking the live site for `/.env` gives "404 Not Found".
 - **Check the real thing.** A site can work on my laptop and break online, for example from a wrong path. So the whole flow was tested again on the live address.
+
+## Step 8 — Publishing the first verified places
+
+- I checked all 9 places on Google Maps myself, then each one was changed to `"verified": true` with the date in `"verified_on"`.
+- **Weekly loop:** edit data → `build.py` → commit → push. The live site only changes after a successful build and a push.
+- **A test can have a bug too.** One test compared my real data with a fixed date (19 Nov), so it failed as soon as I verified something later. Fake data can use a fixed date; real data needs today's date.
+- **Stop when the build fails.** The data was pushed once even though the build had failed. The live site was fine because `docs/` hadn't changed, but the right order is: build passes first, then push.

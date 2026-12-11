@@ -6,7 +6,7 @@ from pathlib import Path
 
 import config
 from suggester.validate import ValidationError, is_visible, load_curated, validate_item
-from suggester.weekend import IST, day_window, weekend_window
+from suggester.weekend import IST, day_window, now_ist, today_ist, weekend_window
 from tests.helpers import WEDNESDAY, make_item
 
 TODAY = WEDNESDAY.date()
@@ -91,7 +91,8 @@ class LoadCuratedTests(unittest.TestCase):
 
     def test_real_data_files_are_valid(self):
         folder = Path(__file__).parent.parent / "data" / "curated"
-        load_curated(folder, TODAY)  # raises if anything is wrong
+        # Real data needs the real date; the fixed TODAY is only for fake items.
+        load_curated(folder, today_ist(now_ist()))  # raises if anything is wrong
 
 
 class VisibilityTests(unittest.TestCase):
