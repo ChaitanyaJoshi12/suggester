@@ -95,9 +95,9 @@ var Picker = (function () {
     });
 
     var picks = [], usedIds = {}, usedVenues = {}, perCat = {};
-    function add(c, label, cap) {
+    function add(c, label, cap, sameVenueOk) {
       if (usedIds[c.id]) return false;
-      if (c.venue && usedVenues[c.venue]) return false;
+      if (!sameVenueOk && c.venue && usedVenues[c.venue]) return false;
       if (cap && (perCat[c.category] || 0) >= w.max_per_category) return false;
       picks.push({ id: c.id, label: label });
       usedIds[c.id] = true;
@@ -108,6 +108,7 @@ var Picker = (function () {
 
     var list = ranked(strict, prefs, settings, rng), i;
     for (i = 0; i < list.length && picks.length < w.max_results; i++) add(list[i], "match", cats.length > 1);
+    for (i = 0; i < list.length && picks.length < w.min_results; i++) add(list[i], "match", cats.length > 1, true);
     var matches = picks.length;
 
     if (matches < w.min_results) {

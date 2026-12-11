@@ -95,6 +95,11 @@ class PickerTests(unittest.TestCase):
             self.assertLessEqual(sum(i.startswith("c") for i in got), 2)
             self.assertFalse("same-venue" in got and "c0" in got)
 
+    def test_same_venue_allowed_when_results_are_thin(self):
+        cards = [event("sat", "music", day=21, venue="Hall"), event("sun", "music", day=22, venue="Hall"), anytime("walk")]
+        r = pick(cards, prefs(intent="music"), SETTINGS, NOW_MS)
+        self.assertEqual([p["label"] for p in r["picks"]], ["match", "match", "anytime"])
+
     def test_single_category_intent_not_capped(self):
         cards = [film(i) for i in range(1, 7)]
         self.assertEqual(len(pick(cards, prefs(intent="movie"), SETTINGS, NOW_MS)["picks"]), 5)
@@ -181,7 +186,7 @@ class JavaScriptParityTests(unittest.TestCase):
             if cat == "boardgame_cafe":
                 cards.append(curated_card(make_item(id=f"x{i}", category=cat, start=None, end=None, **kw)))
             else:
-                cards.append(event(f"x{i}", cat, day=rnd.choice([20, 21, 22, 23]), **kw))
+                cards.append(event(f"x{i}", cat, venue=f"Hall {i % 4}", day=rnd.choice([20, 21, 22, 23]), **kw))
         cards += [anytime(f"a{i}", mood_tags=rnd.sample(moods, 2)) for i in range(4)]
         cards += [film(i, genres=[rnd.choice(["Comedy", "Drama", "Action"])], rating=rnd.choice([6.0, 7.2, 8.0]),
                        release=rnd.choice(["2026-11-14", "2026-11-21", "2026-12-25"])) for i in range(6)]

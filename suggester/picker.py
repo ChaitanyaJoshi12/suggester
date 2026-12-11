@@ -8,7 +8,7 @@ Steps:
   2. keep cards that happen on the chosen day and match category + who's coming
   3. score: mood tag, who tag, how well the category fits the mood, good rating,
      plus a small random "jitter" so Reshuffle gives a different mix
-  4. pick top scores with variety (max 2 per category, 1 per venue)
+  4. pick top scores with variety (max 2 per category, 1 per venue unless results are thin)
   5. too few? add anytime ideas, then "closest vibes" from other categories
 """
 
@@ -134,10 +134,10 @@ def pick(cards, prefs, settings, now_ms):
 
     picks, used_ids, used_venues, per_cat = [], set(), set(), {}
 
-    def add(card, label, cap_categories):
+    def add(card, label, cap_categories, one_per_venue=True):
         if card["id"] in used_ids:
             return False
-        if card.get("venue") and card["venue"] in used_venues:
+        if one_per_venue and card.get("venue") and card["venue"] in used_venues:
             return False
         if cap_categories and per_cat.get(card["category"], 0) >= w["max_per_category"]:
             return False
@@ -148,10 +148,15 @@ def pick(cards, prefs, settings, now_ms):
         per_cat[card["category"]] = per_cat.get(card["category"], 0) + 1
         return True
 
-    for c in ranked(strict, prefs, settings, rng):
+    best = ranked(strict, prefs, settings, rng)
+    for c in best:
         if len(picks) >= w["max_results"]:
             break
         add(c, "match", cap_categories=len(categories) > 1)
+    for c in best:   # still thin: a second event at the same venue beats a filler
+        if len(picks) >= w["min_results"]:
+            break
+        add(c, "match", cap_categories=len(categories) > 1, one_per_venue=False)
     matches = len(picks)
 
     if matches < w["min_results"]:
