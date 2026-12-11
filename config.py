@@ -5,7 +5,7 @@ Nothing in this file is secret. API keys live only in .env.
 
 # Paste your real Google Form (or other) link here when you have it.
 # While it's empty, the site shows "Feedback form coming soon" instead of a link.
-FEEDBACK_FORM_URL = ""
+FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfrLudZspE5yAcfyvwP4qRg9WOJEkrfI7ElWqDBM3tVmmLiDg/viewform"
 
 SITE_TITLE = "Suggester"
 TIMEZONE_OFFSET = "+05:30"  # IST

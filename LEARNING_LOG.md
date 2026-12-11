@@ -125,3 +125,9 @@ What each step taught me: commands, concepts and why they matter.
 - I checked all 18 drafts and they were published with the date in `verified_on`.
 - **Events clean up after themselves.** Each one hides once it's over, and any event not re-checked for 10 days disappears. Next weekend's events appear from Monday, because the site only shows "this weekend".
 - **A good rule can go wrong with little data.** "Only one pick per venue" keeps results varied, but it hid one of NCPA's two concerts and then said "Only 1 match". Now the rule relaxes when there are fewer than 3 picks. I only spotted it by trying the live site with real events.
+
+## Step 12 — Feedback form
+
+- **One setting, every page.** The form link lives only in `config.py`. Rebuilding put it on the results page, the About page and the footer.
+- **Edit link vs answer link.** A Google Form has two addresses. The one ending in `/edit` is mine; the one ending in `/viewform` is for everyone else. Only the second goes on the site.
+- **Test it as a stranger.** The form was opened without being signed in, because friends won't be signed in as me.
