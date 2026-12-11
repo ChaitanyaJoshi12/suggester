@@ -59,7 +59,7 @@ INTENTS = [
      "categories": ["movie", "comedy", "play", "music", "sports", "boardgame_cafe"]},
 ]
 
-# Accent colours are used as backgrounds behind dark ink text (#1f1a17).
+# Accent colours are used as backgrounds behind dark ink text (--ink in static/style.css).
 # tests/test_contrast.py checks they pass WCAG AA (4.5:1).
 MOODS = [
     {"id": "touch_grass", "emoji": "🌿", "name": "Touch grass",

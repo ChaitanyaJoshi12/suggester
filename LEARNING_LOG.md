@@ -141,3 +141,14 @@ What each step taught me: commands, concepts and why they matter.
 - **Honest data beats more data.** If a price or end time is unknown, the site says so or leaves it out. Nothing shows until I've checked it.
 - **Try the real thing.** Real events, the live site and a real phone showed me things the tests couldn't.
 - **Small steps are easier to fix.** Each change had one purpose, so when something broke I knew where to look.
+
+# Redesign
+
+## Redesign 1 — Design tokens and the welcome scene
+
+- **Branches.** `git switch -c redesign` made a parallel copy of the project. The live site is built from `main`, so friends keep the working version while I experiment on `redesign`.
+- **Design tokens.** Colours, fonts, spacing and timings are named once at the top of `style.css` (like `--ink`). Change one line and the whole site follows.
+- **Self-hosted fonts.** Two free fonts (Open Font License) live in `static/fonts` with their licences, so the page never asks another website for them. Together they're about 61 KB.
+- **Drawing with code.** The skyline is inline SVG: shapes described as text. It's tiny and stays sharp on any screen.
+- **Never hide the words.** The first version faded the headline in, and a screenshot caught it nearly invisible. Now the words only slide, so they can always be read.
+- **Look at several sizes.** The first skyline looked fine on a phone but stopped short on a laptop.

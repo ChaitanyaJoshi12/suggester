@@ -1,9 +1,15 @@
 {% extends "base.html" %}
 
+{% block theme_color %}#b79af0{% endblock %}
+{% block body_attr %} data-scene="welcome"{% endblock %}
+
 {% block header_extra %}
+<div class="top-tools">
+<button type="button" class="skip-intro" id="skip-intro">Skip intro</button>
 <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
-  <span aria-hidden="true" class="sound-icon">🔇</span> <span class="sound-text">Sound off</span>
+  <svg class="sound-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path class="if-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="if-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr-only">Sound</span>
 </button>
+</div>
 {% endblock %}
 
 {% block main %}
@@ -16,6 +22,23 @@
     </ul>
   </div>
 </noscript>
+
+<!-- Scene 1: welcome -->
+<section class="welcome" id="welcome" aria-labelledby="welcome-title">
+  <div class="welcome-words">
+    <p class="welcome-sub" id="welcome-sub"></p>
+    <h1 id="welcome-title">Long week? Same. <span>Let's find you something worth leaving the house for.</span></h1>
+    <button type="button" class="btn big" id="lets-go">Let's go</button>
+  </div>
+  <svg class="skyline" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <circle class="sun" cx="600" cy="140" r="84"/>
+    <path class="sky-back" d="M40 240v-142q0-8 8-8h74q8 0 8 8v142zM140 240v-152q0-8 8-8h64q8 0 8 8v152zM236 240v-126q0-8 8-8h54q8 0 8 8v126zM320 240v-164q0-8 8-8h54q8 0 8 8v164zM404 240v-112q0-8 8-8h44q8 0 8 8v112zM478 240v-158q0-8 8-8h44q8 0 8 8v158zM676 240v-152q0-8 8-8h44q8 0 8 8v152zM752 240v-114q0-8 8-8h48q8 0 8 8v114zM836 240v-162q0-8 8-8h68q8 0 8 8v162zM940 240v-128q0-8 8-8h44q8 0 8 8v128zM1030 240v-160q0-8 8-8h54q8 0 8 8v160zM1110 240v-134q0-8 8-8h74q8 0 8 8v134z"/>
+    <path class="sky-front" d="M0 240v-88q0-8 8-8h62q8 0 8 8v88zM78 240v-124q0-8 8-8h76q8 0 8 8v124zM170 240v-96q0-8 8-8h88q8 0 8 8v96zM274 240v-142q0-8 8-8h58q8 0 8 8v142zM348 240v-104q0-8 8-8h70q8 0 8 8v104zM434 240v-134q0-8 8-8h54q8 0 8 8v134zM504 240v-76q0-8 8-8h48q8 0 8 8v76zM568 240v-56q0-8 8-8h66q8 0 8 8v56zM650 240v-84q0-8 8-8h46q8 0 8 8v84zM712 240v-128q0-8 8-8h62q8 0 8 8v128zM790 240v-96q0-8 8-8h80q8 0 8 8v96zM886 240v-140q0-8 8-8h64q8 0 8 8v140zM966 240v-100q0-8 8-8h84q8 0 8 8v100zM1066 240v-126q0-8 8-8h50q8 0 8 8v126zM1132 240v-90q0-8 8-8h52q8 0 8 8v90zM296 90v-8h-4v-18h34v18h-4v8zM744 104V82h4v22zM466 98V74h4v24zM916 92v-8h-4v-18h32v18h-4v8zM1096 106V84h4v22z"/>
+    <path class="sky-windows" d="M20 160h7v9h-7zM36 160h7v9h-7zM20 180h7v9h-7zM36 180h7v9h-7zM52 180h7v9h-7zM20 200h7v9h-7zM36 200h7v9h-7zM52 200h7v9h-7zM96 124h7v9h-7zM112 124h7v9h-7zM128 124h7v9h-7zM144 124h7v9h-7zM112 144h7v9h-7zM128 144h7v9h-7zM112 164h7v9h-7zM128 164h7v9h-7zM96 184h7v9h-7zM128 184h7v9h-7zM144 184h7v9h-7zM96 204h7v9h-7zM112 204h7v9h-7zM144 204h7v9h-7zM218 152h7v9h-7zM234 152h7v9h-7zM250 152h7v9h-7zM186 172h7v9h-7zM202 172h7v9h-7zM234 172h7v9h-7zM250 172h7v9h-7zM202 192h7v9h-7zM218 192h7v9h-7zM292 106h7v9h-7zM308 106h7v9h-7zM324 106h7v9h-7zM324 126h7v9h-7zM308 146h7v9h-7zM324 146h7v9h-7zM308 166h7v9h-7zM324 166h7v9h-7zM292 186h7v9h-7zM292 206h7v9h-7zM324 206h7v9h-7zM396 144h7v9h-7zM412 144h7v9h-7zM396 164h7v9h-7zM364 184h7v9h-7zM380 204h7v9h-7zM396 204h7v9h-7zM450 114h7v9h-7zM466 114h7v9h-7zM482 114h7v9h-7zM450 134h7v9h-7zM466 134h7v9h-7zM450 154h7v9h-7zM466 154h7v9h-7zM482 154h7v9h-7zM466 174h7v9h-7zM482 174h7v9h-7zM450 194h7v9h-7zM540 172h7v9h-7zM524 192h7v9h-7zM540 192h7v9h-7zM622 192h7v9h-7zM670 164h7v9h-7zM686 164h7v9h-7zM670 184h7v9h-7zM686 184h7v9h-7zM686 204h7v9h-7zM732 120h7v9h-7zM748 120h7v9h-7zM764 120h7v9h-7zM732 140h7v9h-7zM732 160h7v9h-7zM732 180h7v9h-7zM764 200h7v9h-7zM810 152h7v9h-7zM826 152h7v9h-7zM858 152h7v9h-7zM810 172h7v9h-7zM826 172h7v9h-7zM842 172h7v9h-7zM858 172h7v9h-7zM810 192h7v9h-7zM826 192h7v9h-7zM842 192h7v9h-7zM858 192h7v9h-7zM906 108h7v9h-7zM922 108h7v9h-7zM922 128h7v9h-7zM938 128h7v9h-7zM906 148h7v9h-7zM922 148h7v9h-7zM938 148h7v9h-7zM938 168h7v9h-7zM906 188h7v9h-7zM922 188h7v9h-7zM938 188h7v9h-7zM906 208h7v9h-7zM922 208h7v9h-7zM988 148h7v9h-7zM1004 148h7v9h-7zM1036 148h7v9h-7zM988 168h7v9h-7zM1004 168h7v9h-7zM1020 168h7v9h-7zM1036 168h7v9h-7zM1036 188h7v9h-7zM988 208h7v9h-7zM1004 208h7v9h-7zM1036 208h7v9h-7zM1104 122h7v9h-7zM1088 142h7v9h-7zM1104 202h7v9h-7zM1154 158h7v9h-7zM1170 158h7v9h-7zM1154 178h7v9h-7zM1170 178h7v9h-7zM1154 198h7v9h-7zM1170 198h7v9h-7z"/>
+    <path class="sky-wire" d="M468 76Q607 180 746 84M311 66Q390 127 468 76M746 84Q837 136 928 68"/>
+    <circle class="bulb-1" cx="491" cy="97" r="4.5"/><circle class="bulb-2" cx="514" cy="110" r="4.5"/><circle class="bulb-0" cx="538" cy="120" r="4.5"/><circle class="bulb-1" cx="561" cy="128" r="4.5"/><circle class="bulb-2" cx="584" cy="133" r="4.5"/><circle class="bulb-0" cx="607" cy="135" r="4.5"/><circle class="bulb-1" cx="630" cy="134" r="4.5"/><circle class="bulb-2" cx="653" cy="131" r="4.5"/><circle class="bulb-0" cx="676" cy="124" r="4.5"/><circle class="bulb-1" cx="700" cy="115" r="4.5"/><circle class="bulb-2" cx="723" cy="104" r="4.5"/><circle class="bulb-2" cx="333" cy="86" r="4.5"/><circle class="bulb-0" cx="356" cy="97" r="4.5"/><circle class="bulb-1" cx="378" cy="103" r="4.5"/><circle class="bulb-2" cx="401" cy="104" r="4.5"/><circle class="bulb-0" cx="423" cy="101" r="4.5"/><circle class="bulb-1" cx="446" cy="93" r="4.5"/><circle class="bulb-0" cx="769" cy="100" r="4.5"/><circle class="bulb-1" cx="792" cy="108" r="4.5"/><circle class="bulb-2" cx="814" cy="111" r="4.5"/><circle class="bulb-0" cx="837" cy="111" r="4.5"/><circle class="bulb-1" cx="860" cy="107" r="4.5"/><circle class="bulb-2" cx="882" cy="100" r="4.5"/><circle class="bulb-0" cx="905" cy="88" r="4.5"/>
+  </svg>
+</section>
 
 <div id="app" hidden>
   <!-- Step 1: city -->

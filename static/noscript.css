@@ -1,0 +1,2 @@
+/* Only loaded when JavaScript is off: hide the parts that need it. */
+#welcome, #skip-intro { display: none !important; }

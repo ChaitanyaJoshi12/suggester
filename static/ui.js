@@ -29,8 +29,6 @@
         sound.clips.pop.volume = 0.5; sound.clips.tada.volume = 0.5;
       }
       btn.setAttribute("aria-pressed", String(sound.on));
-      btn.querySelector(".sound-icon").textContent = sound.on ? "🔊" : "🔇";
-      btn.querySelector(".sound-text").textContent = sound.on ? "Sound on" : "Sound off";
       play("pop");
     });
   }
@@ -41,30 +39,57 @@
   }
 
   /* ---------- loading data ---------- */
+  // Data loads quietly behind the welcome screen. Its loading/error messages
+  // only appear once the visitor has moved past the intro.
+  var scene = "welcome", loadState = "loading";
+
+  function syncApp() {
+    if (scene === "welcome") return;
+    $("#loading").hidden = loadState !== "loading";
+    $("#error").hidden = loadState !== "error";
+    $("#app").hidden = loadState !== "ready";
+    if (loadState === "error") $("#retry").focus();
+    if (loadState !== "ready") return;
+    if (state.intent) { showStep("results"); render(false); } else { showStep(state.city ? "mood" : "city"); }
+  }
+
+  function leaveIntro() {
+    scene = "app";
+    document.body.setAttribute("data-scene", "app");
+    $("#welcome").hidden = true;
+    $("#skip-intro").hidden = true;
+    document.querySelector('meta[name="theme-color"]').content = "#fff6ee";
+    syncApp();
+  }
+
+  function initWelcome() {
+    var day = new Date(Date.now() + 5.5 * 3600 * 1000).getUTCDay();   // day of the week in India
+    var weekend = day === 5 || day === 6 || day === 0;
+    $("#welcome-sub").textContent = weekend ? "It's the weekend. Let's not waste it." : "Planning ahead? Respect.";
+    $("#lets-go").addEventListener("click", function () { play("pop"); leaveIntro(); });
+    $("#skip-intro").addEventListener("click", leaveIntro);
+  }
+
   function load() {
-    $("#error").hidden = true;
-    $("#app").hidden = true;
-    $("#loading").hidden = false;
+    loadState = "loading";
+    syncApp();
     fetch("data/site-data.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (data) {
         DATA = data;
-        $("#loading").hidden = true;
-        $("#app").hidden = false;
-        if (state.intent) { showStep("results"); render(false); } else { showStep(state.city ? "mood" : "city", true); }
+        loadState = "ready";
+        syncApp();
       })
       .catch(function () {
-        $("#loading").hidden = true;
-        $("#error").hidden = false;
-        $("#retry").focus();
+        loadState = "error";
+        syncApp();
       });
   }
 
   /* ---------- steps ---------- */
-  function showStep(name, noFocus) {
+  function showStep(name) {
     steps.forEach(function (s) { $("#step-" + s).hidden = s !== name; });
     window.scrollTo(0, 0);
-    if (noFocus) return;
     if (name === "results") { $("#results-title").focus(); return; }
     var form = $("#step-" + name);
     var target = form.querySelector("input:checked") || form.querySelector("input");
@@ -210,6 +235,7 @@
 
   /* ---------- start ---------- */
   initSound();
+  initWelcome();
   wireSteps();
   load();
 })();

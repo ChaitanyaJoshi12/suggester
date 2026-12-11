@@ -107,7 +107,9 @@ def build(out_dir, preview):
         shutil.copy(f, out_dir / "sounds" / f.name)
     if (STATIC / "tmdb-logo.svg").exists():
         shutil.copy(STATIC / "tmdb-logo.svg", out_dir / "tmdb-logo.svg")
-    shutil.copy(STATIC / "favicon.svg", out_dir / "favicon.svg")
+    for name in ["favicon.svg", "noscript.css"]:
+        shutil.copy(STATIC / name, out_dir / name)
+    shutil.copytree(STATIC / "fonts", out_dir / "fonts")
     (out_dir / ".nojekyll").write_text("")   # tells GitHub Pages to serve files as-is
 
     check_no_secrets(out_dir)

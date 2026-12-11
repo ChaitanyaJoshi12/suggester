@@ -1,13 +1,15 @@
 """Checks colours meet WCAG AA (4.5:1 for normal text)."""
 
 import unittest
+from pathlib import Path
 
 import config
 
-INK = "#1f1a17"      # main text colour (must match static/style.css)
-MUTED = "#5c524b"    # secondary text
-PAPER = "#fbf7f1"    # warm off-white background
+INK = "#2b1233"      # main text colour (must match static/style.css)
+MUTED = "#65506b"    # secondary text
+PAPER = "#fff6ee"    # warm off-white background
 CARD = "#ffffff"
+DUSK = ["#b79af0", "#ff9fb8", "#ffbd8a"]   # welcome screen sky
 
 
 def luminance(hex_colour):
@@ -26,6 +28,15 @@ class ContrastTests(unittest.TestCase):
         for bg in [PAPER, CARD]:
             self.assertGreaterEqual(contrast(INK, bg), 4.5)
             self.assertGreaterEqual(contrast(MUTED, bg), 4.5)
+
+    def test_ink_on_welcome_sky(self):
+        for bg in DUSK:
+            self.assertGreaterEqual(contrast(INK, bg), 4.5)
+
+    def test_test_colours_match_the_stylesheet(self):
+        css = (Path(__file__).parent.parent / "static" / "style.css").read_text()
+        for colour in [INK, MUTED, PAPER, *DUSK]:
+            self.assertIn(colour, css)
 
     def test_ink_on_every_mood_accent(self):
         for mood in config.MOODS:

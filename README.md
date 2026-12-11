@@ -33,6 +33,8 @@ To look at it locally:
 
 Then open http://localhost:8766.
 
+**On your phone:** put the phone on the same Wi-Fi as the Mac, run `ipconfig getifaddr en0` to get the Mac's address, then open `http://THAT-ADDRESS:8766` on the phone.
+
 **Preview your unverified drafts** (writes to `preview/`, which is git-ignored and never published):
 
 ```bash
