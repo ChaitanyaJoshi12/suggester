@@ -5,7 +5,7 @@ Nothing in this file is secret. API keys live only in .env.
 
 # Both of these are PUBLIC values: anyone can see them in the page. Empty = feature off, site still works.
 GOATCOUNTER_CODE = ""    # visit counter: the CODE in https://CODE.goatcounter.com
-FEEDBACK_ENDPOINT = ""   # feedback card: your Apps Script web app address, ending in /exec
+FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycbyHJ5JgBHL8LvzW_AU1v_KgQf99NQ51q0TdCpirnZj7_1ALfZNe9VkG9MP9zofsvRue/exec"   # feedback card: your Apps Script web app address, ending in /exec
 # The old Google Form. Used as a plain link until FEEDBACK_ENDPOINT is filled in.
 FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfrLudZspE5yAcfyvwP4qRg9WOJEkrfI7ElWqDBM3tVmmLiDg/viewform"
 
