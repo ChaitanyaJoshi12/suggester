@@ -225,3 +225,11 @@ What each step taught me: commands, concepts and why they matter.
 - **Bend at the elbow.** Pip's forearm turns around his elbow point. With the pivot in the wrong place, his whole elbow dropped. Getting the pivot right is most of character animation.
 - **One clock for linked animations.** The card's turn and the swap of its two sides used separate timers, so a slow device could show mirrored text. Now they share one timing.
 - **Show the choices.** The old fold-out hid the activities and quietly chose "Surprise me". Now all six are on screen and nothing is chosen for you.
+
+## v3 sample, round 3 — Pip recommends, you can say no
+
+- **Recommend one thing, then offer the rest.** Every mood has one best activity with a big "Yes, let's do this". The others sit below, smaller. One clear pick is easier than six equal ones.
+- **Check the pick is real.** Gurugram has no live music listed, so Main character offers stand-up there and says why. A recommendation must never lead to an empty page.
+- **Surprise me means a mix for your mood**, not something random.
+- **Ask late, not early.** If someone says yes before choosing a city, their choice is kept and the page simply asks "Nice. Which city?"
+- **Patterns add detail cheaply.** Pip's pinstripes are one tiny repeating pattern laid over every piece of the suit.

@@ -10,7 +10,18 @@
     ["main", "Main character", "The city's your film set.", "gig", "Live gigs, big nights out"],
     ["date", "Date mode", "Just us two. No chaos.", "dinner", "A play, a gig, a long dinner"]
   ];
-  var ACTS = [["movie", "Movie"], ["standup", "Stand-up or a play"], ["gig", "Live music"], ["games", "Board games"], ["walk", "Out and about"], ["surprise", "Surprise me"]];
+  var ACTS = { movie: "Movie", standup: "Stand-up or a play", gig: "Live music", games: "Board games", walk: "Out and about", surprise: "Surprise me" };
+  /* Every mood has one best activity. "why" is Pip's one-line pitch. "mix" is what Surprise me draws from, best first. */
+  var BEST = {
+    fried: { act: "movie", why: "Sit back, switch off, let the screen do the work.", mix: ["movie", "standup", "walk"] },
+    cozy: { act: "movie", why: "Good film, big blanket, phone on silent.", mix: ["movie", "games", "walk"] },
+    grass: { act: "walk", why: "Trees, fresh air and zero notifications.", mix: ["walk", "games", "gig"] },
+    squad: { act: "games", why: "One table, big laughs, mild betrayal.", mix: ["games", "standup", "gig"] },
+    main: { act: "gig", why: "Lights, music, and you in the middle of it.", mix: ["gig", "standup", "walk"] },
+    date: { act: "standup", why: "Laugh together first. Dinner after.", mix: ["standup", "walk", "gig"] }
+  };
+  /* What each city has listed right now. The real site works this out from the data. */
+  var EMPTY = { Gurugram: ["gig"] };
   var LOOK = 1900;                                    // ms to enjoy the back before moving on
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var list = $("cards"), hero = $("hero"), busy = false, timer = null, picked = null, next = null;
@@ -28,10 +39,6 @@
     li.firstChild.addEventListener("click", function () { pick(m, li); });
     list.appendChild(li);
   });
-  $("acts").innerHTML = ACTS.map(function (a) {
-    return '<div class="act"><input type="radio" name="act" id="a-' + a[0] + '" value="' + a[1] + '"><label for="a-' + a[0] + '">' + SCENES.S[a[0]].replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"') + "<span>" + a[1] + "</span></label></div>";
-  }).join("");
-
   /* ---------- the deal: off the deck, spin up, drop upright into place ---------- */
   var GAP = 260, FLIGHT = 640;
   function spin(sel, frames, o) { var e = document.querySelector(sel); if (e.animate) e.animate(frames, o); }
@@ -110,21 +117,55 @@
     document.body.dataset.mood = plans ? picked[0] : "";
     list.hidden = plans; $("plans").hidden = !plans;
     $("title").textContent = plans ? picked[1] + "? Nice." : "What's the mood?";
-    $("sub").textContent = plans ? "Now pick your plan. Can't decide? Surprise me." : "Pip's dealing. Pick a card.";
+    $("sub").textContent = plans ? "Pip has a pick for you." : "Pip's dealing. Pick a card.";
     $("again").textContent = plans ? "Change mood" : "Deal again";
     scrollTo(0, 0);
-    if (plans) { $("title").focus({ preventScroll: true }); check(); return; }
+    if (plans) { chosen = null; suggest(); $("title").focus({ preventScroll: true }); return; }
     list.classList.remove("away");
     [].forEach.call(list.children, function (c) { c.style.visibility = ""; });
     deal();
   }
   $("again").addEventListener("click", function () { if (!busy) stage("moods"); });
 
-  function check() {
-    var c = document.querySelector("[name=city]:checked"), a = document.querySelector("[name=act]:checked");
-    $("note").textContent = c && a ? a.value + " in " + c.value + ". Your ideas would show up here next (not in this sample yet)." : a ? "And where are you? Pick a city above." : "";
+  /* ---------- best pick for this mood, or choose another ---------- */
+  var chosen = null, best = null;
+  function city() { var c = document.querySelector("[name=city]:checked"); return c ? c.value : ""; }
+  function has(act) { return (EMPTY[city()] || []).indexOf(act) < 0; }
+  function art(act) { return SCENES.S[act].replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"'); }
+
+  function suggest() {
+    var b = BEST[picked[0]], first = b.act;
+    best = b.mix.filter(has)[0];                                    // never recommend something this city has none of
+    $("best-pic").innerHTML = art(best);
+    $("best-label").textContent = "Best for " + picked[1];
+    $("best-name").textContent = ACTS[best];
+    $("best-why").textContent = best === first ? b.why : "No " + ACTS[first].toLowerCase() + " listed in " + city() + " right now, so this is the next best thing.";
+    $("acts").innerHTML = Object.keys(ACTS).filter(function (a) { return a !== best && has(a); }).map(function (a) {
+      return '<button type="button" class="act" data-act="' + a + '" aria-pressed="false">' + art(a) + "<span>" + ACTS[a] + "</span></button>";
+    }).join("");
+    show();
   }
-  $("plans").addEventListener("change", check);
+  function choose(act) {
+    chosen = act; show();
+    if (!city()) { $("c1").focus({ preventScroll: true }); document.querySelector(".cities").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
+  }
+  function show() {
+    $("go").setAttribute("aria-pressed", chosen === best);
+    [].forEach.call($("acts").children, function (b) { b.setAttribute("aria-pressed", b.dataset.act === chosen); });
+    document.querySelector(".cities").classList.toggle("ask", !!chosen && !city());
+    $("legend").textContent = chosen && !city() ? "Nice. Which city?" : "Where are you?";
+    var what = chosen === "surprise" ? "a " + picked[1] + " mix of " + BEST[picked[0]].mix.filter(has).map(function (a) { return ACTS[a].toLowerCase(); }).join(", ") : chosen && ACTS[chosen].toLowerCase();
+    $("note").textContent = chosen && city() ? "Next up: " + what + " in " + city() + ". (The ideas screen isn't in this sample yet.)" : "";
+    if (chosen && city()) $("note").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  }
+  $("go").addEventListener("click", function () { choose(best); });
+  $("acts").addEventListener("click", function (e) { var b = e.target.closest(".act"); if (b) choose(b.dataset.act); });
+  $("plans").addEventListener("change", function () {
+    var wasBest = chosen === best;
+    suggest();                                                      // a new city can change what's on offer
+    if (chosen && wasBest) chosen = best; else if (chosen && !has(chosen)) chosen = null;
+    show();
+  });
 
   document.fonts.ready.then(function () { setTimeout(deal, 250); });
 })();
