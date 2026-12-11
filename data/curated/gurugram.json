@@ -212,58 +212,6 @@
       "expires_on": null
     },
     {
-      "id": "ggn-big-tree-cafe",
-      "city": "gurugram",
-      "category": "boardgame_cafe",
-      "title": "Board games at The Big Tree Café",
-      "venue": "The Big Tree Café",
-      "area": null,
-      "start": null,
-      "end": null,
-      "price_text": null,
-      "link_url": "https://www.google.com/maps/search/?api=1&query=The+Big+Tree+Caf%C3%A9%2C+Gurugram",
-      "link_label": "Open in Google Maps",
-      "mood_tags": [
-        "lowkey_lazy",
-        "squad",
-        "date_mode"
-      ],
-      "who_tags": [
-        "two",
-        "group"
-      ],
-      "reason": "Plenty of seating, a shelf of games and no rush.",
-      "verified": false,
-      "verified_on": null,
-      "expires_on": null
-    },
-    {
-      "id": "ggn-cafe-soul-garden",
-      "city": "gurugram",
-      "category": "boardgame_cafe",
-      "title": "Board games at Café Soul Garden",
-      "venue": "Café Soul Garden",
-      "area": null,
-      "start": null,
-      "end": null,
-      "price_text": null,
-      "link_url": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Soul+Garden%2C+Gurugram",
-      "link_label": "Open in Google Maps",
-      "mood_tags": [
-        "lowkey_lazy",
-        "touch_grass",
-        "squad"
-      ],
-      "who_tags": [
-        "two",
-        "group"
-      ],
-      "reason": "Cards and board games in a green, outdoor setting.",
-      "verified": false,
-      "verified_on": null,
-      "expires_on": null
-    },
-    {
       "id": "ggn-unlocked-32nd-avenue",
       "city": "gurugram",
       "category": "boardgame_cafe",
@@ -284,8 +232,8 @@
         "group"
       ],
       "reason": "A bar and kitchen with a big game library. Sunday is usually game day.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -310,8 +258,8 @@
         "group"
       ],
       "reason": "Fairy lights and a long brunch that can turn into dinner.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -336,8 +284,8 @@
         "group"
       ],
       "reason": "Bright bakery-café for good bread and an easy brunch.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -362,8 +310,8 @@
         "group"
       ],
       "reason": "French-style bakery. Good before or after a film at the mall.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -388,21 +336,21 @@
         "group"
       ],
       "reason": "European bakes and a proper slow brunch.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
       "id": "ggn-coco-cafe-cococart",
       "city": "gurugram",
       "category": "cafe",
-      "title": "Coco Café by Cococart",
-      "venue": "Coco Café By Cococart",
+      "title": "Cococart & Café",
+      "venue": "Cococart & Café",
       "area": "Cyber Hub, DLF Cyber City",
       "start": null,
       "end": null,
       "price_text": null,
-      "link_url": "https://www.google.com/maps/search/?api=1&query=Coco+Caf%C3%A9+By+Cococart%2C+Cyber+Hub%2C+DLF+Cyber+City%2C+Gurugram",
+      "link_url": "https://www.google.com/maps/search/?api=1&query=Cococart+Cyber+Hub%2C+Gurugram",
       "link_label": "Open in Google Maps",
       "mood_tags": [
         "empty_head",
@@ -414,8 +362,8 @@
         "group"
       ],
       "reason": "Quick coffee and a treat, no planning needed.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -440,8 +388,8 @@
         "group"
       ],
       "reason": "Big industrial space made for staying a while.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -466,8 +414,8 @@
         "two"
       ],
       "reason": "Sunlit upstairs spot with matcha, sandos and a balcony.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -491,8 +439,8 @@
         "group"
       ],
       "reason": "Art on the walls, books around, European-style plates.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -517,8 +465,8 @@
         "group"
       ],
       "reason": "Winter is bird season here. Go early and carry binoculars.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -542,8 +490,8 @@
         "group"
       ],
       "reason": "Water, hills and a short drive out of town.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -569,8 +517,8 @@
         "group"
       ],
       "reason": "A neighbourhood green patch for an easy walk.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -596,8 +544,8 @@
         "group"
       ],
       "reason": "Vintage cars, old trains and lots of photos.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     },
     {
@@ -624,8 +572,8 @@
         "group"
       ],
       "reason": "Open-air lanes full of cafés. Just turn up and wander.",
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-11",
       "expires_on": null
     }
   ]

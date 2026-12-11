@@ -260,9 +260,10 @@ What each step taught me: commands, concepts and why they matter.
 
 ## More options — Five ideas, every time
 
-- **Code can't invent places.** The site looked thin because the data was thin: one board-game café per city. Better rules helped, but the real fix was 59 researched places, all `verified: false` until I check them.
+- **Code can't invent places.** The site looked thin because the data was thin: one board-game café per city. Better rules helped, but the real fix was researching 59 places and publishing only the ones that passed a check.
 - **Fill gaps honestly.** Exact matches first, then a short list of related categories, labelled "Also fits". The line on top says how many are spot on.
 - **Remember everything shown, not just the last set.** Shuffle used to forget after one go, so old ideas came back quickly. Now it keeps a list, and starts again only when the real matches run out.
 - **Two copies of a rule need one referee.** The picker exists in Python and JavaScript. The same random test cases run through both, so they can't drift apart.
 - **Two moods, one answer = one mood too many.** Cozy mode and Brain: fried both said "movie". Cozy mode now says cafés, and a test fails if two moods ever share a best pick.
 - **Flip, don't swap.** The FRIDAY sign turns to WEEKEND by squashing to zero width, changing sides, then widening again (`scaleX`).
+- **A link that opens isn't proof.** A Google Maps search link opens for anything. Opening each one showed places that articles still recommend but Maps marks as closed. 51 of 59 passed.
