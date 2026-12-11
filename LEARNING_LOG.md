@@ -131,3 +131,13 @@ What each step taught me: commands, concepts and why they matter.
 - **One setting, every page.** The form link lives only in `config.py`. Rebuilding put it on the results page, the About page and the footer.
 - **Edit link vs answer link.** A Google Form has two addresses. The one ending in `/edit` is mine; the one ending in `/viewform` is for everyone else. Only the second goes on the site.
 - **Test it as a stranger.** The form was opened without being signed in, because friends won't be signed in as me.
+
+## What I learned (beta summary)
+
+- **A website can be just files.** Python builds plain HTML, CSS and JavaScript into `docs/`, and GitHub Pages serves that folder for free. No server or database to look after.
+- **Git is a save history; GitHub is the shared copy.** `git commit` saves a step on my Mac, and `git push` uploads it. Pushing is what updates the live site.
+- **Secrets stay on my computer.** API keys live in `.env`, git ignores that file, and the build stops if a key ever shows up in the published files.
+- **Tests let me change things safely.** One command checks everything first. If it fails, I don't publish.
+- **Honest data beats more data.** If a price or end time is unknown, the site says so or leaves it out. Nothing shows until I've checked it.
+- **Try the real thing.** Real events, the live site and a real phone showed me things the tests couldn't.
+- **Small steps are easier to fix.** Each change had one purpose, so when something broke I knew where to look.
