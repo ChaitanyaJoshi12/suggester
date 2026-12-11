@@ -17,6 +17,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import config
+from fetch_movies import read_env
 from suggester.cards import curated_card, movie_card, nice_date, picker_settings
 from suggester.validate import ValidationError, is_visible, load_curated
 from suggester.weekend import now_ist, today_ist
@@ -118,9 +119,7 @@ def check_no_secrets(out_dir):
     env_file = ROOT / ".env"
     if not env_file.exists():
         return
-    secrets = [line.split("=", 1)[1].strip().strip("'\"") for line in env_file.read_text().splitlines()
-               if "=" in line and not line.strip().startswith("#")]
-    secrets = [s for s in secrets if len(s) >= 8]
+    secrets = [s for s in read_env(env_file).values() if len(s) >= 8]
     for f in out_dir.rglob("*"):
         if f.is_file() and f.suffix in {".html", ".js", ".json", ".css", ".txt"}:
             text = f.read_text(encoding="utf-8", errors="ignore")

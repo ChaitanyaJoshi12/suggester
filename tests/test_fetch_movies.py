@@ -1,9 +1,11 @@
 """Tests fetch_movies with fake API replies, so no keys or internet needed."""
 
+import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 
-from fetch_movies import ApiError, Omdb, Tmdb, fetch
+from fetch_movies import ApiError, Omdb, Tmdb, fetch, read_env
 
 SECRET = "abc123SECRET"
 
@@ -86,6 +88,15 @@ class FetchTests(unittest.TestCase):
         _, problems = self.run_fetch(FakeApi(fail=["/movie/1?", "/movie/2?"]))
         self.assertTrue(problems)
         self.assertFalse(any(SECRET in p for p in problems))
+
+
+class EnvTests(unittest.TestCase):
+    def test_key_is_taken_out_of_a_pasted_link(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = Path(d, ".env")
+            env.write_text("# note\nTMDB_API_KEY= abc123\n"
+                           "OMDB_API_KEY= http://www.omdbapi.com/?i=tt1&apikey=fake1234\n")
+            self.assertEqual(read_env(env), {"TMDB_API_KEY": "abc123", "OMDB_API_KEY": "fake1234"})
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ Keys are never printed, logged or written to any output file.
 """
 
 import json
+import ssl
 import sys
 import time
 import urllib.error
@@ -47,14 +48,28 @@ def read_env(path=ROOT / ".env"):
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             name, _, value = line.partition("=")
-            values[name.strip()] = value.strip().strip('"').strip("'")
+            value = value.strip().strip('"').strip("'")
+            if "://" in value:   # pasted OMDb's whole sample link: keep only the key in it
+                query = urllib.parse.parse_qs(urllib.parse.urlparse(value).query)
+                value = query.get("apikey", [value])[0]
+            values[name.strip()] = value
     return values
+
+
+def secure_context():
+    """Python from python.org can lack a list of trusted sites; then use macOS's own list.
+    Certificate checking always stays on."""
+    context = ssl.create_default_context()
+    mac_list = Path("/etc/ssl/cert.pem")
+    if not context.cert_store_stats()["x509_ca"] and mac_list.exists():
+        context.load_verify_locations(mac_list)
+    return context
 
 
 def http_get_json(url, headers=None):
     req = urllib.request.Request(url, headers={"Accept": "application/json", **(headers or {})})
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=20, context=secure_context()) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         raise ApiError(f"HTTP {e.code}") from None   # `from None` hides the URL (and key)

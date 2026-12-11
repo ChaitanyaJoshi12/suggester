@@ -77,7 +77,7 @@ def movie_card(movie, fetched_on, today):
         r = date.fromisoformat(released)
         when = f"Releases {DAYS[r.weekday()]} {r.day} {MONTHS[r.month - 1]}"
     else:
-        when = "In cinemas now"
+        when = "Listed as now playing (check showtimes)"
     bits = [b for b in [movie.get("language"), runtime_text(movie["runtime"]) if movie.get("runtime") else None] if b]
     return {
         "id": f"movie-{movie['tmdb_id']}", "city": "*", "category": "movie",

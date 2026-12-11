@@ -153,6 +153,10 @@ class WindowParityTests(unittest.TestCase):
 
 
 class MovieReasonTests(unittest.TestCase):
+    def test_card_never_promises_a_film_is_showing(self):
+        self.assertIn("check showtimes", film(1)["when_text"])
+        self.assertIsNone(film(1)["verified_on"])
+
     def test_template(self):
         self.assertEqual(movie_reason({"genres": ["Comedy"], "runtime": 125, "imdb_rating": 7.9}),
                          "A 2h 5m comedy film, rated 7.9 on IMDb.")

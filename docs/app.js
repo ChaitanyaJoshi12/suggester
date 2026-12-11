@@ -290,7 +290,7 @@ var Picker = (function () {
     var n = result.picks.length, matches = result.picks.filter(function (p) { return p.label === "match"; }).length;
     var msg;
     if (result.status === "ok") msg = "Found " + n + " ideas for you.";
-    else if (result.status === "thin") msg = "Only " + matches + " verified " + (matches === 1 ? "match" : "matches") +
+    else if (result.status === "thin") msg = "Only " + matches + " " + (matches === 1 ? "match" : "matches") +
       " so far, so we've added a few extras (labelled).";
     else if (n) msg = "Nothing verified matches that in " + city.name + " yet. Here are the closest vibes we've got.";
     else msg = "Nothing verified for " + city.name + " this weekend yet. Here are a few easy ideas instead.";

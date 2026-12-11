@@ -1,5 +1,635 @@
 {
-  "fetched_on": null,
+  "fetched_on": "2026-12-11",
   "source": "TMDB (films) + OMDb (IMDb ratings)",
-  "movies": []
+  "movies": [
+    {
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "tmdb_id": 1300968,
+      "imdb_id": "tt32558705",
+      "poster": "https://image.tmdb.org/t/p/w342/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "genres": [
+        "Science Fiction",
+        "Action",
+        "Adventure"
+      ],
+      "runtime": 159,
+      "language": "English",
+      "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+      "release_date": "2026-11-18",
+      "imdb_rating": 7.6,
+      "tmdb_url": "https://www.themoviedb.org/movie/1300968"
+    },
+    {
+      "title": "Scene",
+      "tmdb_id": 1402181,
+      "imdb_id": "tt38192494",
+      "poster": "https://image.tmdb.org/t/p/w342/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Crime",
+        "Action"
+      ],
+      "runtime": 149,
+      "language": "Tamil",
+      "overview": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and unpredictable ride.",
+      "release_date": "2026-11-05",
+      "tmdb_url": "https://www.themoviedb.org/movie/1402181"
+    },
+    {
+      "title": "Wildwood",
+      "tmdb_id": 791523,
+      "imdb_id": "tt2056785",
+      "poster": "https://image.tmdb.org/t/p/w342/snFM00mpNAfUzUtkdEW0uDEvXA0.jpg",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": 132,
+      "language": "English",
+      "overview": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+      "release_date": "2026-10-22",
+      "imdb_rating": 8.7,
+      "tmdb_url": "https://www.themoviedb.org/movie/791523"
+    },
+    {
+      "title": "You Can See Everything",
+      "tmdb_id": 1765072,
+      "imdb_id": "tt45368240",
+      "poster": "https://image.tmdb.org/t/p/w342/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+      "genres": [
+        "Documentary"
+      ],
+      "runtime": 175,
+      "language": "English",
+      "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "release_date": "2026-10-16",
+      "imdb_rating": 7.9,
+      "tmdb_url": "https://www.themoviedb.org/movie/1765072"
+    },
+    {
+      "title": "Ghost Soldier",
+      "tmdb_id": 1562642,
+      "imdb_id": "tt38686316",
+      "poster": "https://image.tmdb.org/t/p/w342/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "runtime": 90,
+      "language": "English",
+      "overview": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+      "release_date": "2026-11-04",
+      "tmdb_url": "https://www.themoviedb.org/movie/1562642"
+    },
+    {
+      "title": "Ramayana: Rise of a Legend",
+      "tmdb_id": 656908,
+      "imdb_id": "tt27988879",
+      "poster": "https://image.tmdb.org/t/p/w342/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "runtime": 193,
+      "language": "Hindi",
+      "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
+      "release_date": "2026-11-05",
+      "tmdb_url": "https://www.themoviedb.org/movie/656908"
+    },
+    {
+      "title": "Godzilla Minus Zero",
+      "tmdb_id": 1381071,
+      "imdb_id": "tt34384661",
+      "poster": "https://image.tmdb.org/t/p/w342/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg",
+      "genres": [
+        "Science Fiction",
+        "Horror",
+        "Action"
+      ],
+      "runtime": 135,
+      "language": "Japanese",
+      "overview": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+      "release_date": "2026-11-03",
+      "tmdb_url": "https://www.themoviedb.org/movie/1381071"
+    },
+    {
+      "title": "Focker In-Law",
+      "tmdb_id": 1400336,
+      "imdb_id": "tt34966140",
+      "poster": "https://image.tmdb.org/t/p/w342/iHJhSfqFpDMOyeMc6h6BOeHxse2.jpg",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": 105,
+      "language": "English",
+      "overview": "Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.",
+      "release_date": "2026-11-21",
+      "tmdb_url": "https://www.themoviedb.org/movie/1400336"
+    },
+    {
+      "title": "I Play Rocky",
+      "tmdb_id": 1286656,
+      "imdb_id": "tt11995650",
+      "poster": "https://image.tmdb.org/t/p/w342/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "runtime": 128,
+      "language": "English",
+      "overview": "The electrifying true story about an unknown actor with an unshakable belief that he wasn't just meant to write Rocky—he was meant to be Rocky Balboa. Told \"no\" at every turn, Sylvester Stallone bets everything on himself, holding the line on playing the lead against seemingly impossible odds.",
+      "release_date": "2026-11-06",
+      "tmdb_url": "https://www.themoviedb.org/movie/1286656"
+    },
+    {
+      "title": "Vrushakarma",
+      "tmdb_id": 1395627,
+      "imdb_id": "tt28666886",
+      "poster": "https://image.tmdb.org/t/p/w342/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg",
+      "genres": [
+        "Mystery",
+        "Thriller",
+        "Adventure"
+      ],
+      "runtime": 174,
+      "language": "Telugu",
+      "overview": "In a desperate quest to decode ancient cave carvings, a treasure hunter hungry for untold riches, an obsessed archaeologist, and a devoted history student race against time to unravel a prophecy tied to royal lineage and the impending apocalypse, confronting the forces of destiny and evil along the way.",
+      "release_date": "2026-12-03",
+      "tmdb_url": "https://www.themoviedb.org/movie/1395627"
+    },
+    {
+      "title": "The Cat in the Hat",
+      "tmdb_id": 1117898,
+      "imdb_id": "tt2321555",
+      "poster": "https://image.tmdb.org/t/p/w342/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+      "genres": [
+        "Animation",
+        "Fantasy",
+        "Adventure",
+        "Family",
+        "Comedy"
+      ],
+      "runtime": 108,
+      "language": "English",
+      "overview": "Assigned his toughest mission yet, the Cat must cheer up siblings Gabby and Sebastian as they adjust to life in a new town. Known for pushing boundaries, this agent of chaos must prove himself or risk losing his magical hat forever.",
+      "release_date": "2026-10-31",
+      "imdb_rating": 6.7,
+      "tmdb_url": "https://www.themoviedb.org/movie/1117898"
+    },
+    {
+      "title": "Mookuthi Amman 2",
+      "tmdb_id": 1327835,
+      "imdb_id": "tt32909364",
+      "poster": "https://image.tmdb.org/t/p/w342/48gNsyQg8CCTdcGEcqIdXiZWqIu.jpg",
+      "genres": [
+        "Fantasy",
+        "Drama",
+        "Comedy"
+      ],
+      "runtime": 144,
+      "language": "Tamil",
+      "overview": "A queen sacrifices herself to protect her son, the prince, from invading enemies.Mookuthi Amman returns to protect the child and confronts a mysterious woman who embodies a new and dangerous evil.",
+      "release_date": "2026-11-06",
+      "tmdb_url": "https://www.themoviedb.org/movie/1327835"
+    },
+    {
+      "title": "Club Kid",
+      "tmdb_id": 1585239,
+      "imdb_id": "tt38058097",
+      "poster": "https://image.tmdb.org/t/p/w342/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "runtime": 122,
+      "language": "English",
+      "overview": "A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had.",
+      "release_date": "2026-11-04",
+      "imdb_rating": 8.1,
+      "tmdb_url": "https://www.themoviedb.org/movie/1585239"
+    },
+    {
+      "title": "Paper Tiger",
+      "tmdb_id": 1381273,
+      "imdb_id": "tt34385689",
+      "poster": "https://image.tmdb.org/t/p/w342/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "runtime": 115,
+      "language": "English",
+      "overview": "Two brothers become entangled in a scheme that turns out to be too good to be true. As they try to navigate their way through the dangerous world of the Russian mafia, family bonds begin to fray with life-altering consequences.",
+      "release_date": "2026-11-13",
+      "imdb_rating": 7.0,
+      "tmdb_url": "https://www.themoviedb.org/movie/1381273"
+    },
+    {
+      "title": "Eetha",
+      "tmdb_id": 1489396,
+      "imdb_id": "tt38840418",
+      "poster": "https://image.tmdb.org/t/p/w342/fWyiD2s9bxwbpEv18FRDNNwStp4.jpg",
+      "genres": [
+        "Drama"
+      ],
+      "runtime": 172,
+      "language": "Hindi",
+      "overview": "Vithabai Narayangaonkar, a renowned Marathi Tamasha and Lavani performer rises from humble beginnings to become one of Maharashtra's most celebrated folk theatre artists.",
+      "release_date": "2026-12-04",
+      "tmdb_url": "https://www.themoviedb.org/movie/1489396"
+    },
+    {
+      "title": "Maatrubhumi:  May War Rest in Peace",
+      "tmdb_id": 1475768,
+      "imdb_id": "tt27610832",
+      "poster": "https://image.tmdb.org/t/p/w342/tC1SLTB8IOvVDqAArFpU1uy8QBl.jpg",
+      "genres": [
+        "Action",
+        "Drama",
+        "History"
+      ],
+      "runtime": 152,
+      "language": "Hindi",
+      "overview": "Based on the events that took place between the Indian and Chinese troops at the Galwan region on 15 June 2020 when 200 Indian soldiers bravely defended their territory against a force of 1200 Chinese Liberation Army soldiers",
+      "release_date": "2026-12-04",
+      "tmdb_url": "https://www.themoviedb.org/movie/1475768"
+    },
+    {
+      "title": "O.M: Operation Mole",
+      "tmdb_id": 1384528,
+      "imdb_id": "tt34515768",
+      "poster": "https://image.tmdb.org/t/p/w342/mDZvQNZbDe61PVkx6jTRWh1I4OQ.jpg",
+      "genres": [
+        "Crime",
+        "Action",
+        "Thriller"
+      ],
+      "runtime": 178,
+      "language": "Tamil",
+      "overview": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
+      "release_date": "2026-11-19",
+      "tmdb_url": "https://www.themoviedb.org/movie/1384528"
+    },
+    {
+      "title": "Yeh Prem Mol Liya",
+      "tmdb_id": 1209723,
+      "imdb_id": "tt27124947",
+      "poster": "https://image.tmdb.org/t/p/w342/f2XKJttm518cZMeUmOlC3cCZf0E.jpg",
+      "genres": [
+        "Romance",
+        "Family",
+        "Drama"
+      ],
+      "runtime": 173,
+      "language": "Hindi",
+      "overview": "A heartfelt romantic family drama about two best friends whose close bond slowly turns into love. But one lie creates misunderstandings and conflicts, putting their relationship and family bonds to the test. The story explores love, sacrifice, understanding and the importance of family.",
+      "release_date": "2026-11-27",
+      "tmdb_url": "https://www.themoviedb.org/movie/1209723"
+    },
+    {
+      "title": "Makkal Kaavalan",
+      "tmdb_id": 1503283,
+      "imdb_id": "tt43748976",
+      "poster": "https://image.tmdb.org/t/p/w342/vlMckLoefoqzdeI6YqhcYyYS6Wz.jpg",
+      "genres": [
+        "Drama",
+        "Action",
+        "Crime"
+      ],
+      "runtime": 146,
+      "language": "Tamil",
+      "overview": "Ambethkar is an honest trainee police officer who tries to do his job sincerely in a caste-divided region with warring factions, only to face hostility from within the system and locals as his fight for dignity turns him into an unintended protector of the people.",
+      "release_date": "2026-12-04",
+      "tmdb_url": "https://www.themoviedb.org/movie/1503283"
+    },
+    {
+      "title": "Alias Rukmini",
+      "tmdb_id": 1713050,
+      "imdb_id": "tt43731538",
+      "poster": "https://image.tmdb.org/t/p/w342/sbm8Rcs9ba0jVO7eAB0efNq6qMi.jpg",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "runtime": 140,
+      "language": "Telugu",
+      "overview": "Krishna writes edgy and raunchy books under his wife Rukmini's name as a pseudonym, concealing his identity as the true author behind the provocative novels.",
+      "release_date": "2026-12-03",
+      "tmdb_url": "https://www.themoviedb.org/movie/1713050"
+    },
+    {
+      "title": "Train",
+      "tmdb_id": 1213227,
+      "imdb_id": "tt27192640",
+      "poster": "https://image.tmdb.org/t/p/w342/kdR0jx7i8AmRn3UijWLb9j7osi2.jpg",
+      "genres": [
+        "Action",
+        "Thriller",
+        "Mystery"
+      ],
+      "runtime": 147,
+      "language": "Tamil",
+      "overview": "A grieving man is pulled into a deadly murder investigation aboard a speeding express train.",
+      "release_date": "2026-12-04",
+      "tmdb_url": "https://www.themoviedb.org/movie/1213227"
+    },
+    {
+      "title": "Mayan - Chapter 1",
+      "tmdb_id": 1654912,
+      "imdb_id": "tt40919730",
+      "poster": "https://image.tmdb.org/t/p/w342/fuJCtKp5eoNNJR00mzrxKXVAOFZ.jpg",
+      "genres": [
+        "Mystery",
+        "Thriller",
+        "Fantasy",
+        "Horror"
+      ],
+      "runtime": 138,
+      "language": "Malayalam",
+      "overview": "Jeson, a struggling police officer investigates a mysterious case and must confront reverse worshippers who travel through society's dark paths.",
+      "release_date": "2026-12-03",
+      "tmdb_url": "https://www.themoviedb.org/movie/1654912"
+    },
+    {
+      "title": "Appa Kutty",
+      "tmdb_id": 1680033,
+      "imdb_id": "tt41687980",
+      "poster": "https://image.tmdb.org/t/p/w342/6h0XuDkjNOTYpmdMop5nDrBREum.jpg",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "runtime": 134,
+      "language": "Tamil",
+      "release_date": "2026-11-20",
+      "tmdb_url": "https://www.themoviedb.org/movie/1680033"
+    },
+    {
+      "title": "Bokshi",
+      "tmdb_id": 718833,
+      "imdb_id": "tt12574330",
+      "poster": "https://image.tmdb.org/t/p/w342/iHYu4aCDIjnt6aa5WmKZvmDPJvh.jpg",
+      "genres": [
+        "Horror",
+        "Drama"
+      ],
+      "runtime": 142,
+      "language": "Hindi",
+      "overview": "Anahita, traumatised by the brutal disappearance of her mother, finds comfort in Shalini, her history teacher. On an unconventional school excursion to a mysterious prehistoric site, she confronts her terrifying destiny.",
+      "release_date": "2026-12-04",
+      "tmdb_url": "https://www.themoviedb.org/movie/718833"
+    },
+    {
+      "title": "Bachelor Party D'eux",
+      "tmdb_id": 1533928,
+      "imdb_id": "tt41075537",
+      "poster": "https://image.tmdb.org/t/p/w342/l6vgYddcWa76ZnRmVBLEwXfbMiu.jpg",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "runtime": 132,
+      "language": "Malayalam",
+      "overview": "When urban chaos erupts around them, a band of honour-bound thieves must pull off a dangerous escape together, refusing to abandon each other despite deadly obstacles in their path.",
+      "release_date": "2026-11-19",
+      "tmdb_url": "https://www.themoviedb.org/movie/1533928"
+    },
+    {
+      "title": "Aakasamlo Oka Tara",
+      "tmdb_id": 1322273,
+      "imdb_id": "tt33044571",
+      "poster": "https://image.tmdb.org/t/p/w342/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "runtime": 159,
+      "language": "Telugu",
+      "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
+      "release_date": "2026-11-20",
+      "tmdb_url": "https://www.themoviedb.org/movie/1322273"
+    },
+    {
+      "title": "Bouma",
+      "tmdb_id": 1733518,
+      "imdb_id": "tt44878818",
+      "poster": "https://image.tmdb.org/t/p/w342/l526Yk6NJeEhxSx9dmRMPOwt3tT.jpg",
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "runtime": 113,
+      "language": "Malayalam",
+      "overview": "A struggling singer returns to an isolated, secret-shrouded estate tied to her own forgotten past. Simultaneously, a police investigation into a series of missing women intersects with the estate, blurring past memories and active crime.",
+      "release_date": "2026-11-12",
+      "tmdb_url": "https://www.themoviedb.org/movie/1733518"
+    },
+    {
+      "title": "Summer Holidays",
+      "tmdb_id": 1803837,
+      "imdb_id": "tt43089752",
+      "poster": "https://image.tmdb.org/t/p/w342/cud7NYBCaB5nmljeBGGPnrjYlMj.jpg",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Family"
+      ],
+      "runtime": 144,
+      "language": "Telugu",
+      "overview": "A city boy's summer at his grandparents' Godavari village transforms when he befriends a spirited local paper boy. Together they explore rural life through adventures that forge an unforgettable childhood bond.",
+      "release_date": "2026-11-06",
+      "tmdb_url": "https://www.themoviedb.org/movie/1803837"
+    },
+    {
+      "title": "DNK",
+      "tmdb_id": 1641520,
+      "imdb_id": "tt43738410",
+      "poster": "https://image.tmdb.org/t/p/w342/ycduYExZfOc2baqjNT3pUf90sQu.jpg",
+      "genres": [
+        "Comedy",
+        "Crime"
+      ],
+      "runtime": 136,
+      "language": "Telugu",
+      "overview": "A young man with a compulsive stealing habit brings trouble upon his family, who must deal with the consequences of his actions.",
+      "release_date": "2026-11-12",
+      "tmdb_url": "https://www.themoviedb.org/movie/1641520"
+    },
+    {
+      "title": "Gunmaaster G9",
+      "tmdb_id": 1510775,
+      "imdb_id": "tt37539573",
+      "poster": "https://image.tmdb.org/t/p/w342/pmJorxOA59nc6u5xiPhQm9QZOPs.jpg",
+      "genres": [
+        "Action",
+        "Romance",
+        "Thriller"
+      ],
+      "runtime": 142,
+      "language": "Hindi",
+      "overview": "A man in love takes extreme measures to be with the woman he desires, facing off against a dangerous adversary.",
+      "release_date": "2026-11-27",
+      "tmdb_url": "https://www.themoviedb.org/movie/1510775"
+    },
+    {
+      "title": "Itllu Arjuna",
+      "tmdb_id": 1440539,
+      "imdb_id": "tt39131708",
+      "poster": "https://image.tmdb.org/t/p/w342/305TOBJYCjuZriRu9FrbRHOprPX.jpg",
+      "genres": [
+        "Action",
+        "Romance",
+        "Thriller"
+      ],
+      "runtime": 164,
+      "language": "Telugu",
+      "overview": "A speech-impaired Arjun finds love in Keerthi, while trying to escape his past — until an unexpected encounter draws him into a massive criminal plot.",
+      "release_date": "2026-11-12",
+      "tmdb_url": "https://www.themoviedb.org/movie/1440539"
+    },
+    {
+      "title": "ENE Repeat",
+      "tmdb_id": 1505644,
+      "imdb_id": "tt37501891",
+      "poster": "https://image.tmdb.org/t/p/w342/qMBlRfQNusaUhhBAIcHmforVTW5.jpg",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "runtime": 155,
+      "language": "Telugu",
+      "overview": "Vivek and his gang of friends embark on an attempt to create an ambitious survival film.",
+      "release_date": "2026-11-18",
+      "tmdb_url": "https://www.themoviedb.org/movie/1505644"
+    },
+    {
+      "title": "Hail Mary",
+      "tmdb_id": 1704200,
+      "imdb_id": "tt44090225",
+      "poster": "https://image.tmdb.org/t/p/w342/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg",
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Mystery",
+        "Action"
+      ],
+      "runtime": 153,
+      "language": "Malayalam",
+      "overview": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
+      "release_date": "2026-11-26",
+      "tmdb_url": "https://www.themoviedb.org/movie/1704200"
+    },
+    {
+      "title": "Hello Kadhal",
+      "tmdb_id": 1596658,
+      "imdb_id": "tt39164868",
+      "poster": "https://image.tmdb.org/t/p/w342/ufqNEYT11OwcQDwS4FvM5zZruCm.jpg",
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "runtime": 128,
+      "language": "Tamil",
+      "overview": "Three strangers Jayanthan, Veena, and Shruthi cross paths in unexpected ways, setting  off a heartwarming journey filled with laughter, emotions, and surprising connections. As their  lives intertwine, they discover the beauty of human relationships and the power of  understanding, leading to a fresh perspective on life, love, and the bonds that bring people  together.",
+      "release_date": "2026-12-04",
+      "tmdb_url": "https://www.themoviedb.org/movie/1596658"
+    },
+    {
+      "title": "Disco",
+      "tmdb_id": 1612811,
+      "imdb_id": "tt39346312",
+      "poster": "https://image.tmdb.org/t/p/w342/yZ3AeO4bGYkSVT4onkAbLPTOSXe.jpg",
+      "genres": [
+        "Action"
+      ],
+      "runtime": 145,
+      "language": "Malayalam",
+      "overview": "An ordinary man undergoes a transformation as he enters the dark and dangerous world of the underworld.",
+      "release_date": "2026-11-06",
+      "imdb_rating": 6.2,
+      "tmdb_url": "https://www.themoviedb.org/movie/1612811"
+    },
+    {
+      "title": "Kaali Kheti",
+      "tmdb_id": 1698932,
+      "imdb_id": "tt42854785",
+      "poster": "https://image.tmdb.org/t/p/w342/bM2zEwL2i9521EFZ94GXli1N8Dj.jpg",
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "runtime": 109,
+      "language": "Hindi",
+      "overview": "A story of inheritance land, legacy, trauma and the cost of trying to bury the past to grow the future.",
+      "release_date": "2026-11-20",
+      "tmdb_url": "https://www.themoviedb.org/movie/1698932"
+    },
+    {
+      "title": "Sadhak Bamakhyapa",
+      "tmdb_id": 1441306,
+      "imdb_id": "tt45629121",
+      "poster": "https://image.tmdb.org/t/p/w342/3B8PQNlmFrD8v9ndWOnaBxSwoy2.jpg",
+      "genres": [
+        "History",
+        "Drama"
+      ],
+      "runtime": 195,
+      "language": "Bengali",
+      "overview": "Bamakhyapa, an Indian saint living in the 18th century, is a great devotee of Goddess Tara. Though he is against the unconventional orthodox temple practices, he uses his divine powers to help the needy.",
+      "release_date": "2026-11-20",
+      "tmdb_url": "https://www.themoviedb.org/movie/1441306"
+    },
+    {
+      "title": "Prempaatta",
+      "tmdb_id": 1555984,
+      "imdb_id": "tt38492881",
+      "poster": "https://image.tmdb.org/t/p/w342/kbNRSO0EUGQCva5mKh0iLbmTNMI.jpg",
+      "genres": [
+        "Romance",
+        "Comedy"
+      ],
+      "runtime": 150,
+      "language": "Malayalam",
+      "overview": "Set during a college National Service Scheme (NSS) camp near the Kerala–Karnataka border. The story follows a lively group of students led by Shahabaz and fellow camper Aliya whose week of community service quickly turns into chaotic.",
+      "release_date": "2026-11-27",
+      "tmdb_url": "https://www.themoviedb.org/movie/1555984"
+    },
+    {
+      "title": "Bhogi",
+      "tmdb_id": 1450342,
+      "imdb_id": "tt33056753",
+      "poster": "https://image.tmdb.org/t/p/w342/iZohKbCpE79UcpfaieWzyk5Uu08.jpg",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "runtime": 154,
+      "language": "Telugu",
+      "overview": "In the fictional village of Boggula Gutta, labourer Kammari Ganga is taken away by landlords, prompting fierce warnings about the consequences and his own rebellious response to those who wronged him.",
+      "release_date": "2026-11-27",
+      "tmdb_url": "https://www.themoviedb.org/movie/1450342"
+    },
+    {
+      "title": "Paathira Kurukkan",
+      "tmdb_id": 1752428,
+      "imdb_id": "tt42010924",
+      "poster": "https://image.tmdb.org/t/p/w342/tru2W9xDeHLejVNRCwoLv1Umw38.jpg",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "language": "Malayalam",
+      "overview": "When a bizarre crisis traps two police officers, a Hindu monk, and a traditional Muslim man together, their unlikely alliance sparks a chain of humorous misadventures as they try to escape.",
+      "release_date": "2026-12-11",
+      "tmdb_url": "https://www.themoviedb.org/movie/1752428"
+    }
+  ]
 }

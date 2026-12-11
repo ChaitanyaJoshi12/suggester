@@ -107,3 +107,9 @@ What each step taught me: commands, concepts and why they matter.
 - **Weekly loop:** edit data → `build.py` → commit → push. The live site only changes after a successful build and a push.
 - **A test can have a bug too.** One test compared my real data with a fixed date (19 Nov), so it failed as soon as I verified something later. Fake data can use a fixed date; real data needs today's date.
 - **Stop when the build fails.** The data was pushed once even though the build had failed. The live site was fine because `docs/` hadn't changed, but the right order is: build passes first, then push.
+
+## Step 9 — First real movie fetch
+
+- **Read real data before publishing it.** The films looked fine, but "In cinemas now" was a promise we can't keep for a film released 7 weeks ago. The card now says "Listed as now playing (check showtimes)".
+- **Forgiving input.** OMDb emails a whole sample link, not just the key. The script now finds the key inside a pasted link, and the "never publish a key" check uses the same logic.
+- **SSL certificates.** To trust a secure website, a program needs a list of trusted certificate authorities. My Python had no list, so every `https://` call failed. The script now uses the Mac's own list. Turning checking *off* would also have "worked", but it would have been unsafe.
