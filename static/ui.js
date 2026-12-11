@@ -7,7 +7,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DATA = null;
   var state = { city: null, mood: null, intent: null, who: "any", day: "any", seed: newSeed(), shown: [] };
-  var steps = ["city", "mood", "intent", "results"];
+  var steps = ["vibe", "results"];
   var MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
   var DAYS = "Sun Mon Tue Wed Thu Fri Sat".split(" ");
 
@@ -37,7 +37,7 @@
     $("#app").hidden = loadState !== "ready";
     if (loadState === "error") $("#retry").focus();
     if (loadState !== "ready") return;
-    if (state.intent) { showStep("results"); render(false); } else { showStep(state.city ? "mood" : "city"); }
+    showStep("vibe");
   }
 
   function setScene(name, barColour) {
@@ -57,7 +57,11 @@
     syncApp();
   }
   function leaveDesk() { $("#desk").hidden = true; toApp(); }
-  function skipIntro() { desk.stop(); toApp(); }
+  function skipIntro() {
+    desk.stop();
+    $("#vibe-opener").textContent = "Straight to it.";      // no laptop was harmed
+    toApp();
+  }
 
   function initWelcome() {
     var day = new Date(Date.now() + 5.5 * 3600 * 1000).getUTCDay();   // day of the week in India
@@ -83,18 +87,48 @@
       });
   }
 
-  /* ---------- steps ---------- */
+  /* ---------- scenes 3 and 4 ---------- */
   function showStep(name) {
     steps.forEach(function (s) { $("#step-" + s).hidden = s !== name; });
+    document.body.setAttribute("data-step", name);
+    document.querySelector('meta[name="theme-color"]').content = name === "vibe" ? "#ffd3bf" : "#fff6ee";
     window.scrollTo(0, 0);
     if (name === "results") {
       document.querySelectorAll(".refine input:checked").forEach(centre);
       $("#results-title").focus();
       return;
     }
-    var form = $("#step-" + name);
-    var target = form.querySelector("input:checked") || form.querySelector("input");
-    target.focus();
+    checkReady();
+    $("#vibe-title").focus({ preventScroll: true });
+  }
+
+  function chosen(name) { var r = $('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+
+  /* The button wakes up once there's a city and a mood. Until then it says what's missing. */
+  function checkReady() {
+    var city = chosen("city"), mood = chosen("mood");
+    var missing = city ? (mood ? "" : "Now pick a mood") : (mood ? "Now pick a city" : "Pick a city and a mood first");
+    $("#find").setAttribute("aria-disabled", String(!!missing));
+    $("#find-hint").textContent = missing;
+    $("#find-hint").hidden = !missing;
+    return !missing;
+  }
+
+  function findWeekend(e) {
+    e.preventDefault();
+    if (!checkReady()) {
+      var group = chosen("city") ? "mood" : "city";
+      $("#pick-" + group).scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      $('input[name="' + group + '"]').focus({ preventScroll: true });
+      return;
+    }
+    state.city = chosen("city");
+    setMood(chosen("mood"));
+    setIntent(chosen("intent") || "surprise");
+    state.seed = newSeed(); state.shown = [];
+    showStep("results");
+    render(false);
+    play("win");
   }
 
   function setMood(id) {
@@ -115,42 +149,12 @@
     row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
-  function nextFrom(step) {
-    var form = $("#step-" + step);
-    var chosen = form.querySelector("input:checked");
-    if (!chosen) { form.querySelector("input").focus(); return; }
-    state[step] = chosen.value;
-    if (step === "mood") setMood(state.mood);
-    if (step === "intent") {
-      setIntent(state.intent);
-      state.seed = newSeed(); state.shown = [];
-      showStep("results");
-      render(false);
-      play("win");
-    } else {
-      showStep(steps[steps.indexOf(step) + 1]);
-    }
-  }
-
   function wireSteps() {
-    ["city", "mood", "intent"].forEach(function (step) {
-      var form = $("#step-" + step);
-      form.addEventListener("submit", function (e) { e.preventDefault(); nextFrom(step); });
-      // A real tap/click on a tile picks it and moves on. Keyboard users
-      // move with arrow keys and press Enter (or the Next button).
-      form.querySelectorAll(".tile").forEach(function (tile) {
-        tile.addEventListener("click", function (e) {
-          if (e.detail === 0) return;          // keyboard-triggered, don't auto-advance
-          play("blip");
-          if (!reduceMotion) {
-            tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop");
-          }
-          setTimeout(function () { nextFrom(step); }, reduceMotion ? 0 : 220);
-        });
-      });
-    });
-    document.querySelectorAll("[data-back]").forEach(function (b) {
-      b.addEventListener("click", function () { showStep(b.getAttribute("data-back")); });
+    var form = $("#step-vibe");
+    form.addEventListener("submit", findWeekend);
+    form.addEventListener("change", function () { checkReady(); play("blip"); });
+    $("#specific").addEventListener("toggle", function () {
+      if (this.open) this.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
     });
     ["who", "day"].forEach(function (name) {
       document.querySelectorAll('input[name="' + name + '"]').forEach(function (r) {
@@ -170,10 +174,12 @@
     });
     $("#reshuffle").addEventListener("click", function () { state.seed = newSeed(); render(true); play("blip"); });
     $("#restart").addEventListener("click", function () {
-      document.querySelectorAll("#app form").forEach(function (f) { f.reset(); });
+      form.reset();
+      $("#specific").open = false;
+      $("#vibe-opener").textContent = "Round two.";
       state.city = state.mood = state.intent = null;
       document.documentElement.style.removeProperty("--accent");
-      showStep("city");
+      showStep("vibe");
     });
     $("#retry").addEventListener("click", load);
   }

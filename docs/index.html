@@ -25,7 +25,7 @@
 <div class="top-tools">
 <button type="button" class="skip-intro" id="skip-intro">Skip intro</button>
 <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
-  <svg class="sound-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path class="if-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="if-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr-only">Sound</span>
+  <svg class="sound-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path class="if-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="if-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr-only">Sound</span><span class="if-off" aria-hidden="true">Off</span><span class="if-on" aria-hidden="true">On</span>
 </button>
 </div>
 
@@ -158,111 +158,117 @@
 <div class="glow" id="glow" aria-hidden="true" hidden></div>
 
 <div id="app" hidden>
-  <!-- Step 1: city -->
-  <form class="step" id="step-city" data-step="city">
-    <fieldset>
-      <legend><span class="kicker">Step 1 of 3</span><span class="q">Where are you this weekend?</span></legend>
-      <div class="tiles tiles-3">
-        
-        <input type="radio" name="city" id="city-gurugram" value="gurugram" class="sr-only" required>
-        <label for="city-gurugram" class="tile"><span class="emoji" aria-hidden="true">🏙️</span><span class="tile-name">Gurugram</span></label>
-        
-        <input type="radio" name="city" id="city-bengaluru" value="bengaluru" class="sr-only" required>
-        <label for="city-bengaluru" class="tile"><span class="emoji" aria-hidden="true">🌳</span><span class="tile-name">Bengaluru</span></label>
-        
-        <input type="radio" name="city" id="city-mumbai" value="mumbai" class="sr-only" required>
-        <label for="city-mumbai" class="tile"><span class="emoji" aria-hidden="true">🌊</span><span class="tile-name">Mumbai</span></label>
-        
-      </div>
-    </fieldset>
-    <div class="nav"><button type="submit" class="btn primary">Next</button></div>
-  </form>
+  <!-- Scene 3: city and mood, all on one screen -->
+  <form class="vibe" id="step-vibe" autocomplete="off" novalidate hidden aria-labelledby="vibe-title">
+    <h1 id="vibe-title" tabindex="-1"><span id="vibe-opener">Stress: released.</span> Now, what's the vibe?</h1>
 
-  <!-- Step 2: mood -->
-  <form class="step" id="step-mood" data-step="mood" hidden>
-    <fieldset>
-      <legend><span class="kicker">Step 2 of 3</span><span class="q">What's the mood?</span></legend>
-      <div class="tiles tiles-2">
+    <fieldset class="cities" id="pick-city">
+      <legend>Where are you?</legend>
+      <div class="city-row">
         
-        <input type="radio" name="mood" id="mood-touch_grass" value="touch_grass" class="sr-only" required>
-        <label for="mood-touch_grass" class="tile mood" data-mood="touch_grass">
-          <span class="emoji" aria-hidden="true">🌿</span>
-          <span class="tile-name">Touch grass</span>
-          <span class="tile-line">Get outside and move a little.</span>
-        </label>
+        <input type="radio" name="city" id="city-gurugram" value="gurugram" class="sr-only">
+        <label for="city-gurugram">Gurugram</label>
         
-        <input type="radio" name="mood" id="mood-main_character" value="main_character" class="sr-only" required>
-        <label for="mood-main_character" class="tile mood" data-mood="main_character">
-          <span class="emoji" aria-hidden="true">✨</span>
-          <span class="tile-name">Main character energy</span>
-          <span class="tile-line">Go big. Do the thing you&#39;ll talk about on Monday.</span>
-        </label>
+        <input type="radio" name="city" id="city-bengaluru" value="bengaluru" class="sr-only">
+        <label for="city-bengaluru">Bengaluru</label>
         
-        <input type="radio" name="mood" id="mood-lowkey_lazy" value="lowkey_lazy" class="sr-only" required>
-        <label for="mood-lowkey_lazy" class="tile mood" data-mood="lowkey_lazy">
-          <span class="emoji" aria-hidden="true">🛋️</span>
-          <span class="tile-name">Lowkey lazy</span>
-          <span class="tile-line">Minimum effort, maximum comfort.</span>
-        </label>
-        
-        <input type="radio" name="mood" id="mood-squad" value="squad" class="sr-only" required>
-        <label for="mood-squad" class="tile mood" data-mood="squad">
-          <span class="emoji" aria-hidden="true">🍕</span>
-          <span class="tile-name">Squad assembled</span>
-          <span class="tile-line">Something fun for the whole gang.</span>
-        </label>
-        
-        <input type="radio" name="mood" id="mood-date_mode" value="date_mode" class="sr-only" required>
-        <label for="mood-date_mode" class="tile mood" data-mood="date_mode">
-          <span class="emoji" aria-hidden="true">💘</span>
-          <span class="tile-name">Date mode</span>
-          <span class="tile-line">Good for two, easy to talk over.</span>
-        </label>
-        
-        <input type="radio" name="mood" id="mood-empty_head" value="empty_head" class="sr-only" required>
-        <label for="mood-empty_head" class="tile mood" data-mood="empty_head">
-          <span class="emoji" aria-hidden="true">🫠</span>
-          <span class="tile-name">No thoughts head empty</span>
-          <span class="tile-line">Switch your brain off and just enjoy.</span>
-        </label>
+        <input type="radio" name="city" id="city-mumbai" value="mumbai" class="sr-only">
+        <label for="city-mumbai">Mumbai</label>
         
       </div>
     </fieldset>
-    <div class="nav">
-      <button type="button" class="btn ghost" data-back="city">Back</button>
-      <button type="submit" class="btn primary">Next</button>
-    </div>
-  </form>
 
-  <!-- Step 3: intent -->
-  <form class="step" id="step-intent" data-step="intent" hidden>
-    <fieldset>
-      <legend><span class="kicker">Step 3 of 3</span><span class="q">Something in mind?</span></legend>
-      <div class="tiles tiles-2">
+    <fieldset id="pick-mood">
+      <legend class="mood-legend">Pick a mood</legend>
+      <div class="moods">
         
-        <input type="radio" name="intent" id="intent-movie" value="movie" class="sr-only" required>
-        <label for="intent-movie" class="tile"><span class="emoji" aria-hidden="true">🎬</span><span class="tile-name">A movie</span></label>
+        <div class="mood-cell">
+          <input type="radio" name="mood" id="mood-touch_grass" value="touch_grass" class="sr-only">
+          <label for="mood-touch_grass" class="mood" data-mood="touch_grass">
+            <span class="emoji" aria-hidden="true">🌿</span>
+            <span class="mood-name">Touch grass</span>
+            <span class="mood-line">Get out, move a bit.</span>
+          </label>
+        </div>
         
-        <input type="radio" name="intent" id="intent-stage" value="stage" class="sr-only" required>
-        <label for="intent-stage" class="tile"><span class="emoji" aria-hidden="true">🎤</span><span class="tile-name">Comedy or a play</span></label>
+        <div class="mood-cell">
+          <input type="radio" name="mood" id="mood-main_character" value="main_character" class="sr-only">
+          <label for="mood-main_character" class="mood" data-mood="main_character">
+            <span class="emoji" aria-hidden="true">✨</span>
+            <span class="mood-name">Main character energy</span>
+            <span class="mood-line">Go big. Brag later.</span>
+          </label>
+        </div>
         
-        <input type="radio" name="intent" id="intent-music" value="music" class="sr-only" required>
-        <label for="intent-music" class="tile"><span class="emoji" aria-hidden="true">🎶</span><span class="tile-name">Live music</span></label>
+        <div class="mood-cell">
+          <input type="radio" name="mood" id="mood-lowkey_lazy" value="lowkey_lazy" class="sr-only">
+          <label for="mood-lowkey_lazy" class="mood" data-mood="lowkey_lazy">
+            <span class="emoji" aria-hidden="true">🛋️</span>
+            <span class="mood-name">Lowkey lazy</span>
+            <span class="mood-line">Zero effort. Comfy.</span>
+          </label>
+        </div>
         
-        <input type="radio" name="intent" id="intent-sports" value="sports" class="sr-only" required>
-        <label for="intent-sports" class="tile"><span class="emoji" aria-hidden="true">🏏</span><span class="tile-name">Sports</span></label>
+        <div class="mood-cell">
+          <input type="radio" name="mood" id="mood-squad" value="squad" class="sr-only">
+          <label for="mood-squad" class="mood" data-mood="squad">
+            <span class="emoji" aria-hidden="true">🍕</span>
+            <span class="mood-name">Squad assembled</span>
+            <span class="mood-line">Fun for the gang.</span>
+          </label>
+        </div>
         
-        <input type="radio" name="intent" id="intent-boardgame_cafe" value="boardgame_cafe" class="sr-only" required>
-        <label for="intent-boardgame_cafe" class="tile"><span class="emoji" aria-hidden="true">🎲</span><span class="tile-name">Board-game café</span></label>
+        <div class="mood-cell">
+          <input type="radio" name="mood" id="mood-date_mode" value="date_mode" class="sr-only">
+          <label for="mood-date_mode" class="mood" data-mood="date_mode">
+            <span class="emoji" aria-hidden="true">💘</span>
+            <span class="mood-name">Date mode</span>
+            <span class="mood-line">Plans made for two.</span>
+          </label>
+        </div>
         
-        <input type="radio" name="intent" id="intent-surprise" value="surprise" class="sr-only" required>
-        <label for="intent-surprise" class="tile"><span class="emoji" aria-hidden="true">🎁</span><span class="tile-name">Surprise me</span></label>
+        <div class="mood-cell">
+          <input type="radio" name="mood" id="mood-empty_head" value="empty_head" class="sr-only">
+          <label for="mood-empty_head" class="mood" data-mood="empty_head">
+            <span class="emoji" aria-hidden="true">🫠</span>
+            <span class="mood-name">No thoughts head empty</span>
+            <span class="mood-line">Switch off. Enjoy.</span>
+          </label>
+        </div>
         
       </div>
     </fieldset>
-    <div class="nav">
-      <button type="button" class="btn ghost" data-back="mood">Back</button>
-      <button type="submit" class="btn primary">Show me ideas</button>
+
+    <details class="specific" id="specific">
+      <summary>Got something specific in mind?</summary>
+      <fieldset>
+        <legend class="sr-only">What kind of plan?</legend>
+        <div class="specific-row">
+          
+          <input type="radio" name="intent" id="intent-movie" value="movie" class="sr-only">
+          <label for="intent-movie"><span aria-hidden="true">🎬</span>&nbsp;A movie</label>
+          
+          <input type="radio" name="intent" id="intent-stage" value="stage" class="sr-only">
+          <label for="intent-stage"><span aria-hidden="true">🎤</span>&nbsp;Comedy or a play</label>
+          
+          <input type="radio" name="intent" id="intent-music" value="music" class="sr-only">
+          <label for="intent-music"><span aria-hidden="true">🎶</span>&nbsp;Live music</label>
+          
+          <input type="radio" name="intent" id="intent-sports" value="sports" class="sr-only">
+          <label for="intent-sports"><span aria-hidden="true">🏏</span>&nbsp;Sports</label>
+          
+          <input type="radio" name="intent" id="intent-boardgame_cafe" value="boardgame_cafe" class="sr-only">
+          <label for="intent-boardgame_cafe"><span aria-hidden="true">🎲</span>&nbsp;Board-game café</label>
+          
+          <input type="radio" name="intent" id="intent-surprise" value="surprise" class="sr-only" checked>
+          <label for="intent-surprise"><span aria-hidden="true">🎁</span>&nbsp;Surprise me</label>
+          
+        </div>
+      </fieldset>
+    </details>
+
+    <div class="vibe-go">
+      <button type="submit" class="btn big" id="find" aria-disabled="true">Find my weekend <small id="find-hint">Pick a city and a mood first</small></button>
     </div>
   </form>
 

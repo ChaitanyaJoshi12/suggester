@@ -60,10 +60,33 @@ var Sound = (function () {
     win: function (c, to, t) { [587, 784, 988, 1175].forEach(function (hz, i) { bell(c, to, t + i * 0.1, hz, 0.6, 0.14); }); }
   };
 
+  /* Safari can leave sound "suspended" or "interrupted" (after switching tabs, a call, or
+     another app playing). Wake it first; if it won't wake, start a fresh one. */
   function play(name) {
     if (!on || !ctx) return;
-    if (ctx.state === "suspended") ctx.resume();
-    sounds[name](ctx, out, ctx.currentTime + 0.01);
+    if (ctx.state === "running") { start(name); return; }
+    var asked = Date.now(), done = false;
+    function ready() {
+      if (done || !ctx || ctx.state !== "running") return;
+      done = true;
+      if (on && Date.now() - asked < 700) start(name);      // too late is worse than silent
+    }
+    var waking = ctx.resume();
+    if (waking && waking.then) waking.then(ready, function () {});
+    setTimeout(function () {
+      ready();
+      if (!done && ctx.state !== "running") { open(); ctx.resume(); }
+    }, 350);
+  }
+  function start(name) { sounds[name](ctx, out, ctx.currentTime + 0.01); }
+  function open() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (ctx && ctx.close) ctx.close();
+    // iPhone: the visitor asked for sound, so play it even if the silent switch is on
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* older Safari */ }
+    ctx = new Ctx();
+    out = chain(ctx);
   }
   /* a low-pass filter keeps everything round and gentle; the compressor stops loud overlaps */
   function chain(c) {
@@ -74,10 +97,7 @@ var Sound = (function () {
   }
   function toggle() {
     on = !on;
-    if (on && !ctx) {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) { ctx = new Ctx(); out = chain(ctx); }
-    }
+    if (on && !ctx) open();
     play("win");
     return on;
   }

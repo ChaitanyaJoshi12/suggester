@@ -180,3 +180,13 @@ What each step taught me: commands, concepts and why they matter.
 - **A test can describe an old rule.** One test failed because I changed the rule on purpose. I updated the test to match, after checking that was really why.
 - **Realism is mostly light.** The light comes from the window on the left, so every object is brighter on the left and its shadow falls to the right. Wood boards that spread towards you add depth.
 - **What makes a sound pleasant.** Harsh square waves and deep thumps became smooth sine waves, soft key clicks and bells, with the very high sounds filtered out.
+
+## Redesign 3 — City and mood on one screen
+
+- **Three screens became one.** City, mood and plan type used to be three steps. Now city and mood share a screen, and plan type is tucked away and starts on "Surprise me". Fewer taps, same choices.
+- **`<details>` is a free fold-away.** The browser opens and closes "Got something specific in mind?" by itself, keyboard included. No JavaScript needed.
+- **A button that explains itself.** "Find my weekend" says what's missing ("Now pick a mood"). I used `aria-disabled` rather than `disabled`, so it can still be tapped and takes you to the missing choice.
+- **Hide the join.** The glowing laptop screen and this page use the same gradient, so one seems to turn into the other.
+- **Measure the fit.** On a short phone the button covered two moods. Shorter lines and tighter tiles for small screens fixed it, checked at five sizes.
+- **Sound can fall asleep.** Safari can pause a page's sound (after switching tabs, for example). The site now wakes it, or starts a fresh one, before playing. The old version also passed my Safari-engine test, so I haven't proved this was the cause of the silence I noticed.
+- **Say the state.** The speaker icon now says "Off" or "On", because each browser starts with sound off.

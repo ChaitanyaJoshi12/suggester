@@ -7,7 +7,7 @@
 <div class="top-tools">
 <button type="button" class="skip-intro" id="skip-intro">Skip intro</button>
 <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>
-  <svg class="sound-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path class="if-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="if-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr-only">Sound</span>
+  <svg class="sound-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.5v5h3.5L12 19V5L7.500 9.500z"/><path class="if-on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="if-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span class="sr-only">Sound</span><span class="if-off" aria-hidden="true">Off</span><span class="if-on" aria-hidden="true">On</span>
 </button>
 </div>
 {% endblock %}
@@ -43,55 +43,51 @@
 {% include "_desk.html" %}
 
 <div id="app" hidden>
-  <!-- Step 1: city -->
-  <form class="step" id="step-city" data-step="city">
-    <fieldset>
-      <legend><span class="kicker">Step 1 of 3</span><span class="q">Where are you this weekend?</span></legend>
-      <div class="tiles tiles-3">
+  <!-- Scene 3: city and mood, all on one screen -->
+  <form class="vibe" id="step-vibe" autocomplete="off" novalidate hidden aria-labelledby="vibe-title">
+    <h1 id="vibe-title" tabindex="-1"><span id="vibe-opener">Stress: released.</span> Now, what's the vibe?</h1>
+
+    <fieldset class="cities" id="pick-city">
+      <legend>Where are you?</legend>
+      <div class="city-row">
         {% for id, city in cities.items() %}
-        <input type="radio" name="city" id="city-{{ id }}" value="{{ id }}" class="sr-only" required>
-        <label for="city-{{ id }}" class="tile"><span class="emoji" aria-hidden="true">{{ city.emoji }}</span><span class="tile-name">{{ city.name }}</span></label>
+        <input type="radio" name="city" id="city-{{ id }}" value="{{ id }}" class="sr-only">
+        <label for="city-{{ id }}">{{ city.name }}</label>
         {% endfor %}
       </div>
     </fieldset>
-    <div class="nav"><button type="submit" class="btn primary">Next</button></div>
-  </form>
 
-  <!-- Step 2: mood -->
-  <form class="step" id="step-mood" data-step="mood" hidden>
-    <fieldset>
-      <legend><span class="kicker">Step 2 of 3</span><span class="q">What's the mood?</span></legend>
-      <div class="tiles tiles-2">
+    <fieldset id="pick-mood">
+      <legend class="mood-legend">Pick a mood</legend>
+      <div class="moods">
         {% for mood in moods %}
-        <input type="radio" name="mood" id="mood-{{ mood.id }}" value="{{ mood.id }}" class="sr-only" required>
-        <label for="mood-{{ mood.id }}" class="tile mood" data-mood="{{ mood.id }}">
-          <span class="emoji" aria-hidden="true">{{ mood.emoji }}</span>
-          <span class="tile-name">{{ mood.name }}</span>
-          <span class="tile-line">{{ mood.line }}</span>
-        </label>
+        <div class="mood-cell">
+          <input type="radio" name="mood" id="mood-{{ mood.id }}" value="{{ mood.id }}" class="sr-only">
+          <label for="mood-{{ mood.id }}" class="mood" data-mood="{{ mood.id }}">
+            <span class="emoji" aria-hidden="true">{{ mood.emoji }}</span>
+            <span class="mood-name">{{ mood.name }}</span>
+            <span class="mood-line">{{ mood.line }}</span>
+          </label>
+        </div>
         {% endfor %}
       </div>
     </fieldset>
-    <div class="nav">
-      <button type="button" class="btn ghost" data-back="city">Back</button>
-      <button type="submit" class="btn primary">Next</button>
-    </div>
-  </form>
 
-  <!-- Step 3: intent -->
-  <form class="step" id="step-intent" data-step="intent" hidden>
-    <fieldset>
-      <legend><span class="kicker">Step 3 of 3</span><span class="q">Something in mind?</span></legend>
-      <div class="tiles tiles-2">
-        {% for intent in intents %}
-        <input type="radio" name="intent" id="intent-{{ intent.id }}" value="{{ intent.id }}" class="sr-only" required>
-        <label for="intent-{{ intent.id }}" class="tile"><span class="emoji" aria-hidden="true">{{ intent.emoji }}</span><span class="tile-name">{{ intent.label }}</span></label>
-        {% endfor %}
-      </div>
-    </fieldset>
-    <div class="nav">
-      <button type="button" class="btn ghost" data-back="mood">Back</button>
-      <button type="submit" class="btn primary">Show me ideas</button>
+    <details class="specific" id="specific">
+      <summary>Got something specific in mind?</summary>
+      <fieldset>
+        <legend class="sr-only">What kind of plan?</legend>
+        <div class="specific-row">
+          {% for intent in intents %}
+          <input type="radio" name="intent" id="intent-{{ intent.id }}" value="{{ intent.id }}" class="sr-only"{% if intent.id == "surprise" %} checked{% endif %}>
+          <label for="intent-{{ intent.id }}"><span aria-hidden="true">{{ intent.emoji }}</span>&nbsp;{{ intent.label }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    </details>
+
+    <div class="vibe-go">
+      <button type="submit" class="btn big" id="find" aria-disabled="true">Find my weekend <small id="find-hint">Pick a city and a mood first</small></button>
     </div>
   </form>
 

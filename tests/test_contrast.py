@@ -47,6 +47,7 @@ class ContrastTests(unittest.TestCase):
         for mood in config.MOODS:
             with self.subTest(mood=mood["id"]):
                 self.assertGreaterEqual(contrast(INK, mood["accent"]), 4.5)
+                self.assertGreaterEqual(contrast(INK, mood["accent2"]), 4.5)
 
 
 if __name__ == "__main__":

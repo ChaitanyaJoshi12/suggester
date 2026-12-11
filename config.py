@@ -63,17 +63,17 @@ INTENTS = [
 # tests/test_contrast.py checks they pass WCAG AA (4.5:1).
 MOODS = [
     {"id": "touch_grass", "emoji": "🌿", "name": "Touch grass",
-     "line": "Get outside and move a little.", "accent": "#8fd694"},
+     "line": "Get out, move a bit.", "accent": "#8fd694", "accent2": "#e6ee7a"},
     {"id": "main_character", "emoji": "✨", "name": "Main character energy",
-     "line": "Go big. Do the thing you'll talk about on Monday.", "accent": "#f7b267"},
+     "line": "Go big. Brag later.", "accent": "#ffb05c", "accent2": "#ff93a8"},
     {"id": "lowkey_lazy", "emoji": "🛋️", "name": "Lowkey lazy",
-     "line": "Minimum effort, maximum comfort.", "accent": "#b9c2ff"},
+     "line": "Zero effort. Comfy.", "accent": "#b3bdff", "accent2": "#e5bdff"},
     {"id": "squad", "emoji": "🍕", "name": "Squad assembled",
-     "line": "Something fun for the whole gang.", "accent": "#ffd166"},
+     "line": "Fun for the gang.", "accent": "#ffdb5c", "accent2": "#ffa866"},
     {"id": "date_mode", "emoji": "💘", "name": "Date mode",
-     "line": "Good for two, easy to talk over.", "accent": "#ffa3b8"},
+     "line": "Plans made for two.", "accent": "#ff9ac4", "accent2": "#ffb9a3"},
     {"id": "empty_head", "emoji": "🫠", "name": "No thoughts head empty",
-     "line": "Switch your brain off and just enjoy.", "accent": "#9fd8e8"},
+     "line": "Switch off. Enjoy.", "accent": "#8fd9ee", "accent2": "#a9f0cf"},
 ]
 MOOD_IDS = [m["id"] for m in MOODS]
 WHO_TAGS = ["solo", "two", "group"]

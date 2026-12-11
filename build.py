@@ -100,7 +100,7 @@ def build(out_dir, preview):
     (out_dir / "app.js").write_text(js, encoding="utf-8")
     # Mood colours come from config.py, so the CSS rules for them are generated here.
     mood_css = "\n/* Generated from config.MOODS by build.py */\n" + "\n".join(
-        f'[data-mood="{m["id"]}"] {{ --tile: {m["accent"]}; }}' for m in config.MOODS) + "\n"
+        f'[data-mood="{m["id"]}"] {{ --tile: {m["accent"]}; --tile-2: {m["accent2"]}; }}' for m in config.MOODS) + "\n"
     (out_dir / "style.css").write_text((STATIC / "style.css").read_text() + (STATIC / "desk.css").read_text() + mood_css, encoding="utf-8")
     if (STATIC / "tmdb-logo.svg").exists():
         shutil.copy(STATIC / "tmdb-logo.svg", out_dir / "tmdb-logo.svg")
