@@ -1,65 +1,63 @@
 /* Sounds, made in code with the Web Audio API. No audio files.
-   The idea: crunchy glass mixed with cheerful old-school video-game bleeps.
+   The idea: a friendly old computer. Soft phone-dialling beeps and key clicks while you
+   tap, glassy chimes when it breaks, then a gentle power-down and a warm start-up chord.
    Every tune here is original. Off until the visitor turns it on. */
 var Sound = (function () {
   "use strict";
   var ctx = null, on = false, out = null;
 
-  function envelope(c, to, t, peak, length) {
+  /* volume shape: swell up over `rise` seconds, then fade away */
+  function shape(c, to, t, peak, rise, length) {
     var g = c.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(peak, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(peak, t + rise);
     g.gain.exponentialRampToValueAtTime(0.0001, t + length);
     g.connect(to);
     return g;
   }
-  function tone(c, to, t, type, from, end, length, peak) {
-    var o = c.createOscillator();
-    o.type = type;
-    o.frequency.setValueAtTime(from, t);
-    if (end !== from) o.frequency.exponentialRampToValueAtTime(end, t + length);
-    o.connect(envelope(c, to, t, peak, length));
-    o.start(t); o.stop(t + length + 0.02);
+  function tone(c, to, t, hz, length, peak, o) {
+    o = o || {};
+    var osc = c.createOscillator();
+    osc.type = o.type || "sine";
+    osc.frequency.setValueAtTime(hz, t);
+    if (o.slideTo) osc.frequency.exponentialRampToValueAtTime(o.slideTo, t + length);
+    osc.connect(shape(c, to, t, peak, o.rise || 0.008, length));
+    osc.start(t); osc.stop(t + length + 0.02);
   }
-  function noise(c, to, t, filter, from, end, length, peak) {
+  function hush(c, to, t, from, end, length, peak) {          // soft filtered noise
     var buffer = c.createBuffer(1, Math.ceil(c.sampleRate * length), c.sampleRate), d = buffer.getChannelData(0);
     for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     var s = c.createBufferSource(), f = c.createBiquadFilter();
-    s.buffer = buffer;
-    f.type = filter; f.Q.value = 0.8;
-    f.frequency.setValueAtTime(from, t);
-    f.frequency.exponentialRampToValueAtTime(end, t + length);
-    s.connect(f); f.connect(envelope(c, to, t, peak, length));
+    s.buffer = buffer; f.type = "bandpass"; f.Q.value = 0.9;
+    f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(end, t + length);
+    s.connect(f); f.connect(shape(c, to, t, peak, Math.min(0.004 + length * 0.2, 0.12), length));
     s.start(t);
   }
-  /* a run of retro bleeps: notes in Hz, one every `gap` seconds */
-  function bleeps(c, to, t, notes, gap, peak) {
-    notes.forEach(function (hz, i) {
-      var last = i === notes.length - 1;
-      tone(c, to, t + i * gap, "square", hz, hz, last ? 0.34 : gap * 1.3, peak);
-      if (last) tone(c, to, t + i * gap, "triangle", hz / 2, hz / 2, 0.4, peak * 1.6);
-    });
-  }
-  function crack(c, to, t, size) {
-    for (var i = 0; i < 2 + size * 2; i++) noise(c, to, t + i * 0.028 + Math.random() * 0.015, "highpass", 2400, 1500, 0.05 + size * 0.02, 0.35);
-    tone(c, to, t, "sine", 170, 60, 0.12, 0.6);
+  function key(c, to, t) { hush(c, to, t, 2600, 1800, 0.035, 0.5); tone(c, to, t, 320, 0.05, 0.12); }      // keyboard click
+  function dial(c, to, t, low, high) { tone(c, to, t, low, 0.13, 0.11, { rise: 0.015 }); tone(c, to, t, high, 0.13, 0.08, { rise: 0.015 }); }
+  function bell(c, to, t, hz, length, peak) { tone(c, to, t, hz, length, peak); tone(c, to, t, hz * 2, length * 0.6, peak * 0.3); }
+  function glass(c, to, t, count, spread) {
+    for (var i = 0; i < count; i++) bell(c, to, t + Math.random() * spread, [1568, 1760, 2093, 2349, 2637, 3136][i % 6], 0.25 + Math.random() * 0.25, 0.045);
   }
 
   var sounds = {
-    blip: function (c, to, t) { tone(c, to, t, "square", 520, 780, 0.1, 0.3); },
-    crack1: function (c, to, t) { crack(c, to, t, 1); tone(c, to, t + 0.08, "square", 392, 392, 0.09, 0.1); },
-    crack2: function (c, to, t) { crack(c, to, t, 2); bleeps(c, to, t + 0.1, [392, 523], 0.08, 0.1); },
-    crack3: function (c, to, t) {
-      tone(c, to, t, "sine", 190, 42, 0.3, 0.8);
-      noise(c, to, t, "highpass", 1400, 3200, 0.4, 0.5);
-      for (var i = 0; i < 14; i++) {              // glass tinkling down
-        var hz = 2200 + Math.random() * 3800;
-        tone(c, to, t + 0.05 + Math.random() * 0.45, "sine", hz, hz * 0.97, 0.12 + Math.random() * 0.2, 0.07);
-      }
-      bleeps(c, to, t + 0.16, [523, 659, 784, 1047, 1319], 0.07, 0.11);     // level up!
+    blip: function (c, to, t) { key(c, to, t); bell(c, to, t + 0.01, 784, 0.16, 0.16); },
+    crack1: function (c, to, t) { key(c, to, t); glass(c, to, t, 3, 0.05); dial(c, to, t + 0.07, 697, 1209); },
+    crack2: function (c, to, t) {
+      key(c, to, t); key(c, to, t + 0.05); glass(c, to, t, 6, 0.16);
+      dial(c, to, t + 0.08, 770, 1336); dial(c, to, t + 0.22, 697, 1477); dial(c, to, t + 0.36, 852, 1336);
     },
-    whoosh: function (c, to, t) { noise(c, to, t, "bandpass", 300, 2600, 0.5, 1.6); },
-    win: function (c, to, t) { bleeps(c, to, t, [784, 659, 784, 1047], 0.09, 0.1); }
+    crack3: function (c, to, t) {
+      hush(c, to, t, 4200, 2400, 0.28, 0.4);
+      glass(c, to, t, 16, 0.5);
+      tone(c, to, t + 0.05, 880, 0.55, 0.14, { slideTo: 262, rise: 0.02 });               // powering down
+      [262, 392, 587, 659, 988].forEach(function (hz, i) {                                // and the good part starts up
+        tone(c, to, t + 0.55 + i * 0.07, hz, 1.5, 0.12, { rise: 0.06 });
+        tone(c, to, t + 0.55 + i * 0.07, hz * 1.003, 1.5, 0.05, { rise: 0.06, type: "triangle" });
+      });
+    },
+    whoosh: function (c, to, t) { hush(c, to, t, 500, 2200, 0.5, 0.35); },
+    win: function (c, to, t) { [587, 784, 988, 1175].forEach(function (hz, i) { bell(c, to, t + i * 0.1, hz, 0.6, 0.14); }); }
   };
 
   function play(name) {
@@ -67,10 +65,10 @@ var Sound = (function () {
     if (ctx.state === "suspended") ctx.resume();
     sounds[name](ctx, out, ctx.currentTime + 0.01);
   }
-  /* a soft low-pass takes the harsh edge off the bleeps; the compressor stops loud overlaps */
+  /* a low-pass filter keeps everything round and gentle; the compressor stops loud overlaps */
   function chain(c) {
     var soft = c.createBiquadFilter(), limit = c.createDynamicsCompressor(), volume = c.createGain();
-    soft.type = "lowpass"; soft.frequency.value = 7000; volume.gain.value = 0.95;
+    soft.type = "lowpass"; soft.frequency.value = 5200; volume.gain.value = 0.9;
     soft.connect(limit); limit.connect(volume); volume.connect(c.destination);
     return soft;
   }

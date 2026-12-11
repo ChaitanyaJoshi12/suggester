@@ -172,3 +172,11 @@ What each step taught me: commands, concepts and why they matter.
 - **Sound from maths.** The Web Audio API makes sounds from waves: a square wave is the classic old video-game bleep, and filtered random noise sounds like glass. The old sound files are gone.
 - **Measure what you can't hear.** A check of each sound's loudness showed two were nearly silent.
 - **Don't let an animation hold the door.** The next screen waited for "animation finished", which arrives late on a slow device. Now a timer moves things on and the animation is only decoration.
+
+### Redesign 2c — Second round of changes
+
+- **"Only movies" was a real bug.** Reshuffle moves ideas I've already seen to the bottom. With 40 films and only about 5 other ideas per city, two new films always won the top spots, and on a phone the top is all you see. Now a mix has at most one film, shown last, and "Surprise me" includes walks and parks.
+- **Copy the problem before fixing it.** A short script pressed "Reshuffle" 8 times for every city and mood. The pattern was obvious in one look, and the same script proved the fix.
+- **A test can describe an old rule.** One test failed because I changed the rule on purpose. I updated the test to match, after checking that was really why.
+- **Realism is mostly light.** The light comes from the window on the left, so every object is brighter on the left and its shadow falls to the right. Wood boards that spread towards you add depth.
+- **What makes a sound pleasant.** Harsh square waves and deep thumps became smooth sine waves, soft key clicks and bells, with the very high sounds filtered out.

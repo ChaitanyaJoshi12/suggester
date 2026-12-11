@@ -49,7 +49,7 @@
   }
   var desk = Desk(play, leaveDesk);
 
-  function toDesk() { setScene("desk", "#d8d3ca"); desk.start(); }
+  function toDesk() { setScene("desk", "#dcd6cd"); desk.start(); }
 
   function toApp() {
     setScene("app", "#fff6ee");
@@ -87,7 +87,11 @@
   function showStep(name) {
     steps.forEach(function (s) { $("#step-" + s).hidden = s !== name; });
     window.scrollTo(0, 0);
-    if (name === "results") { $("#results-title").focus(); return; }
+    if (name === "results") {
+      document.querySelectorAll(".refine input:checked").forEach(centre);
+      $("#results-title").focus();
+      return;
+    }
     var form = $("#step-" + name);
     var target = form.querySelector("input:checked") || form.querySelector("input");
     target.focus();
@@ -100,6 +104,17 @@
     $("#remood-" + id).checked = true;      // the results switcher in step
   }
 
+  function setIntent(id) {
+    state.intent = id;
+    $("#intent-" + id).checked = true;
+    $("#reintent-" + id).checked = true;
+  }
+  /* slide a chosen chip to the middle of its swipeable row */
+  function centre(input) {
+    var chip = input.nextElementSibling, row = chip.parentNode;
+    row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
   function nextFrom(step) {
     var form = $("#step-" + step);
     var chosen = form.querySelector("input:checked");
@@ -107,6 +122,7 @@
     state[step] = chosen.value;
     if (step === "mood") setMood(state.mood);
     if (step === "intent") {
+      setIntent(state.intent);
       state.seed = newSeed(); state.shown = [];
       showStep("results");
       render(false);
@@ -144,7 +160,12 @@
     document.querySelectorAll('input[name="remood"]').forEach(function (r) {
       r.addEventListener("change", function () {
         setMood(r.value); state.shown = []; render(false); play("blip");
-        r.nextElementSibling.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        centre(r);
+      });
+    });
+    document.querySelectorAll('input[name="reintent"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        setIntent(r.value); state.shown = []; render(false); play("blip"); centre(r);
       });
     });
     $("#reshuffle").addEventListener("click", function () { state.seed = newSeed(); render(true); play("blip"); });

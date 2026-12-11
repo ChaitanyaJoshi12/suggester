@@ -34,7 +34,7 @@ class ContrastTests(unittest.TestCase):
             self.assertGreaterEqual(contrast(INK, bg), 4.5)
 
     def test_ink_on_the_desk(self):
-        for bg in ["#d8d3ca", "#b9afa3", "#ff9a6c", "#cdc6b1", "#c4bab4", "#bfc2b8", "#ffe14d", "#ff8fb3", "#7ff0d2"]:
+        for bg in ["#e4dfd6", "#c2bbb0", "#b3a596", "#f59a68", "#d5ccab", "#cdbfb9", "#ffe14d", "#ff8fb3"]:
             with self.subTest(bg=bg):
                 self.assertGreaterEqual(contrast(INK, bg), 4.5)
 
